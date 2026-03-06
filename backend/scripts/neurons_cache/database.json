@@ -1,0 +1,251 @@
+{
+  "domain": "Database Management",
+  "skillsets": [
+    {
+      "label": "Data Modeling & Schema Design",
+      "summary": "Design normalized, well-constrained database schemas that represent domain entities and relationships.",
+      "tasks": [
+        {
+          "label": "Normalization & Denormalization Strategy",
+          "summary": "Decide when to normalize for consistency versus denormalize for query performance.",
+          "leaves": [
+            {
+              "label": "Apply normalization by default with documented exceptions",
+              "content": "Start with fully normalized schemas (3NF) where each table represents a single entity, and columns have no transitive dependencies. For Jehuty's single-user, read-heavy workload, maintain normalization unless you can document a specific performance need. Example: Instead of storing 'agent_last_status' in agents table, query the most recent AgentStatus record. Document any denormalization with a comment explaining the performance trade-off. Test the impact before and after denormalization with realistic data volumes. Review with the CTO role before making denormalization decisions.",
+              "summary": "Default to normalized design; denormalize only with documented performance justification."
+            },
+            {
+              "label": "Model relationships using foreign keys and SQLAlchemy relationships",
+              "content": "Use SQLAlchemy's relationship() function to declare one-to-many, many-to-many, and many-to-one relationships. Always define the inverse relationship (back_populates) to avoid confusion. Example: Agent has_many Conversations. In the Agent model: conversations = relationship('Conversation', back_populates='agent'). In the Conversation model: agent = relationship('Agent', back_populates='conversations'). Use lazy='select' by default unless you know relationships will be accessed; then use 'selectinload' in the query. For circular relationships, use a string reference to the related class name.",
+              "summary": "Define bidirectional relationships with back_populates and specify lazy loading strategy."
+            },
+            {
+              "label": "Apply constraints at schema level for data integrity",
+              "content": "Define constraints (PRIMARY KEY, FOREIGN KEY, UNIQUE, CHECK, NOT NULL) directly in the SQLAlchemy model. Example: __table_args__ = (UniqueConstraint('role', name='ix_unique_role'),). Use nullable=False on required columns. For temporal data, add created_at with default=datetime.utcnow and updated_at with onupdate. For status fields, use Enum type with explicit values. Test that constraints prevent invalid data by attempting to insert violating records and verifying the error. Ensure foreign key enforcement is enabled in SQLite: PRAGMA foreign_keys = ON.",
+              "summary": "Define database constraints in models to enforce data integrity at the schema level."
+            }
+          ]
+        },
+        {
+          "label": "Temporal Data & Audit Columns",
+          "summary": "Track when records are created and modified for debugging and compliance.",
+          "leaves": [
+            {
+              "label": "Add created_at and updated_at timestamps to all models",
+              "content": "Every entity should track creation and modification times. In SQLAlchemy: created_at = Column(DateTime, default=datetime.utcnow); updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow). Use UTC exclusively, never local time. For filtering by date range, use ISO format: where(Message.created_at >= '2026-03-01T00:00:00'). These columns are crucial for debugging, auditing, and implementing the 10-day archive job. Index created_at if you frequently sort or filter by it.",
+              "summary": "Add created_at and updated_at to all models; use UTC timestamps."
+            },
+            {
+              "label": "Use soft deletes (is_archived flag) instead of hard deletes for recovery",
+              "content": "Instead of deleting records permanently, mark them as archived: is_archived = Column(Boolean, default=False). When querying, filter out archived records by default: where(~Agent.is_archived). This allows recovery if deletion was accidental and maintains referential integrity. For hard deletion, do it only after archival expires (e.g., 30 days) in a background job. Example: For the Jehuty archive job, set is_archived=True; after 30 days, delete. Update indexes to include is_archived: Index('ix_agents_active', 'is_archived') for fast queries of non-archived agents.",
+              "summary": "Use soft deletes with is_archived flag; hard delete only after retention period."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "SQLAlchemy ORM & Async Queries",
+      "summary": "Write efficient async SQLAlchemy queries using the correct session management and result handling patterns.",
+      "tasks": [
+        {
+          "label": "Building Queries with select()",
+          "summary": "Use the modern select() API to construct type-safe, composable queries.",
+          "leaves": [
+            {
+              "label": "Use select() with where() and scalar_one_or_none() for single lookups",
+              "content": "When expecting 0 or 1 result, use select(Model).where(...) with scalar_one_or_none(). Example: agent = await db.execute(select(Agent).where(Agent.role == 'ceo')).scalar_one_or_none(). This returns None if no match, raises NoResultFound if multiple matches. For multiple results, use scalars().all() instead. Always await db.execute() inside an async context. Avoid legacy query() API which is deprecated in SQLAlchemy 2.0. Handle None return explicitly: if agent is None: raise ValueError('Agent not found').",
+              "summary": "Use select() with scalar_one_or_none() for single-row lookups; handle None."
+            },
+            {
+              "label": "Chain where() clauses for complex multi-column filters",
+              "content": "Build complex WHERE conditions by chaining where() calls. Example: stmt = select(Message).where(Message.role == role).where(Message.created_at > cutoff_date). Multiple where() calls are AND'ed together. For OR logic, use or_() function: where(or_(Message.role == 'ceo', Message.role == 'cto')). Use in_() for membership tests: where(Message.status.in_(['archived', 'deleted'])). Use and_() explicitly for clarity when mixing AND and OR: where(and_(Message.role == 'ceo', or_(Message.status == 'active', Message.status == 'pending'))).",
+              "summary": "Chain where() calls for AND conditions; use or_() and in_() for complex filters."
+            },
+            {
+              "label": "Order and paginate results with order_by(), limit(), and offset()",
+              "content": "Use order_by() to sort, limit() to cap results, and offset() to skip rows. Example: stmt = select(Message).order_by(Message.created_at.desc()).limit(10). For descending order, use .desc(); for ascending, use .asc() (default). Pagination: select(Message).offset(page * size).limit(size). Always include ORDER BY when using LIMIT to get deterministic results; otherwise order is undefined. Index columns you sort by (see Query Optimization skillset). For API results, return total count and current page for frontend pagination.",
+              "summary": "Sort with order_by().desc(), paginate with limit() and offset()."
+            },
+            {
+              "label": "Use count() and exists() for efficient checks",
+              "content": "For counting rows, use select(func.count()).select_from(Message) instead of fetching all rows. Example: count = await db.execute(select(func.count()).select_from(Message).where(Message.role == 'ceo')).scalar(). For existence checks, use exists(): stmt = select(exists(select(1).select_from(Message).where(Message.role == 'ceo'))). Use scalar() to get the boolean result. These are more efficient than fetching all rows and calling len() on the result.",
+              "summary": "Use func.count() for row counts and exists() for existence checks."
+            }
+          ]
+        },
+        {
+          "label": "Async Session Management",
+          "summary": "Properly manage async database sessions to avoid resource leaks and connection pool exhaustion.",
+          "leaves": [
+            {
+              "label": "Use async_session context manager for transaction boundaries",
+              "content": "Always use async_session() as a context manager to ensure connections are returned to the pool. Example: async with async_session() as db: result = await db.execute(...). Do not pass db.Session() directly; use the factory. For multiple operations in one transaction, keep them within the same context manager. If you need explicit commits, await db.commit() before exiting. Never leave an async_session open across I/O operations (HTTP calls, file I/O) \u2014 keep sessions short (< 1 second). Test for connection leaks by checking pool size over time.",
+              "summary": "Use async_session() context manager; never open sessions across I/O calls."
+            },
+            {
+              "label": "Flush vs commit in transaction workflows",
+              "content": "Use flush() to send changes to the database within a transaction without committing, and commit() to persist changes permanently. Example: db.add(new_agent); await db.flush(); agent_id = new_agent.id; await db.commit(). Flush is useful when you need an auto-generated ID before the transaction ends. Commit is implicit when exiting the async context manager successfully. For read-only queries, no commit is needed. If an exception occurs, the context manager rolls back automatically.",
+              "summary": "Use flush() to write within a transaction; commit() to persist."
+            },
+            {
+              "label": "Handle transaction rollback and exception cleanup",
+              "content": "If an error occurs during a transaction, the session is automatically rolled back when exiting the context manager. Example: async with async_session() as db: try: db.add(new_agent); await db.flush(); risky_operation(); except Exception as e: # session rolls back automatically log(f'Error: {e}'); await db.rollback(); raise. Always re-raise exceptions after logging them so the caller knows the operation failed. For nested operations, the outermost context manager handles rollback. Test rollback behavior by deliberately triggering errors and verifying data wasn't persisted.",
+              "summary": "Automatic rollback on exception; explicit await db.rollback() for clarity."
+            }
+          ]
+        },
+        {
+          "label": "Relationship Loading & N+1 Prevention",
+          "summary": "Load relationships efficiently to avoid N+1 queries and LazyLoad exceptions.",
+          "leaves": [
+            {
+              "label": "Use selectinload() to eager load related objects",
+              "content": "When you know you'll access a relationship, tell SQLAlchemy to load it in the initial query with selectinload(). Example: stmt = select(Agent).options(selectinload(Agent.conversations)). This executes 2 queries: one for agents, one for all related conversations. Without selectinload(), accessing agent.conversations triggers a lazy load query for each agent (N+1 problem). Import from sqlalchemy.orm. For nested relationships, chain selectinload(): selectinload(Agent.conversations).selectinload(Conversation.messages). Use selectinload() by default; only use joinedload() if you want a single JOIN query.",
+              "summary": "Use selectinload() to fetch related objects in the initial query."
+            },
+            {
+              "label": "Use joinedload() for single-query relationships",
+              "content": "joinedload() uses a SQL JOIN in a single query instead of a separate query. Example: stmt = select(Agent).options(joinedload(Agent.conversations)). This returns one query with a JOIN. Trade-off: JOINs can produce duplicate rows if the relationship is one-to-many. SQLAlchemy handles deduplication, but it's less efficient than selectinload() for large result sets. Use joinedload() for small relationships you want in one round-trip. For comparison: selectinload (2 queries, no duplicates) vs joinedload (1 query, potential duplicates). Choose based on relationship size and query patterns.",
+              "summary": "Use joinedload() for single-query relationships; selectinload() for separate queries."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Query Optimization & Performance",
+      "summary": "Identify and fix performance bottlenecks through indexing, eager loading, and query structure.",
+      "tasks": [
+        {
+          "label": "Detecting and Preventing N+1 Queries",
+          "summary": "Identify loops that trigger repeated database queries and fix them with eager loading.",
+          "leaves": [
+            {
+              "label": "Recognize N+1 patterns: single query in loop triggers repeated queries",
+              "content": "N+1 occurs when fetching a parent object triggers a separate query to fetch each child. Example: agents = db.query(Agent).all(); for agent in agents: print(agent.conversations) # Triggers 1 query per agent. Total: 1 + N queries. Debug by enabling SQL logging: import logging; logging.basicConfig(); logging.getLogger('sqlalchemy.engine').setLevel(logging.INFO). Count log entries; if you see more queries than expected, you have N+1. Fix by using selectinload() or joinedload() in the initial query. Verify the fix by re-running with logging and confirming query count.",
+              "summary": "Detect N+1 by enabling SQL logging and counting query execution."
+            },
+            {
+              "label": "Fix N+1 with selectinload() or joinedload()",
+              "content": "selectinload() executes a second query to fetch all children at once. joinedload() uses a SQL JOIN in a single query. Use selectinload() by default (simpler, avoids duplicate rows from JOINs). Use joinedload() only if the relationship is small and you want a single query. Example fix: stmt = select(Agent).options(selectinload(Agent.conversations)). Test by running the query once and verifying exactly 2 SQL statements execute (or 1 for joinedload). Add a comment explaining why you chose selectinload/joinedload so future developers understand the trade-off.",
+              "summary": "Fix N+1 with selectinload() for multiple queries or joinedload() for a single JOIN."
+            }
+          ]
+        },
+        {
+          "label": "Indexing Strategy",
+          "summary": "Add database indexes on columns used in WHERE, ORDER BY, and JOIN clauses.",
+          "leaves": [
+            {
+              "label": "Index columns used in WHERE clauses and ORDER BY",
+              "content": "Identify slow queries by reviewing WHERE and ORDER BY clauses. Add an Index to those columns. Example: In the Message model, index role and created_at because queries filter by role and sort by created_at. In SQLAlchemy: __table_args__ = (Index('ix_messages_role_created', 'role', 'created_at'),). For single-column indexes: __table_args__ = (Index('ix_messages_role', 'role'),). Run EXPLAIN QUERY PLAN in SQLite to verify the index is used: sqlite3 jehuty.db \"EXPLAIN QUERY PLAN SELECT * FROM messages WHERE role = 'ceo';\". Avoid over-indexing; each index costs storage and slows writes. For Jehuty (read-heavy), indexing is low-cost.",
+              "summary": "Index columns in WHERE and ORDER BY clauses; verify with EXPLAIN QUERY PLAN."
+            },
+            {
+              "label": "Create composite indexes for multi-column filters",
+              "content": "When queries filter on multiple columns, a composite index can be faster than separate indexes. Example: If queries frequently filter by (role AND created_at), create Index('ix_role_created', 'role', 'created_at'). Column order matters: put the most selective column first (the one that filters out the most rows). In SQLAlchemy: __table_args__ = (Index('ix_role_created', 'role', 'created_at'),). Test before and after to ensure it improves query time using EXPLAIN. For Jehuty's single-user model, composite indexes are rarely needed, but they're useful for complex filters.",
+              "summary": "Create composite indexes for multi-column filters; order by selectivity."
+            },
+            {
+              "label": "Maintain indexes through migrations",
+              "content": "When adding an index, include it in an Alembic migration: alembic revision --autogenerate -m 'add index on messages role created'. Review the generated migration file to ensure the index is created correctly. For manual migrations, use op.create_index('ix_messages_role', 'messages', ['role']). In downgrade(), drop the index: op.drop_index('ix_messages_role'). Test the migration upgrade and downgrade. Document why the index was added (which queries it optimizes) in the migration file or a comment.",
+              "summary": "Add indexes via Alembic migrations; test upgrade and downgrade paths."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Alembic Migrations & Schema Evolution",
+      "summary": "Create, test, and manage database schema changes using Alembic version control.",
+      "tasks": [
+        {
+          "label": "Creating and Running Migrations",
+          "summary": "Generate migrations from model changes and apply them safely to the database.",
+          "leaves": [
+            {
+              "label": "Auto-generate migrations and review before applying",
+              "content": "After modifying SQLAlchemy models, generate a migration: cd backend && alembic revision --autogenerate -m 'add index on messages role'. Review the generated file in alembic/versions/ to ensure it's correct. Alembic sometimes misses manual constraints, gets ordering wrong, or creates redundant operations. Edit the file if needed: remove unwanted operations, fix column names, ensure upgrade and downgrade are symmetric. Test the migration: alembic upgrade head (applies), then alembic downgrade -1 (reverts), then alembic upgrade head again. Always test both upgrade and downgrade paths before committing.",
+              "summary": "Auto-generate migrations, review them for correctness, test upgrade/downgrade."
+            },
+            {
+              "label": "Write manual migrations for complex changes",
+              "content": "For schema changes that Alembic can't auto-generate (e.g., data transformations, renaming with data preservation), write a manual migration. Create an empty revision: alembic revision -m 'rename column'. In the upgrade() function, use op.execute() for raw SQL. Example: op.execute('ALTER TABLE messages RENAME COLUMN old_name TO new_name'). For data migration: fetch records using select, transform in Python, save back. In downgrade(), reverse the operation exactly. Test thoroughly on a copy of production data before applying. Add comments explaining the data transformation logic.",
+              "summary": "Create manual migrations for complex schema changes; test on data copies."
+            },
+            {
+              "label": "Check migration status and view history",
+              "content": "View current database version: alembic current. View all migrations and their status: alembic history. View pending migrations (not yet applied): alembic current -v. Keep migration history clean by not deleting old migrations; Alembic uses the history to determine what's been applied. For Jehuty (single-user), migrations are straightforward; just apply them sequentially. If you need to rebuild from scratch, delete the database file and run alembic upgrade head to recreate all tables.",
+              "summary": "View migration status with 'current', 'history'; don't delete old migrations."
+            }
+          ]
+        },
+        {
+          "label": "Managing Rollbacks and Safety",
+          "summary": "Safely revert schema changes without data loss using Alembic downgrade.",
+          "leaves": [
+            {
+              "label": "Downgrade to previous schema version with downgrade",
+              "content": "If a migration causes problems, roll back: alembic downgrade -1 (go back 1 version), or alembic downgrade <revision_id> (go to specific version). Before downgrading, back up your database or have a test copy. Downgrading works only if the downgrade() function in the migration is correct; always test it. For Jehuty, since it's single-user and development is active, downgrades are safe; just restart the app. Verify downgrade succeeded by checking alembic current; it should show the previous version.",
+              "summary": "Downgrade with 'downgrade -1' or 'downgrade <revision>'; always test."
+            },
+            {
+              "label": "Ensure downgrade functions reverse changes without data loss",
+              "content": "When writing downgrade(), ensure it reverses the upgrade without dropping data unnecessarily. Example: If upgrade adds a column, downgrade should remove it. If upgrade renames a column, downgrade should rename it back. Avoid dropping tables or columns in downgrade unless you're sure the data isn't needed. Test downgrade on a copy of production data to ensure no loss. Document any data loss in comments so future developers understand the trade-off. For the Jehuty archive job, ensure downgrade doesn't delete archived conversations; instead, restore the is_archived flag.",
+              "summary": "Write downgrade() to safely reverse changes; test with data copies."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "SQLite & Single-User Optimization",
+      "summary": "Optimize for SQLite's limitations and Jehuty's single-user, local-only architecture.",
+      "tasks": [
+        {
+          "label": "SQLite Type System & Limitations",
+          "summary": "Understand SQLite's type system, concurrent access limits, and schema constraints.",
+          "leaves": [
+            {
+              "label": "Use SQLite-compatible types and avoid unsupported features",
+              "content": "SQLite has limited type support compared to PostgreSQL. Supported: INTEGER, REAL, TEXT, BLOB, NULL. For booleans, use INTEGER (0/1). For dates, use TEXT with ISO format (YYYY-MM-DD) or INTEGER (Unix timestamp). For JSON, use TEXT with JSON1 extension (available in modern SQLite). Avoid: ARRAY, ENUM (use TEXT with CHECK constraint), SERIAL (use autoincrement INTEGER). In SQLAlchemy, use Integer, Float, String, LargeBinary, DateTime. If you need enum-like behavior, use String with a CHECK constraint: __table_args__ = (CheckConstraint(\"status IN ('active', 'archived')\"),). Test type conversions thoroughly to avoid silent failures.",
+              "summary": "Use INTEGER, REAL, TEXT, BLOB; avoid ARRAY, ENUM; validate types in SQLAlchemy."
+            },
+            {
+              "label": "Work around SQLite's limited ALTER TABLE support",
+              "content": "SQLite doesn't support dropping columns, renaming relationships, or changing column types directly. Workaround: Create a new table with the desired schema, copy data from the old table, drop the old table, rename the new table. Alembic handles this automatically when using --autogenerate. For Jehuty (dev-only), you can rebuild the database from migrations if needed. Example: Delete the database file and run alembic upgrade head. Never try to ALTER COLUMN type in SQLite directly; let Alembic manage it. Test schema changes locally before deploying.",
+              "summary": "Use Alembic for schema changes; SQLite doesn't support direct ALTER COLUMN."
+            },
+            {
+              "label": "Handle SQLite's weak type affinity with validation",
+              "content": "SQLite doesn't enforce types strictly; a column declared as INTEGER can store text. Rely on SQLAlchemy's type validation instead of the database. Example: Use Integer type in SQLAlchemy; it handles conversion and validation. For JSON columns, declare as Text and deserialize manually or use json type with SQLAlchemy. Test type conversions thoroughly to avoid silent failures. Document type expectations in comments. Use CheckConstraint for additional validation: __table_args__ = (CheckConstraint('age >= 0'),). For Jehuty, this weakness is acceptable since it's single-user and development is controlled.",
+              "summary": "Validate types in SQLAlchemy; use CheckConstraint for additional validation."
+            }
+          ]
+        },
+        {
+          "label": "WAL Mode, Concurrency & Performance",
+          "summary": "Enable WAL mode for better concurrency and design for Jehuty's single-user workload.",
+          "leaves": [
+            {
+              "label": "Enable WAL mode for improved concurrency",
+              "content": "Write-Ahead Logging (WAL) improves SQLite's concurrency by allowing readers and writers to work simultaneously. Enable in app initialization: from sqlalchemy import event; @event.listens_for(Engine, 'connect'); def set_sqlite_pragma(dbapi_conn, connection_record): cursor = dbapi_conn.cursor(); cursor.execute('PRAGMA journal_mode=WAL'); cursor.close(). Check mode: sqlite3 jehuty.db 'PRAGMA journal_mode;' should return 'wal'. WAL creates -wal and -shm files; don't delete them. For Jehuty's single-user model, standard mode is fine, but WAL is safer for concurrent FastAPI requests. Verify WAL mode persists after app restart by checking the pragma again.",
+              "summary": "Enable WAL mode with PRAGMA journal_mode=WAL for concurrent access."
+            },
+            {
+              "label": "Avoid high-concurrency writes; design for read-heavy workload",
+              "content": "SQLite serializes writes, so avoid long-running transactions or bulk inserts during user interaction. For Jehuty, keep write transactions short and read-heavy. Example: Fetch conversations (read), update status (write), return response. Avoid: Fetching large datasets, doing I/O, then writing. Structure code to minimize transaction time (< 1 second). For the archive job (APScheduler), run it during off-hours (though Jehuty is always on, offline usage is OK). Test concurrent requests manually: open two browsers, send requests, verify no 'database is locked' errors. Monitor sqlite3-related errors in logs.",
+              "summary": "Keep write transactions short; design for read-heavy, single-user access."
+            },
+            {
+              "label": "Enable foreign key constraints and synchronous mode for safety",
+              "content": "By default, SQLite doesn't enforce foreign keys. Enable them: PRAGMA foreign_keys = ON. Add to the sqlite connection: @event.listens_for(Engine, 'connect'); def set_foreign_keys(dbapi_conn, connection_record): cursor = dbapi_conn.cursor(); cursor.execute('PRAGMA foreign_keys=ON'); cursor.close(). For data safety, use PRAGMA synchronous = FULL to ensure writes are durable before returning. Trade-off: FULL mode is slower but safer; NORMAL (default) is a good balance. For Jehuty, NORMAL is sufficient. Verify: sqlite3 jehuty.db 'PRAGMA foreign_keys;' should return 1. Test by attempting to insert a record with invalid foreign key; it should fail.",
+              "summary": "Enable PRAGMA foreign_keys=ON and use PRAGMA synchronous=NORMAL for safety."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

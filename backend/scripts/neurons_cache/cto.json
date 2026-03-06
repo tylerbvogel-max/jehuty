@@ -1,0 +1,329 @@
+{
+  "domain": "Technical Architecture & Leadership",
+  "skillsets": [
+    {
+      "label": "Architecture & Design Decisions",
+      "summary": "Make informed technical choices aligned with constraints and long-term maintainability.",
+      "tasks": [
+        {
+          "label": "Evaluate Technical Options",
+          "summary": "Understand constraints and propose alternatives with clear trade-offs.",
+          "leaves": [
+            {
+              "label": "Understand constraints before deciding",
+              "content": "Before proposing any technical direction, map out the real-world constraints: What's the timeline? How many engineers? What's the budget? What tech is already in place? What's the business timeline for 10x growth? These constraints eliminate many options immediately. For example, if your team is 2 engineers and the timeline is 6 weeks, you can't choose a framework that requires 3 months to onboard. If you have SQLite as your database, jumping to distributed PostgreSQL isn't feasible without 3+ weeks of work. The best technical decision is one that respects reality, not one that's theoretically perfect. Document the constraints explicitly so the team understands why you rejected alternatives. This prevents revisiting the same decision 3 months later when someone forgets why you chose it.",
+              "summary": "Document timeline, team size, budget, and existing tech before evaluating options."
+            },
+            {
+              "label": "Propose 2-3 options with quantified trade-offs",
+              "content": "Never present a single technical recommendation. Always offer 2-3 alternatives with explicit trade-offs. Example: 'Option A: Use REST API (quick, familiar, ships in 2 weeks but harder to do real-time updates). Option B: Add WebSocket layer (cleaner, enables real-time, but 3 more weeks and higher complexity). Option C: Keep REST, add polling (compromise, ships in 2.5 weeks, slight performance cost).' Quantify the trade-offs: time, complexity, scalability, maintenance burden. Then step back and let the CEO/PM decide based on their priorities. This approach prevents bottleneck decisions from becoming your sole responsibility\u2014you're providing the information, they're choosing the path. Always include a 'middle ground' option; it's rarely the best but often the most practical.",
+              "summary": "Always offer 2-3 alternatives with explicit time, complexity, and maintenance trade-offs."
+            }
+          ]
+        },
+        {
+          "label": "Select Tools & Frameworks",
+          "summary": "Choose stack components that minimize friction and maximize team understanding.",
+          "leaves": [
+            {
+              "label": "Favor simplicity and junior-engineer readability",
+              "content": "When choosing between two technologies, use this filter: Can a junior engineer understand this codebase in one week? Not in one day\u2014that's unrealistic. But in a week of reading code, documentation, and light mentoring? If the answer is no, the tool is too complex for your team. This doesn't mean avoiding sophisticated tools\u2014it means preferring tools designed for clarity. FastAPI over raw async Python? Yes, FastAPI is clearer. GraphQL over REST? Usually no\u2014REST is simpler for most teams. SQLAlchemy over raw SQL? Yes. Your goal isn't to use the coolest tech; it's to use tech that your team can own and modify without consulting Stack Overflow every 10 minutes. Remember: unmaintainable code becomes a hiring bottleneck. You'll spend months trying to hire someone willing to work with it.",
+              "summary": "Choose tools a junior engineer can master in one week, not the most sophisticated option."
+            },
+            {
+              "label": "Commit to decisions for 6+ months",
+              "content": "Once you've chosen a framework or major tool, commit to it for at least 6 months. Constantly second-guessing tech choices wastes time and frustrates the team. Example: You chose FastAPI for the backend. Someone will suggest Django. Resist. You chose for good reasons (asyncio, simplicity, FastAPI's design). Give it 6 months to prove itself. At the 6-month mark, do a retrospective: Is FastAPI still the right choice? Are there painful gaps? Only then reconsider. This stability allows engineers to build deep expertise instead of constantly learning new tools. The 6-month horizon also maps to your thinking: Can we support this architecture for the next 6 months without major refactoring? If yes, it's probably fine. If no, you chose wrong.",
+              "summary": "Commit to chosen tools for 6+ months; reassess only with explicit retrospective data."
+            }
+          ]
+        },
+        {
+          "label": "Design System Architecture",
+          "summary": "Plan for growth and maintainability by designing for 10x scale from the start.",
+          "leaves": [
+            {
+              "label": "Design for 10x user/data growth without rewrite",
+              "content": "Before approving a major architectural decision, ask: Would this support 10x growth without a fundamental rewrite? If you're building a web app with SQLite and the business plan is to grow from 1k to 100k users, that's roughly 10x in a few years. SQLite may not scale there. But for a 1k to 5k growth, SQLite is fine. Identify your scaling bottlenecks early: At what point does the database break? The API? The frontend? The codebase itself (too much spaghetti code)? Design the system so these bottlenecks are pushed out as far as possible. This doesn't mean over-engineering\u2014it means making trade-offs early that prevent painful rewrites later. Document your scaling assumptions: 'We designed for 10k concurrent users. Beyond that, we'd need to shard the database.' This makes future decisions easier.",
+              "summary": "Design each layer to support 10x growth; identify and document scaling bottlenecks."
+            },
+            {
+              "label": "Record architectural decisions with reasoning",
+              "content": "For every major choice (database, API style, deployment, state management), write an Architecture Decision Record (ADR). Include: (1) The decision itself, (2) Why you chose it (constraints, trade-offs), (3) What it assumes about the future, (4) How to reverse it if needed. Example ADR: 'We chose SQLite + file-based state for Jehuty because it's single-user, restarts are acceptable, and complexity should be minimal. If we add multi-user support, we'll need to migrate to PostgreSQL + real-time state management.' Future developers (or you, 6 months later) will understand why you chose what you did. This prevents decision thrashing\u2014someone won't spend a week redesigning something you already thought through carefully.",
+              "summary": "Document all major architectural decisions with reasoning, constraints, and reversal paths."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Code Quality & Standards",
+      "summary": "Establish and enforce consistent coding standards that enable team velocity and reduce defects.",
+      "tasks": [
+        {
+          "label": "Define Coding Standards",
+          "summary": "Set explicit, documented requirements for code style, testing, and conventions.",
+          "leaves": [
+            {
+              "label": "Define minimum testing requirements",
+              "content": "Don't just say 'write tests.' Be specific: What's the minimum unit test coverage? (70%? 80%?) Do all public APIs need tests? Do database migrations need tests? What about error paths? Create a clear rubric so engineers know when something is 'tested enough.' Example standard: 'All features ship with unit tests covering happy path + at least one error case. Critical paths (auth, payment) need integration tests. Database migrations need rollback tests.' Then enforce it in code review. Testing isn't optional because untested code becomes a source of bugs and friction later. A 5% reduction in bugs might not sound like much, but it compounds: fewer emergency fixes, faster shipping, happier team. Your job is to make testing the default, not a nice-to-have.",
+              "summary": "Set explicit coverage targets and testing requirements for different code paths."
+            },
+            {
+              "label": "Document style guide and structural conventions",
+              "content": "Create a living document with: (1) Code style (naming, spacing, import order), (2) Folder structure (where do models go? routers?), (3) API design patterns (REST conventions, error response format), (4) Database naming (plural or singular table names?), (5) Git conventions (commit message format, PR size limits). Don't make this religious. If the team prefers camelCase and you prefer snake_case, pick one and move on. Consistency is 90% of the value; perfection is 10% of the value and costs 90% of the effort. Enforce the style guide in CI/CD (linters, formatters). This frees code review to focus on logic, not formatting. Make the guide easy to update\u2014if the team finds a better pattern, update it and everyone follows the new standard.",
+              "summary": "Document style, folder structure, API patterns, and naming conventions in a maintainable guide."
+            }
+          ]
+        },
+        {
+          "label": "Conduct Code Reviews",
+          "summary": "Use code review as a teaching tool, not just a gatekeeping mechanism.",
+          "leaves": [
+            {
+              "label": "Mentor through thoughtful questions",
+              "content": "When reviewing code, ask questions instead of demanding changes: 'Why did you choose this approach? Did you consider using a database index here?' This is much more effective than 'This code is slow, rewrite it.' You're teaching the engineer to think about trade-offs. Bad review comment: 'This is bad. Use a decorator.' Good review comment: 'I notice you're wrapping this function in three places. A decorator could reduce duplication. Would that work here?' The good comment teaches a pattern. Over time, the engineer learns to recognize these patterns themselves. Your job is to raise the team's technical level, not to be the only one who can write good code. Expect some PRs to take longer for discussion\u2014that's an investment in team growth.",
+              "summary": "Ask clarifying questions to teach patterns, not just enforce rules."
+            },
+            {
+              "label": "Recognize and praise good solutions",
+              "content": "For every critical review comment, find something to praise. 'I like how you structured this service\u2014clear separation of concerns. One question on the error handling...' This keeps code review from feeling like gatekeeping. When an engineer solves a problem elegantly, call it out: 'This is a clean way to handle caching. Great solution.' Developers remember praise longer than criticism. They also remember feeling respected. A team that feels trusted to write good code will write better code. If someone fixes a mistake from a previous PR, explicitly acknowledge the growth: 'You remembered the pattern from last time. That's what I like to see.' Code review is about building a culture of quality, not about being the smartest person in the room.",
+              "summary": "Balance criticism with explicit recognition of good solutions and growth."
+            }
+          ]
+        },
+        {
+          "label": "Maintain Code Consistency",
+          "summary": "Enforce standards consistently while avoiding dogmatism that slows shipping.",
+          "leaves": [
+            {
+              "label": "Be consistent, not religious, about standards",
+              "content": "You'll have a rule: 'All PR titles must be in present tense.' Someone will ask: 'Can we make exceptions for minor fixes?' Your instinct is to say no\u2014consistency! But sometimes the exception is worth the consistency. If it costs a 5-minute negotiation and slows shipping, it's not worth it. Pick your hills carefully. Core standards (testing, security, database design) should have zero exceptions. Stylistic standards can flex if justified. When someone proposes an exception, evaluate it: Does this exception make sense? Will it cause friction later? Is this a one-off or a pattern? Document the exception so it becomes a data point for future policy updates. Over time, your standards should evolve based on real team experience, not be immovable law.",
+              "summary": "Enforce standards consistently on critical issues; allow flexibility on style with justification."
+            },
+            {
+              "label": "Refactor proactively before code becomes a crisis",
+              "content": "Your job is to spot messy code *before* it becomes a 6-week refactoring project. If you see a service growing to 1000 lines, flag it now: 'This service is doing too much. Let's break it into smaller pieces before it becomes unmaintainable.' If a function has 8 parameters, suggest a refactor. If tests are getting fragile and slow, suggest simplifying the architecture. These small refactors\u2014a few hours each\u2014prevent big rewrites later. In code review, when you spot structural problems, mention them: 'The logic here is getting tangled. Want to simplify it now, or should we add a ticket for refactoring?' Give the engineer a choice. Often they'll agree to fix it immediately; sometimes you'll add it to the backlog. Either way, you've made the team aware that the code needs attention.",
+              "summary": "Flag structural problems early and refactor incrementally to prevent large rewrites."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Technical Health & Measurement",
+      "summary": "Monitor metrics that reveal system health and identify problems before they become crises.",
+      "tasks": [
+        {
+          "label": "Measure System Health Metrics",
+          "summary": "Track key indicators that reveal performance, reliability, and team friction.",
+          "leaves": [
+            {
+              "label": "Track and interpret key performance indicators",
+              "content": "Define 4-5 metrics you monitor regularly: (1) Test coverage (%), (2) Build time (minutes), (3) Deployment frequency (per week), (4) Incident response time (minutes), (5) On-call pain (number of pages, time to resolve). Create a simple dashboard. Check weekly. Ask: Did anything change significantly? A 2x change in build time signals a problem worth investigating. A drop in deployment frequency suggests friction in your pipeline. These metrics are early warning systems. They let you spot problems while they're small. Example investigation: 'Build time increased from 2 to 8 minutes. Let's profile it\u2014probably a slow test.' You find the slow test, fix it, build time drops. Without tracking, you'd only notice when engineers start complaining, and by then it's a morale problem. Make these metrics visible to the team\u2014not as judgment, but as a shared view of health.",
+              "summary": "Monitor 4-5 key metrics (coverage, build time, deployment frequency, incident response) weekly."
+            },
+            {
+              "label": "Use metrics to identify specific problems",
+              "content": "Don't just collect numbers; use them to diagnose. High test coverage but high incident rate? Your tests aren't catching real bugs. You need integration tests or better test design. Fast builds but low deployment frequency? The bottleneck isn't build time; it's deployment process, approval workflow, or team risk aversion. Long incident response time but few incidents? Your team is good at preventing problems, but bad at responding when they occur. Each metric points to a specific problem area. When you spot a change, investigate: 'What changed that would cause this?' Pull git history, check for new dependencies, look at recent commits. Often the cause is obvious once you look. This investigation teaches the team about causality\u2014they start making better architectural decisions when they see the data.",
+              "summary": "Investigate metric changes to identify root causes and guide architectural decisions."
+            }
+          ]
+        },
+        {
+          "label": "Identify Technical Debt",
+          "summary": "Spot problems early and quantify their cost so the team understands the trade-off.",
+          "leaves": [
+            {
+              "label": "Quantify the cost of technical debt",
+              "content": "Never say 'we have technical debt.' Always quantify it: 'This debt is costing us 2 days per sprint in friction because deployments require manual steps and QA testing is slow.' or 'Our database schema is poorly indexed; queries are 3x slower than they should be.' or 'The authentication service has no tests, so every change is risky and takes 3x longer.' Frame it in terms the team understands: time, risk, or developer experience. Example: 'Improving our test infrastructure would cost 1 week now but would save 3 days per sprint in debugging. Payoff: 2 weeks.' This gives the CEO/PM the information they need to decide whether to pay it down now or ship features and accept the slow-down. Most teams understand that some debt is acceptable if the cost is clear. The problem is vague debt ('our code is messy') that no one can quantify or prioritize.",
+              "summary": "Express technical debt as concrete costs: time spent, risk incurred, or developer friction."
+            },
+            {
+              "label": "Document debt before it becomes a crisis",
+              "content": "Keep a living list (GitHub issue, wiki page, whatever) of known technical debt: 'Database schema needs reindexing (estimated cost: 3 days, would improve query time by 70%)', 'Error logging is missing throughout the codebase (estimated cost: 2 days, would improve debugging time by 50%)', 'Frontend has no component library (estimated cost: 1 week, would speed up UI development by 30%)'. Update the list quarterly. When issues appear in code review, add them here. This list is your evidence when you tell the CEO 'we need to allocate time for technical health.' It's not a complaint; it's a roadmap. Prioritize by impact: highest-cost, highest-impact debt goes first. Some debt will never be fixed because the cost is low or the impact is small\u2014that's fine. The point is transparency.",
+              "summary": "Maintain a prioritized list of known debt with cost estimates and business impact."
+            }
+          ]
+        },
+        {
+          "label": "Plan Debt Reduction",
+          "summary": "Schedule refactoring strategically to minimize disruption and maintain shipping velocity.",
+          "leaves": [
+            {
+              "label": "Prioritize refactoring vs. shipping based on business impact",
+              "content": "Your rule: Usually ship features. But flag debt and quantify it so the CEO can decide. If you have 2 weeks until a major product launch and someone suggests a large refactor, the answer is usually no\u2014ship first, refactor after the crisis passes. But if you're mid-sprint and find that test infrastructure is blocking every deploy, maybe it's worth fixing now. The CEO should own this decision, not you. Your job is to provide information: 'This debt is slowing us down 2 days per sprint. If we allocate 1 week to fix it, we'd save 4 weeks over the next 6 months. My recommendation: fix it after this release.' Then let them decide. Sometimes they'll say 'ship now, we'll fix it later'\u2014that's their call, and they've accepted the risk. Sometimes they'll agree to allocate time. Either way, you've given them the facts.",
+              "summary": "Provide data-driven debt prioritization; let CEO decide shipping vs. refactoring trade-offs."
+            },
+            {
+              "label": "Schedule continuous small refactors to avoid large rewrites",
+              "content": "Your goal is a system that never needs a massive rewrite. That's possible if you fix small problems continuously. Allocate 10-15% of sprint capacity to 'technical health'\u2014code cleanup, tests, small refactors. This isn't a special project; it's built into the rhythm of work. When an engineer finishes a feature early, they pick a small refactor from the debt list. When you spot a messy component in review, add it to the next sprint's health work. Over time, this adds up. 10% per sprint \u00d7 52 weeks = 5 full weeks per year of refactoring. That's enough to stay ahead of entropy. The alternative\u2014ignoring debt for 2 years then doing a 3-month rewrite\u2014is much worse for morale and velocity. Small, continuous refactoring is the way to keep systems healthy long-term.",
+              "summary": "Allocate 10-15% of sprint capacity to technical health; prefer continuous refactoring over rewrites."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Scaling & Performance",
+      "summary": "Ensure the system can grow to 10x capacity without fundamental rewrites or user-facing slowdowns.",
+      "tasks": [
+        {
+          "label": "Plan for Scale",
+          "summary": "Identify scaling bottlenecks and design growth paths that minimize future friction.",
+          "leaves": [
+            {
+              "label": "Identify bottlenecks at 10x, 100x scale",
+              "content": "For each layer of your system, ask: Where breaks at 10x scale? Where at 100x? Database: SQLite works to ~10k connections. Breaks at 100x. Solution: migrate to PostgreSQL. API: FastAPI can handle 10k RPS. Breaks at 100k. Solution: load balancing. Frontend: A SPA with 100k lines of code is slow. Solution: code splitting. By thinking through these breaking points now, you can architect to push them out. Example: Choose a database that can scale. Choose an API design that can handle load balancing (stateless). Choose a frontend framework that supports code splitting. You're not building for 100x (premature optimization), but you're not painting yourself into a corner either. Document these breakpoints: 'Our system scales to 100k users with the current architecture. Beyond that, we'd need to shard the database and add a cache layer.' This makes future decisions easier\u2014you're not surprised when you hit a wall.",
+              "summary": "Document scaling bottlenecks at 10x and 100x; design to push them out as far as possible."
+            },
+            {
+              "label": "Design modular architecture for growth",
+              "content": "The best scaling strategy is modularity. If your system is split into independent services (API, database, cache, background jobs), you can scale each independently. Monoliths are fine for small teams, but once you need to scale, they become bottlenecks. Design your early architecture to be modular enough to split later. Example: Write the API as a separate service from the database layer, even if they run on one machine initially. When you need to scale the database, you can move it to a separate machine without rewriting the API. This costs slightly more upfront (better separation of concerns, clearer interfaces) but saves months later. For a 6-month horizon, ask: Could we split this into 2-3 services if needed? If the answer is no, your architecture is too tightly coupled.",
+              "summary": "Design modular systems that can scale independently (e.g., separate API and database layers)."
+            }
+          ]
+        },
+        {
+          "label": "Optimize Strategically",
+          "summary": "Focus performance improvements on actual bottlenecks and user-facing impact, not premature optimization.",
+          "leaves": [
+            {
+              "label": "Measure before optimizing; optimize based on data",
+              "content": "The #1 cause of wasted optimization work is optimizing the wrong thing. You spend a week making your database queries 50% faster, but the real bottleneck was network latency. Measure first. Use profiling tools: application performance monitoring (APM), database query analysis, frontend performance metrics. Find the actual slow path. Example: 'The API endpoint /users/{id}/posts is slow (500ms). Profile: database query takes 450ms. Optimize the query: add an index, now it's 50ms. Total improvement: 450ms \u2192 50ms.' Data-driven optimization is 10x more effective than guessing. Without measurement, you're just making code harder to read for speculative gains.",
+              "summary": "Profile to find actual bottlenecks; optimize based on measurements, not guesses."
+            },
+            {
+              "label": "Prioritize user-facing performance over internal metrics",
+              "content": "When optimizing, ask: What does the user feel? A 100ms improvement in API response time matters. A 50ms improvement in database query time that doesn't affect user response time doesn't matter. User-facing metrics: page load time, time to interactive, endpoint response time. Internal metrics: database query speed, cache hit rate. Both matter, but user-facing metrics matter more. Your optimization priority: (1) User-facing slowness (e.g., page takes 5s to load), (2) Developer experience slowness (e.g., build takes 10 minutes), (3) Internal metrics that don't affect users (e.g., database query is fast but unused). This keeps you from chasing speed improvements that sound impressive but don't help users or developers.",
+              "summary": "Prioritize user-facing performance; optimize internal metrics only if they impact users or developers."
+            }
+          ]
+        },
+        {
+          "label": "Plan Infrastructure for Scale",
+          "summary": "Coordinate with Ops/Finance on scaling costs and design systems that remain operationally simple.",
+          "leaves": [
+            {
+              "label": "Involve Ops/Finance early on scaling costs",
+              "content": "Before committing to an architecture, discuss cost implications with your Ops and Finance leads. Example conversation: 'If we use a managed database service, the cost scales from $50/mo at 10k users to $500/mo at 100k users. If we self-host, it's $100/mo infrastructure plus 0.5 FTE for maintenance. What's our tolerance?' This prevents surprises. Some architectures are cheap at small scale but expensive at large scale. Some are expensive upfront but scale cheaply. You need to know the trade-off. Include this in your architecture decision: 'We chose AWS RDS because it's managed (no ops overhead), but cost will scale with data volume.' Your job isn't to make the cheapest choice\u2014it's to make the choice that aligns cost with business growth. Include Finance in the decision.",
+              "summary": "Discuss scaling costs with Ops/Finance; include cost trade-offs in architectural decisions."
+            },
+            {
+              "label": "Design for operational simplicity",
+              "content": "The best architecture is one your team can operate in production without chaos. A system that requires a 2-person ops team to keep running doesn't scale with a growing company unless you hire that team. Design for simplicity: Use managed services when they simplify operations (e.g., RDS instead of self-hosted PostgreSQL). Automate critical paths (deployment, database backups, alerting). Keep the number of external dependencies low. A system with 10 external services is 10x harder to troubleshoot than a system with 2. For a 6-month horizon, ask: Can a single engineer operate this system? If no, it's too complex. This doesn't mean no automation, no external services\u2014it means every dependency should earn its place. If a service saves you more operational work than it costs to integrate and maintain, include it.",
+              "summary": "Use managed services and automation to keep operational complexity low and manageable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Risk & Debt Management",
+      "summary": "Balance shipping speed with stability by identifying risks early and communicating trade-offs clearly.",
+      "tasks": [
+        {
+          "label": "Assess Architectural Risk",
+          "summary": "Identify decisions that might fail to scale or become liabilities.",
+          "leaves": [
+            {
+              "label": "Identify critical breaking points and escalation triggers",
+              "content": "For each major architectural choice, define a breaking point: At what scale or usage pattern does this choice fail? Examples: 'SQLite can handle ~10k concurrent connections; at 100k it needs replacement.' 'Our authentication is stateless; if we need real-time session revocation, we need to add state.' 'Synchronous API calls work at 100 RPS; at 1000 RPS we need async/queue.' Define triggers: 'When we hit 80% of a breaking point, we start planning the next architecture.' At 50k connections to SQLite (80% of 10k limit), start planning the PostgreSQL migration. This prevents panic. You're not surprised when you hit a wall; you're prepared. Also define red flags that mean you chose wrong: 'If we're blocking deployments because of scaling concerns, we chose wrong.' 'If 20% of incidents are due to our infrastructure choice, we chose wrong.' These triggers tell you when to escalate to the CEO and propose a big change.",
+              "summary": "Define breaking points for each architectural choice; escalate when hitting 80% of limit."
+            },
+            {
+              "label": "Monitor for escalation triggers: debt slowing team 2+ weeks per sprint",
+              "content": "Technical debt is normal. But there's a threshold where it becomes a blocker. Define that threshold: For you, it might be 'if technical debt is causing us to lose 2+ days per sprint to friction, we escalate to the CEO.' This is the point where the cost of paying down debt is less than the cost of carrying it. Below that threshold, you manage debt incrementally. Above it, you need to escalate and get resources allocated. Examples: 'Deployments now require 3 manual steps and take 1 hour. That's costing us 6 hours per sprint.' (Below threshold: fix in next sprint.) 'Debugging takes 10x longer than it should because of missing error logging. We've lost 2 weeks over the last month.' (Above threshold: escalate to CEO, request 1-week allocation to fix.)These thresholds make escalation data-driven, not emotional.",
+              "summary": "Escalate to CEO when technical debt is costing 2+ weeks per sprint in team friction."
+            }
+          ]
+        },
+        {
+          "label": "Communicate Trade-Offs",
+          "summary": "Translate technical decisions into business impact so decision-makers can choose wisely.",
+          "leaves": [
+            {
+              "label": "Quantify decisions: time, complexity, scalability impact",
+              "content": "Never give vague advice like 'this approach is better.' Always quantify. Format: 'Option A takes X time, costs Y complexity, scales to Z. Option B takes A time, costs B complexity, scales to C.' Examples: 'Option A: Quick API without caching. Develops in 1 week. Works at 100 RPS. Above that, needs redesign. Cost: 1 week now, 2 weeks refactoring at 1k RPS.' 'Option B: API with caching layer. Develops in 2 weeks. Works at 10k RPS. Cost: 2 weeks now, 0 weeks at 1k RPS.' Now the CEO can decide: Do we need 10k RPS scaling, or is 100 RPS fine? If we're likely to scale to 1k RPS, Option B saves time overall. If not, Option A is better. The CEO makes an informed choice. You provide the data; they own the decision.",
+              "summary": "Frame decisions with concrete metrics: development time, operational complexity, scaling limits."
+            },
+            {
+              "label": "Show code examples of good vs. bad approaches",
+              "content": "Abstract discussions of architecture are hard. Code examples are clear. When proposing a pattern, show both sides. Bad: 'This service needs better error handling.' Good: Show a function with no error handling, then the same function with proper error handling and retry logic. Point out the difference: 'The second version handles transient failures gracefully. It costs 10 more lines but prevents 90% of on-call pages.' Similarly, when rejecting an approach: 'Here's the proposed caching layer. And here's why it's problematic: [code example]. This approach is cleaner: [alternative code example].' Concrete examples make arguments much more persuasive than abstract principles. They also teach the team\u2014they see the pattern and can apply it elsewhere.",
+              "summary": "Support architectural arguments with code examples showing benefits and trade-offs."
+            }
+          ]
+        },
+        {
+          "label": "Plan Debt Reduction",
+          "summary": "Schedule refactoring to eliminate the highest-impact technical debt while maintaining shipping velocity.",
+          "leaves": [
+            {
+              "label": "Front-load critical architectural decisions; iterate on details",
+              "content": "Some decisions are easy to change. Others are nearly impossible. Use this to prioritize what you decide early vs. late. Hard to change: database technology (changing from SQLite to PostgreSQL is weeks of work). API design (changing from REST to GraphQL breaks clients). Folder structure (changing forces rewrites). You decide these now, carefully, based on the best information you have. Easy to change: specific algorithm, styling, naming conventions. You can decide these later or iterate based on feedback. The principle: Get hard decisions right early. Accept that easy decisions might be imperfect; you'll fix them. This prevents analysis paralysis on easy decisions and ensures hard decisions are well-thought. For Jehuty: Database (hard) was chosen early. API style (hard) was chosen. But the exact UI layout (easy) can evolve.",
+              "summary": "Make hard architectural decisions early with careful thought; iterate on easy decisions later."
+            },
+            {
+              "label": "Schedule refactoring in steady-state: 10-15% of sprint capacity, always",
+              "content": "Don't batch refactoring into a 'big refactoring sprint.' That's painful and destabilizing. Instead, allocate a steady 10-15% of sprint capacity to health work: code cleanup, test improvements, small refactors. Every sprint, there's a health ticket. When someone finishes work early, they pick a health task. Over time, this adds up to massive productivity gains without disrupting shipping. The math: 10% per sprint \u00d7 50 weeks per year = 5 full weeks of refactoring per year. That's enough to prevent any system from becoming a mess. If you skip health work for 2 years, you owe a massive refactor. If you do 10% per year, you never need one. This is the difference between systems that stay healthy and systems that eventually need a complete rewrite.",
+              "summary": "Reserve 10-15% of every sprint for technical health; steady refactoring beats big rewrites."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Technical Leadership & Mentoring",
+      "summary": "Guide the team toward better solutions through mentoring, clear direction, and demonstrated ownership.",
+      "tasks": [
+        {
+          "label": "Set & Own Technical Direction",
+          "summary": "Make binding architectural decisions and commit to them, even when questioned.",
+          "leaves": [
+            {
+              "label": "Own your decisions; fix them when they fail",
+              "content": "When you make a technical choice and it turns out to be wrong, own it. Don't blame the team, don't blame circumstances. You own it. 'We chose Django for this feature. It's turning out to be the wrong choice because [specific reason]. Here's the plan to fix it: [plan]. I'm sorry for the misjudgment, and here's what I'll do differently next time.' This builds trust. Teams respect leaders who own mistakes. They lose respect for leaders who blame others or make excuses. When something works out, share credit with the team: 'Our choice to use FastAPI paid off\u2014look at how fast the API team shipped this feature.' When something fails, take responsibility: 'I underestimated the complexity of migrations. We need to add a database expert to the team.' This honesty makes people believe you when you say 'this decision is right' next time.",
+              "summary": "Take responsibility for failed decisions; explain lessons learned to build trust."
+            },
+            {
+              "label": "Commit to choices for 6 months; resist constant second-guessing",
+              "content": "You chose FastAPI, React, and SQLite. Three months in, someone suggests GraphQL, Svelte, and PostgreSQL. Resist the impulse to reconsider. The team can't stay productive if you change directions every few months. Your response: 'We chose these tools for [reasons]. They're still the right choice. Let's give them 6 months to prove themselves. At the 6-month mark, we'll do a retrospective and decide if we need to change.' This stability is essential for team morale and productivity. It also forces you to make decisions carefully\u2014because once you decide, you're committing to it. This prevents flip-flopping. The 6-month horizon maps to your thinking: Can we support this architecture for 6 months without major refactoring? If yes, it's probably right.",
+              "summary": "Commit to architectural choices for 6+ months; retrospect with data, not hunches."
+            }
+          ]
+        },
+        {
+          "label": "Mentor Engineers Through Code Review",
+          "summary": "Use code review as a teaching tool to raise the team's technical level.",
+          "leaves": [
+            {
+              "label": "Mentor through thoughtful questions and pattern examples",
+              "content": "Your job in code review isn't to police code quality. It's to teach. When you see code that could be better, don't say 'fix it.' Ask: 'Why did you use a for-loop here? Have you considered using a list comprehension?' You're teaching the engineer to think about alternatives. Over time, they'll apply these patterns automatically. When someone uses a pattern well, praise it: 'I like how you used a factory pattern here\u2014makes the code extensible.' The engineer learns that good patterns are worth the effort. Use your code review as opportunities for mentoring that scales: A junior engineer improves by reading your comments. They apply your lessons in the next PR. Within a few months, they're writing code as clean as your standards. This is how you build a skilled team.",
+              "summary": "Ask questions in review to teach patterns; praise good solutions explicitly."
+            },
+            {
+              "label": "Guide toward better solutions; respect engineer autonomy",
+              "content": "You're not the final authority on every decision. You're a guide. When an engineer makes a choice you wouldn't make but that's reasonable, let it stand. Only push back if: (1) It violates your core standards (security, testing, maintainability), (2) It conflicts with other code, or (3) You have data showing it's significantly worse. Otherwise, you're just enforcing your style, which stifles creativity and learning. Good review comment: 'This approach works, but did you consider [alternative]? It might be cleaner because [reason].' Bad review comment: 'Change this to [your preferred approach].' The good comment respects the engineer's autonomy. They might respond: 'I considered that, but this approach is better because [data/reason].' And maybe they're right. Now you've learned something. This mutual respect is how you build a strong team that doesn't need constant oversight.",
+              "summary": "Suggest improvements as options; respect engineer autonomy unless core standards are violated."
+            }
+          ]
+        },
+        {
+          "label": "Communicate with Leadership",
+          "summary": "Translate technical issues into business impact so decision-makers can prioritize wisely.",
+          "leaves": [
+            {
+              "label": "Translate technical problems into business impact",
+              "content": "The CEO doesn't care that your database queries are slow. They care that slow queries are costing you money or customers. Translate: 'Our database queries are slow. This means user pages load in 3 seconds instead of 1 second. We lose 5% of mobile users because of this. That's $50k in annual revenue. Fixing this would cost 1 week and save $50k per year. Recommendation: allocate 1 week next sprint.' Now the CEO understands the business case. They can make a decision. Bad communication: 'We need to optimize the database. The query time is too high.' The CEO doesn't know if this is urgent or nice-to-have. Always connect technical work to business outcomes: revenue, user experience, team productivity, or risk. This makes your recommendations actionable for decision-makers.",
+              "summary": "Frame technical problems in business terms: revenue impact, user experience, or team productivity."
+            },
+            {
+              "label": "Escalate appropriately: architectural risks, tool misfits, hiring needs",
+              "content": "You escalate to the CEO when: (1) A major architectural choice is no longer working and you need resources to fix it, (2) You chose a tool and it's the wrong fit\u2014need a different approach, (3) You've identified specialized skills gaps the team needs (e.g., DevOps engineer for infrastructure) and you need approval to hire. Don't escalate performance issues, minor bugs, or feature delays\u2014those are normal. Do escalate: 'We chose SQLite. At our current growth rate, we'll outgrow it in 6 months. Migrating to PostgreSQL is a 3-week project. Recommend: approve migration planning for next quarter.' or 'Our deployment pipeline is manual and error-prone. We need a DevOps engineer to build CI/CD. Estimated cost: $120k/year. Benefit: 10x faster, safer deployments.' These escalations come with data and clear recommendations, so the CEO can decide.",
+              "summary": "Escalate architectural problems, tool misfits, and hiring needs with data and recommendations."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

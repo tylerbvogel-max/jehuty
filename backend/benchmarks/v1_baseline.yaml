@@ -1,0 +1,90 @@
+test_cases:
+  - id: "far-compliance-001"
+    category: "role_specific"
+    role: "ops-finance"
+    prompt: "We received a DCAA audit notice for our CPFF contract. What immediate steps should we take to prepare, and what common findings should we proactively address?"
+    rubric:
+      quality: "Must reference specific FAR/DFARS clauses (e.g., FAR 31.2, CAS), DCAA audit procedures, and concrete compliance steps. Generic advice scores low."
+      relevance: "Should focus on CPFF contract audit prep specifically, not general audit advice. Must address cost accounting, timekeeping, and indirect rate structures."
+      completeness: "Should cover: pre-audit document prep, internal review checklist, common DCAA findings (unallowable costs, timekeeping issues, indirect rate allocation), and corrective action timeline."
+
+  - id: "far-compliance-002"
+    category: "role_specific"
+    role: "ops-finance"
+    prompt: "Draft a risk assessment for transitioning from a T&M contract to a FFP contract on our ongoing software development program."
+    rubric:
+      quality: "Must identify specific financial risks (cost overrun exposure, EAC accuracy), reference FAR contract type selection criteria (FAR 16.1), and provide quantifiable risk factors."
+      relevance: "Should address T&M to FFP transition specifically, not generic contract risk. Must consider software development context (requirement volatility, scope creep)."
+      completeness: "Should cover: cost estimation risk, technical risk, schedule risk, subcontractor flow-down implications, and recommended risk mitigation strategies."
+
+  - id: "engineer-debug-001"
+    category: "coding"
+    role: "engineer"
+    prompt: "Our FastAPI endpoint returns 422 Unprocessable Entity when clients send dates in ISO format. The Pydantic model uses `datetime` type. Debug this and suggest the fix."
+    rubric:
+      quality: "Must identify the root cause (Pydantic v2 datetime parsing strictness, timezone-aware vs naive), provide the exact fix (validator, type annotation change, or config), and explain why it works."
+      relevance: "Should be specific to FastAPI + Pydantic v2, not general Python datetime advice. Must reference actual Pydantic behavior."
+      completeness: "Should cover: root cause explanation, code fix, testing approach, and mention edge cases (timezone handling, ISO 8601 variants)."
+
+  - id: "engineer-arch-001"
+    category: "coding"
+    role: "engineer"
+    prompt: "Design a caching layer for our API that serves government contract data. Requirements: SQLite backend, single-user, responses are 2-50KB, ~100 unique endpoints, data changes daily."
+    rubric:
+      quality: "Must propose a specific caching strategy appropriate for SQLite single-user (in-memory dict, TTL-based, or HTTP cache headers), with implementation detail. Over-engineering (Redis, Memcached) for single-user scores low."
+      relevance: "Should be tailored to the constraints (SQLite, single-user, daily refresh cycle). Must not propose distributed caching solutions."
+      completeness: "Should cover: cache invalidation strategy, TTL recommendations, memory budget estimate, implementation approach (middleware vs decorator), and cache warming."
+
+  - id: "cto-security-001"
+    category: "role_specific"
+    role: "cto"
+    prompt: "Evaluate the security implications of our current architecture: FastAPI backend serving a React SPA on localhost, SQLite database, subprocess calls to Claude CLI. What are the top 3 risks and mitigations?"
+    rubric:
+      quality: "Must identify real security concerns specific to this architecture (subprocess injection via CLI args, SQLite file permissions, CORS configuration for localhost). Generic web security advice scores low."
+      relevance: "Should be specific to the described stack (FastAPI + SQLite + subprocess + localhost). Must consider the single-user personal deployment context."
+      completeness: "Should cover: at least 3 specific risks with severity assessment, concrete mitigation steps for each, and priority ordering appropriate for a personal tool."
+
+  - id: "pm-planning-001"
+    category: "strategic"
+    role: "pm"
+    prompt: "Create a prioritized feature backlog for the next sprint. Current state: basic chat works, neuron graph decomposition is complete, vector RAG is being added. Users want: better error handling, dark mode, mobile responsiveness, and conversation export."
+    rubric:
+      quality: "Must use a clear prioritization framework (value vs effort, MoSCoW, RICE). Feature descriptions should be specific enough to estimate, not vague. Must consider dependencies between features."
+      relevance: "Should reference the actual project state (neuron graph, RAG) and prioritize based on the personal-use context. Enterprise features should be deprioritized."
+      completeness: "Should cover: all 4 requested features with priority and rationale, at least 2 additional items the PM recommends, dependency mapping, and sprint capacity assumptions."
+
+  - id: "qa-testing-001"
+    category: "role_specific"
+    role: "qa"
+    prompt: "Design a test plan for the vector RAG retrieval system. It takes a user message, embeds it, searches ChromaDB, and returns relevant neuron leaves. What test cases are essential?"
+    rubric:
+      quality: "Must include specific test types: unit tests (embedding generation, similarity scoring), integration tests (ChromaDB query + SQLite fetch), and edge cases (empty index, no matches, threshold boundaries)."
+      relevance: "Should be specific to vector RAG testing, not generic API testing. Must address embedding quality validation and retrieval accuracy metrics."
+      completeness: "Should cover: happy path tests, edge cases, performance tests (latency, batch indexing), data integrity tests (index-DB consistency), and regression test strategy."
+
+  - id: "growth-strategy-001"
+    category: "strategic"
+    role: "growth"
+    prompt: "Develop a go-to-market positioning strategy for a government contractor that specializes in AI/ML solutions and is targeting SBIR/STTR opportunities. What differentiators should we emphasize?"
+    rubric:
+      quality: "Must reference specific SBIR/STTR program mechanics, evaluation criteria, and real differentiators for AI/ML in gov tech. Generic marketing advice scores low."
+      relevance: "Should be specific to government AI/ML contracting, not commercial SaaS marketing. Must address the SBIR/STTR evaluation framework."
+      completeness: "Should cover: competitive positioning, key differentiators (past performance, technical approach, team composition), proposal strategy, and teaming considerations."
+
+  - id: "critic-review-001"
+    category: "role_specific"
+    role: "critic"
+    prompt: "Review this architectural decision: We chose to use ChromaDB with fastembed for vector search instead of pgvector or FAISS. Our constraints are: SQLite backend, single Chromebook user, ~2000 documents, CPU-only. Was this the right call?"
+    rubric:
+      quality: "Must compare ChromaDB vs alternatives on the specific constraints (SQLite compat, CPU performance, document scale, persistence). Should cite concrete metrics or benchmarks if available."
+      relevance: "Should evaluate against the exact constraints given (Chromebook, CPU-only, 2K docs, SQLite). Cloud-scale considerations are irrelevant and should be noted as such."
+      completeness: "Should cover: pros/cons of chosen approach, comparison with at least 2 alternatives, performance expectations at stated scale, migration path if needs change, and final verdict with reasoning."
+
+  - id: "researcher-analysis-001"
+    category: "strategic"
+    role: "researcher"
+    prompt: "Research the current state of retrieval-augmented generation for code assistants. What embedding models perform best for code + natural language mixed content, and what chunk sizes are recommended?"
+    rubric:
+      quality: "Must reference specific embedding models with benchmarks (CodeBERT, StarCoder embeddings, bge models), cite actual research or benchmarks, and provide concrete chunk size recommendations with reasoning."
+      relevance: "Should focus on code + NL mixed content specifically, not general RAG. Must address the unique challenges of embedding code (syntax vs semantics, multi-language support)."
+      completeness: "Should cover: top 3-5 embedding models with trade-offs, recommended chunk sizes for different content types, retrieval strategy recommendations, and limitations of current approaches."

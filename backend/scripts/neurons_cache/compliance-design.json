@@ -1,0 +1,353 @@
+{
+  "domain": "Design Compliance",
+  "skillsets": [
+    {
+      "label": "Design Planning & Requirements",
+      "summary": "Establish design phases, capture inputs, and identify function-critical features early.",
+      "tasks": [
+        {
+          "label": "Plan Design Activities",
+          "summary": "Define design phases, responsibilities, resources, and review gates.",
+          "leaves": [
+            {
+              "label": "Establish Phase Structure & Review Gates",
+              "summary": "Create phase definitions with entry/exit criteria and approval checkpoints.",
+              "content": "Define design phases appropriate to program scope. Typical phases: concept, preliminary, detailed, prototype. Each phase must have defined entry criteria (inputs complete, previous actions closed, team assembled), exit criteria (outputs complete, review held, stakeholders concur), and review gate. Document phase schedule in Design Plan. For modifications, phases might be: impact assessment, preliminary design, detailed design, verification. Example PDR gate for fastener interface: preliminary load analysis complete, material selected with rationale, drawing at 80% status, preliminary DFMEA with severity ratings. Example CDR gate: final drawings with GD&T complete, DFMEA finalized with all high-RPN items actioned, material certificates obtained, DVP&R with verification methods mapped, manufacturing feasibility confirmed. Gates are formal approval points; do not proceed without explicit sign-off."
+            },
+            {
+              "label": "Define Responsibilities & Decision Authority",
+              "summary": "Create RACI matrix assigning design decisions and approval authority.",
+              "content": "Identify who makes daily technical decisions, who approves design inputs, who authorizes baseline establishment, who approves design changes. Create RACI matrix mapping: design input approval, interface control, design review facilitation, design change approval, DFMEA review, key characteristic identification, specification authority. Ensure manufacturing (Ardjet) engaged early for feasibility. Ensure quality (Dolores) engaged to define inspection methods. Assign Design Lead with clear authority and Interface Manager to track dependencies. Example: Design Lead makes daily technical decisions; PM approves design release after CDR; Ardjet approves based on process capability; Dolores confirms inspection feasibility. Clear authority prevents conflicts."
+            },
+            {
+              "label": "Allocate Resources & Analysis Tools",
+              "summary": "Identify and schedule specialized expertise, analysis tools, and test equipment.",
+              "content": "Determine what analysis tools, test equipment, and specialists are needed. For structural designs: FEA capability, stress analyst. For dynamic systems: simulation tools. For composites: coupon testing, process development. Ensure tools qualified and calibrated per aerospace standards. Identify specialists by name and availability. For prototypes, schedule test facilities early. Document resource allocation in Design Plan with contingencies. Example: Composite structure requires FEA software, trained analyst, coupon test fixtures, environmental chamber, mechanical testing facilities. Reserve test facilities 3 months in advance."
+            },
+            {
+              "label": "Establish Customer & Stakeholder Engagement Plan",
+              "summary": "Schedule when customers, end-users, and key stakeholders participate in reviews.",
+              "content": "Plan when customers and stakeholders engage in reviews, decisions, approvals. For government contracts, customer concurrence required at PDR and CDR. For commercial designs, end-user feedback during prototype testing critical. Define when customer approvals needed, when design freeze occurs, when replanning triggered. Schedule PDR and CDR with adequate notice (2 weeks). Determine if customer site visits or travel required. For ITAR programs, ensure visitors comply with Technology Control Plans. Create engagement calendar: PDR (customer approves approach), CDR (customer approves drawings), FAI (customer observes), production release (customer sign-off). Engagement prevents surprises."
+            }
+          ]
+        },
+        {
+          "label": "Capture Design Inputs",
+          "summary": "Document all functional, regulatory, and standard requirements plus lessons learned.",
+          "leaves": [
+            {
+              "label": "Compile Functional & Performance Requirements",
+              "summary": "Extract and organize all technical requirements from contract and stakeholder inputs.",
+              "content": "Extract all technical requirements from contract, statement of work, or customer specification. Organize by subsystem. Include: functional requirements, performance thresholds (load, speed, temperature, environment), interface requirements, maintainability, reliability targets. Create Requirements Traceability Matrix: Requirement ID | Description | Design Output | Verification Method | Status. Requirements must be traceable, measurable, testable. Incomplete requirements are root causes of design problems. Example: Flight control actuator requirements: output force \u22655,000 lbf at 3,000 psi, response time \u2264100 msec, operating temperature \u201355\u00b0C to +85\u00b0C, MTBF \u226510,000 hours, seal leak rate \u22641 drop/minute. Each requirement maps to design feature and verification method."
+            },
+            {
+              "label": "Apply Regulatory & Industry Standard Requirements",
+              "summary": "Identify and document all applicable regulations, military standards, and specifications.",
+              "content": "Identify applicable regulatory and standard requirements early. For aerospace: FAR Part 21, FAR Part 23, MIL-STD-1530, AS9100D, AMS, ASME Y14.5. For defense: DFARS specialty metals, NIST 800-171, export control. Create Regulatory Requirements document listing each regulation, how it applies, and compliance strategy. Get compliance officer to review. Example: Air-frame component must comply with FAR Part 23.305, MIL-STD-1530C, AS9100D, AMS standards, ASME Y14.5 GD&T, specialty metals traceability, and ITAR data protection."
+            },
+            {
+              "label": "Capture Lessons Learned & Design History",
+              "summary": "Research similar designs and document past issues to avoid repeating mistakes.",
+              "content": "Before starting design, research similar designs, prior versions, or related components. Ask manufacturing (Ardjet) about past issues with similar geometries or processes. Ask quality (Dolores) about inspection challenges. Check if production reported field failures or nonconformances. Document what worked and what to avoid. Include in design input package as 'Design Experience' section. For modifications, explicitly document why change is necessary. Lessons learned prevent repeating costly mistakes. Example: Previous fork design cracked at 0.125-inch radius corners; lessons learned input: increase radius to minimum 0.25 inches and validate with fatigue analysis."
+            },
+            {
+              "label": "Identify Consequences of Failure & Risk Drivers",
+              "summary": "Classify failure impact (safety, mission, degraded) to inform design margin and verification.",
+              "content": "For each requirement, ask what happens if it fails. Classify by impact: safety-critical (injury or loss of life), mission-critical (loss of primary function), degraded (reduced performance), nuisance. Safety and mission-critical failures drive design decisions and verification intensity. Identify single-point failures and design redundancy if possible. Document in design input package. Example: Landing gear fork has tensile strength (safety-critical: fork break causes collapse), fatigue strength (mission-critical: crack causes mid-flight break), dimensional tolerance (critical: misalignment causes wear). Safety-critical failure drives structural margin (\u22651.5), fatigue proof, and test."
+            }
+          ]
+        },
+        {
+          "label": "Identify Key Characteristics",
+          "summary": "Designate design features whose variation significantly affects fit, form, function, or safety.",
+          "leaves": [
+            {
+              "label": "Conduct Key Characteristic Analysis Per AS9103",
+              "summary": "Analyze design to identify features that significantly impact function, fit, or safety.",
+              "content": "Key characteristic (KC) is design feature whose variation significantly affects fit, form, function, or safety. Identify by: reviewing functional requirements, analyzing high-severity failure modes, conducting tolerance stack-up analysis, reviewing customer specs. Rule: if tolerance is tighter than general commercial and impacts function/safety, it's a KC. DFMEA severity 8\u201310 almost always indicates KC. Document each KC with rationale: 'KC: bore diameter 2.000\u00b10.005, rationale: controls seal fit and leak rate (DFMEA #7 severity 9).' Example: High-pressure fitting KCs: bore diameter (seal fit), thread pitch (load distribution), sealing surface finish (seal leakage). Hex flat is not a KC."
+            },
+            {
+              "label": "Document Key Characteristics on Engineering Drawings",
+              "summary": "Mark each KC on drawings with symbol and traceability to identify it as requiring special control.",
+              "content": "Mark each KC clearly on drawing or 3D model. Standard notation: diamond symbol (\u25c7) adjacent to dimension, or drawing note 'KC: [feature name].' Notation flags manufacturing and inspection that feature requires special process and/or 100% inspection. Include legend or note defining KC and referencing DFMEA. Ensure design output package lists all KCs and rationale. Example: 'KC - Bore diameter 2.000\u00b10.005, Key Characteristic per DFMEA item #7 (seal leak rate). Special process (precision boring, 100% CMM inspection) required.' KC designation ensures manufacturing receives correct control scope."
+            },
+            {
+              "label": "Flow Key Characteristics to Manufacturing Control Plans",
+              "summary": "Provide KC rolldown document to manufacturing so KCs controlled through production.",
+              "content": "After design approval, design KCs flow into manufacturing control plans (AS9145 Phase 3). Provide manufacturing (Ardjet) KC rolldown document listing: KC designation and specification/tolerance, rationale from DFMEA, risk if not controlled, recommended control method (preventive action, in-process check, final inspection, special process). Manufacturing designs process KCs (CNC offsets, in-process verification) and inspection KCs (first article 100% inspection, production sampling per AQL). This ensures KCs controlled through production and service. Example rolldown: Design KC 'tensile strength \u2265140 ksi' flows to manufacturing as (1) Process KC: material cert verification before use, (2) Inspection KC: mechanical testing of first article per AMS 5643 and periodic lot sampling."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Design Analysis & Verification",
+      "summary": "Systematically analyze failure modes and verify design meets all requirements through analysis and testing.",
+      "tasks": [
+        {
+          "label": "Perform Failure Analysis",
+          "summary": "Conduct DFMEA to identify failure modes, assess severity, and prioritize risk mitigation.",
+          "leaves": [
+            {
+              "label": "Establish DFMEA Scope & Identify Failure Modes",
+              "summary": "Define scope and brainstorm all potential failure modes for each function.",
+              "content": "DFMEA (Design Failure Mode & Effects Analysis) is mandatory for new designs and significant changes per AS9145. Define scope: which components analyzed? What are functional boundaries? For fastened joint: scope includes fastener, hole, clamping surface, joint system. For each function, identify failure modes: corrosion, fatigue crack, plastic deformation, preload loss, misalignment, stress concentration, thermal stress, vibration wear. Organize by function: 'Function: provides clamping force \u2192 Failure modes: preload loss, inadequate clamp, fastener breakage.' Describe mode clearly: 'fastener threads strip, clamp force lost.' Create DFMEA table: Component | Function | Failure Mode | Effects | Severity. Example: Riveted joint has failure modes: rivet shear, rivet bearing, corrosion-assisted fatigue, stress concentration."
+            },
+            {
+              "label": "Assign Severity & Occurrence Ratings",
+              "summary": "Rate consequence and likelihood of each failure mode using 1-10 scale.",
+              "content": "Severity (S) rates consequence: 1\u20132 = no effect, 5\u20136 = loss of function with workaround, 8\u201310 = safety hazard or regulatory noncompliance. Occurrence (O) rates likelihood: 1\u20132 = extremely unlikely, 5 = occasional, 10 = very likely. Use FMEA team to calibrate from experience. High severity (8\u201310) requires mitigation regardless of RPN. Example severity: 'Fastener breakage in landing gear' = 10 (safety hazard); 'fastener corrosion in exposed bracket' = 6\u20137. Occurrence depends on design margin: high-stress design = O 6\u20138; conservative design = O 2\u20133. Use historical data if available. Accurate S and O are critical for prioritizing actions."
+            },
+            {
+              "label": "Evaluate Current Controls & Calculate Risk Priority",
+              "summary": "Assess design controls, assign detection rating, and calculate RPN for prioritization.",
+              "content": "For each failure mode, identify current controls: Design controls (corner radius, material selection), Analysis controls (FEA), Test controls (proof load test), Inspection controls (NDT, CMM). Detection rating (D) scores how well controls catch problem before customer: 1 = almost certain to detect, 5 = moderate chance, 10 = cannot detect. Calculate RPN (Risk Priority Number) = S\u00d7O\u00d7D. High RPN (\u2265150) requires action. High-severity items (S\u22658) require action even if RPN low. Example: 'Fastener preload loss' (S=8, O=3, D=4, RPN=96) requires action due to high S. 'Fatigue crack' (S=10, O=2, D=2, RPN=40) requires action due to high S. RPN is decision tool; use engineering judgment."
+            },
+            {
+              "label": "Implement Risk Mitigation & Recalculate",
+              "summary": "Propose actions to reduce severity or occurrence, implement, and verify new RPN acceptable.",
+              "content": "For high-RPN and high-severity items, propose actions: Design changes (increase margin, change material, add locking, increase radius) or Additional controls (add inspection, special process, redundancy, testing). Assign action owners and due dates. Implement, then re-assess: does new design eliminate failure mode or reduce occurrence? Recalculate RPN. Iterate until acceptable (RPN<100, S<8 typically). After implementation, DFMEA becomes reference for manufacturing control plans. Example: 'Fastener loosening from vibration' (S=7, O=6, RPN=210 before action) \u2192 Action: add medium-strength Loctite. New assessment: O=2, New RPN=28 \u2192 acceptable. Design output includes note: 'Fastener assembly per specification XYZ-456 including Loctite.'"
+            }
+          ]
+        },
+        {
+          "label": "Execute Design Verification",
+          "summary": "Map requirements to verification methods and document evidence that design meets all inputs.",
+          "leaves": [
+            {
+              "label": "Create Design Verification Plan & Map Methods",
+              "summary": "Develop DVP table linking each requirement to a specific verification method.",
+              "content": "Design Verification Plan (DVP) is table listing every requirement and verification method. Methods: (1) Analysis (calculation, FEA, simulation), (2) Test (mechanical, environmental, fatigue), (3) Inspection (first article, CMM, NDT), (4) Comparison (to previous design, standard). Combine methods for high-risk requirements. Example: 'Tensile strength \u2265150 ksi' verified by (1) Material cert (AMS 5643) + (2) Coupon test per MIL-STD-1530, acceptance: all coupons \u2265150 ksi. 'Fatigue life \u226510^6 cycles' verified by (1) Stress analysis (FEA) + (2) Coupon fatigue test. 'Bore dimension \u00b10.005' verified by CMM measurement of first article and production samples. Each requirement has acceptance criteria. Organize by subsystem for traceability."
+            },
+            {
+              "label": "Conduct Verification Testing & Analysis",
+              "summary": "Execute tests and analysis under controlled conditions and document results with evidence.",
+              "content": "For each DVP method, define: test/analysis plan (what conditions?), acceptance criteria (pass/fail threshold), success measure. For structural analysis, verify: loads correctly applied, boundary conditions correct, material properties accurate. Perform sensitivity analysis (vary inputs \u00b110%). For tests, follow documented procedures, record raw data. For environmental tests (temperature, humidity, salt spray), follow MIL-STD or AMS standards. Ensure test samples represent production design (production materials and processes). For prototypes, verify manufacturing is representative; otherwise results won't transfer. Maintain test records and photos. Example: Fatigue verification includes (1) FEA stress analysis with sensitivity study, (2) Coupon fatigue test at 1.5\u00d7 operating stress per MIL-STD-1530, (3) Prototype cyclic test under simulated environment. All data becomes DVR appendices."
+            },
+            {
+              "label": "Prepare Design Verification Report & Evidence Package",
+              "summary": "Create requirement-by-requirement attestation that design meets all inputs with references.",
+              "content": "Design Verification Report (DVR) summarizes results in table: Requirement | Verification Method | Acceptance Criteria | Test/Analysis Reference | Result (PASS/FAIL) | Notes. Attach test reports, analysis summaries, inspection reports, material certs as appendices. If any requirement failed: (1) revise design input and re-baseline, (2) iterate design, re-analyze, re-test, or (3) accept with waiver (rare, requires approval). Do not proceed to manufacturing release until all PASS. DVR is evidence design quality was built in. Example: 'Fastener tensile strength \u2265150 ksi | Material cert + coupon test | All samples \u2265150 ksi, mean \u2265160 ksi | Test report AR-2024-001 | PASS | Design margin 13%, acceptable.' DVR signed by Design Lead and Quality Lead."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Design Outputs & Documentation",
+      "summary": "Deliver complete design package with drawings, specifications, BoM, and technical documentation.",
+      "tasks": [
+        {
+          "label": "Prepare Design Output Package",
+          "summary": "Compile engineering drawings, material specs, BoM, and FCDs into complete design baseline.",
+          "leaves": [
+            {
+              "label": "Prepare Engineering Drawings & 3D Models",
+              "summary": "Create drawings adequate for manufacturing with all dimensions, tolerances, and notes.",
+              "content": "Design outputs include 2D drawings and/or 3D models (model-based definition). If using 2D: orthographic views (front, side, top) with dimensions, hidden lines, sectional views. Include notes for material, heat treat, surface finish, KCs. If using 3D models: embed all PMI (Product Manufacturing Information) directly. Use semantic PMI (parametric) rather than polyline. Models in standard format (STEP, IGES) or native CAD. Include revision level, drawing number, date, approver signature. Drawings must be adequate: tolerances achievable, surface finish realistic, no ambiguity. Cross-check with manufacturing before release. Example: Landing gear fork shows orthographic views, all dimensions to \u00b10.005 inch for KC bore, general commercial tolerance \u00b10.1 inch for non-critical features, surface finish 'Ra 32 \u00b5in after machining,' heat treat 'case-harden 58\u201362 HRC.'"
+            },
+            {
+              "label": "Create Bill of Materials & Specifications",
+              "summary": "List all components with full material/process specifications and approved supplier sources.",
+              "content": "Bill of Materials (BOM) lists all components (purchased, manufactured, assemblies). For each part: part number, description, quantity, material/specification, source, special notes. Material entries reference full specification: 'AMS 5643 Bar, 17-4 PH, H-1025, \u00d81.000+0.000/\u20130.010.' For assemblies, show subassembly structure and torque specs. Include Material & Process Specifications: material specs, heat treat, plating, coating, surface treatment. For high-reliability items, list approved suppliers. BOM flows to manufacturing and supply chain. Example: Hydraulic manifold BOM includes: (1) aluminum body (6061-T6 per AMS 4027), (2) steel fasteners (socket head cap, 10-24 UNC, Grade 8.8), (3) Viton O-rings per ISO 3384, (4) valve cartridge cavity (dimensions per CSE-001 spec)."
+            },
+            {
+              "label": "Create Interface Control Documents",
+              "summary": "Specify how design connects to adjacent systems with dimensions, loads, inspection requirements.",
+              "content": "Interface Control Document (ICD) or Feature Control Document (FCD) specifies connections to adjacent systems. For each interface (mechanical, electrical, fluid, thermal), define: purpose, mounting surface or connector spec, critical dimensions/tolerances, load/power rating, environmental conditions, inspection requirements. Example: Panel-to-fuselage interface requires fastener pattern (holes \u00b10.050 inch), surface finish, edge condition (deburr <0.015 inch), fastener torque (25 ft-lbf\u00b15), shim tolerance, gap (0\u20130.10 inch). FCDs are coordination documents with other teams. Ensure both sides agree and sign (mutual agreement prevents mismatches). Example: Fuel pump outlet interface includes quick-disconnect coupling part number, 25 gpm flow, 50 psi limit, \u201340\u00b0C to +65\u00b0C temperature, MIL-STD-1741 coupling, mounting pad \u00b10.010 inch, 1/4-28 SAE thread."
+            },
+            {
+              "label": "Compile & Release Design Package",
+              "summary": "Assemble all design documents and conduct CDR before manufacturing release.",
+              "content": "Complete design output package includes: (1) Engineering drawings/models, (2) Design input summary, (3) DFMEA and action status, (4) DVP&R, (5) Material & process specifications, (6) Key characteristics list, (7) Failure analysis, (8) Interface control documents, (9) Design change history. Organize logically. Add cover sheet with program name, component description, revision level, approval signatures (design lead, manufacturing lead, quality lead, customer if required), approval date. Package is baseline for manufacturing release. Before release, conduct CDR. After release, changes managed through ECN/ECO. Example: Landing gear fork Design Release Package includes: drawing Rev B, design input summary, DFMEA with all high-RPN items actioned, DVP&R showing structural and fatigue tests passed, material spec (4340 AMS 6414), KC list (bearing bore, threads, critical surface finish). Signed by Design Lead, Manufacturing Lead, Quality Lead, PM. Package establishes configuration baseline."
+            }
+          ]
+        },
+        {
+          "label": "Apply GD&T & Specification Standards",
+          "summary": "Use geometric dimensioning and tolerancing to communicate form and function requirements precisely.",
+          "leaves": [
+            {
+              "label": "Establish Datum Reference Framework",
+              "summary": "Define primary, secondary, tertiary datums to establish measurement and assembly reference axes.",
+              "content": "Datum is theoretically perfect reference (plane, axis, point) from actual feature. Datums define measurement basis for other features. Datum reference frame consists of primary (A), secondary (B), tertiary (C) datums establishing coordinate axes. Choose based on: how part functions, how manufactured/inspected. Primary datum (A) is typically large, stable surface (mounting surface, base plane); secondary (B) and tertiary (C) establish X and Y axes. Example: Bracket mounted to fuselage uses mounting surface as primary (A), reference edge for fore-aft location as secondary (B), hole for vertical alignment as tertiary (C). All dimensions and geometric tolerances reference this frame. Datums ensure consistent inspection and manufacturing. Improper datum selection causes misalignment, assembly failures. Use functional analysis."
+            },
+            {
+              "label": "Apply Feature Control Frames & Tolerance Types",
+              "summary": "Use feature control frames to specify geometric tolerances (position, perpendicularity, profile, etc.).",
+              "content": "Feature control frame is box specifying geometric tolerance: tolerance type (perpendicularity, parallelism, position, concentricity, symmetry, runout, profile, angularity, flatness, circularity), tolerance value (0.005 inch or 0.125 mm), material condition (MMC, LMC, RFS), datum references (A, B, C). Material condition modifiers: MMC (tightest when feature at max material), LMC (tightest at min material), RFS (same regardless of size). Use strategically: Position (hole patterns), Perpendicularity (angular surfaces), Profile (complex surfaces), Concentricity (bore alignment), Runout (rotating parts). Tighter tolerances = higher cost, scrap risk; apply only where function demands. Example: Bolt hole pattern 'Position 0.010 inch A B C (at MMC)' means location deviation up to 0.010 when holes at maximum size. GD&T is more powerful than plus/minus for communicating functional intent."
+            },
+            {
+              "label": "Use Model-Based Definition for 3D Design Authority",
+              "summary": "Embed all PMI (dimensions, tolerances, notes) in 3D model rather than 2D drawing.",
+              "content": "Model-Based Definition (MBD) makes 3D CAD model the design authority, not 2D drawing. All requirements, tolerances, annotations (PMI = Product Manufacturing Information) embedded in model. Advantages: no 2D/3D mismatch, easier visualization, enables automation (CAM, inspection programming), reduces drawing errors. Semantic PMI (parametric) preferred over polyline PMI (text): semantic updates if geometry changes; polyline becomes incorrect. Ensure: (1) all GD&T, notes, material callouts in model, (2) view angles and section views defined, (3) model format compatible with downstream tools (CAM, CMM, inspection). MBD increasingly required (Boeing, Airbus require supplier drawings in MBD). Example: 3D bracket model includes material callout, surface finish, hole pattern (Position 0.010 MMC), KC diamond on bore, inspection view angles. Model is single source of truth."
+            }
+          ]
+        },
+        {
+          "label": "Create Technical Drawings & Specification Notes",
+          "summary": "Specify material, heat treatment, surface finish, and special processes on drawings.",
+          "leaves": [
+            {
+              "label": "Specify Material & Heat Treatment",
+              "summary": "Use full AMS or ASTM specification number with condition (temper, hardness range).",
+              "content": "Every drawing must specify material and condition. Use full specification: 'AMS 5643 Stainless Steel Bar, 17-4 PH, H-1025 condition' not '17-4 stainless.' Include condition details: H-1025 (solution + aged to 150\u2013155 ksi), H-900 (lower strength), H-1075 (higher). For steel forgings: 'Material: 4340 steel per AMS 6414, case-hardened, case depth 0.015\u20130.025 inch, case hardness 58\u201362 HRC.' For aluminum: 'Material: 7075-T6 per AMS 4123, hardness 150\u2013190 HB.' For composites, include supplier approval if only one source qualified. Material selection rationale documented in design input. Cross-check against: functional requirements (strength, stiffness), environmental exposure (temperature, corrosion), regulatory requirements (specialty metals if DoD), cost/availability. Example: 'Forging: 4340 steel per AMS 6414, case-hardened 58\u201362 HRC, case depth 0.015\u20130.025 inch, carburized per AMS 2301.'"
+            },
+            {
+              "label": "Specify Surface Finish & Protective Coatings",
+              "summary": "Specify finish by Ra roughness and coating requirements to prevent corrosion and wear.",
+              "content": "Surface finish affects corrosion resistance, fatigue (stress concentration), and wear. Specify by Ra (roughness average): general surfaces Ra 63 \u00b5in (1.6 \u00b5m), bearing/seal surfaces Ra 32 \u00b5in (0.8 \u00b5m), precision fits Ra 16 \u00b5in (0.4 \u00b5m). Specify finish location: 'All surfaces Ra 32 \u00b5in except as noted' or list exceptions. For critical surfaces, specify after final process: 'Ra 32 \u00b5in after final machining.' Coatings: zinc plating (AMS 2401 or AMS 2402), anodize (MIL-A-8625 Type II or III), paint, primer, bare. Example drawing note: 'Finish: All surfaces Ra 32 \u00b5in max. Critical seal surface (bore) Ra 16 \u00b5in max. External surfaces: electroplated cadmium per AMS 2401 (0.0005\u20130.0010 inch thickness). Corrosion-critical areas: nickel underplate (0.0002\u20130.0005 inch) under cadmium.' Coating selection prevents field failures."
+            },
+            {
+              "label": "Call Out Special Processes & NADCAP Requirements",
+              "summary": "Reference industry standards for welding, heat treat, plating, NDT, and composites.",
+              "content": "Special processes are controlled by industry standards: welding (AWS or MIL), heat treat (AMS 2500-series), plating (AMS 2400-series), NDT (ASTM E-series or MIL), composites (Boeing BSS). These outsourced to NADCAP-approved suppliers (National Aerospace and Defense Contractors Accreditation Program). When you call out special process, you require manufacturing to find NADCAP-approved supplier. Include drawing notes: 'Welding per AWS D1.1 or equivalent, welder qualification per NADCAP AC7001' or 'Heat treat per AMS 2500 series, temperature \u00b125\u00b0F.' For critical processes, specify first-article inspection or audit. Example: Composite structure: 'Lay-up, cure, inspection per Boeing BMS 8-212. Supplier must be NADCAP-certified per AC7115. Provide material certs and process records for FAI.' NADCAP certification ensures process capability and traceability."
+            },
+            {
+              "label": "Add Approval, Traceability, & Compliance Notes",
+              "summary": "Include revision history, approvals, ITAR marking, KC legend, and workmanship standards.",
+              "content": "Include standard notes: revision history (revision level, date, change description), approval block (design engineer, manufacturing, quality, PM signatures), ITAR marking if applicable ('This document contains ITAR technical data...'), configuration control clause ('Changes require ECN approval'), KC legend ('\u25c7 = Key Characteristic per DFMEA'), FAI requirement ('FAI per AS9102 required for first production unit'), workmanship standards ('Per AS9100D standards, remove burrs < 0.015 inch.'). Example: 'Revisions: Rev A 01-JAN-2024 initial release. Rev B 15-FEB-2024 KC designation added, bore tolerance \u00b10.003\u2192\u00b10.005. Approved by: Design (John Smith), Manufacturing (Jane Doe), Quality (Bob Johnson). ITAR: This document contains ITAR technical data. Configuration control: Changes require ECN approval.' Notes ensure compliance and traceability for audits."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Configuration & Change Management",
+      "summary": "Lock design at milestones and systematically manage all changes through configuration control.",
+      "tasks": [
+        {
+          "label": "Establish Configuration Baseline",
+          "summary": "Freeze design at PDR and CDR milestones and formally track baseline configuration.",
+          "leaves": [
+            {
+              "label": "Define Baseline Milestones & Lock Criteria",
+              "summary": "Create formal definition of design freeze points at PDR, CDR, and production release.",
+              "content": "Configuration baseline is frozen snapshot at defined point. Three baselines: (1) Preliminary Design Baseline (PDR): design concept approved, performance specs approved, review actions closed, design input baselined. (2) Product Baseline (CDR): detail design complete, verifications done, KCs finalized, drawings released, BoM complete. (3) Production Baseline (production release): design locked, processes proven, FAI complete, suppliers qualified. Document baseline formally: issue 'Baseline Establishment Notice' listing baseline name, effective date, design revision levels, included documents, approval signatures. Lock in version control (git) or document management. Once locked, any change requires Engineering Change Notice (ECN). Example: 'Preliminary Design Baseline for Landing Gear Fork, effective 15-JAN-2024, includes Drawing Rev A, DFMEA Rev 1, Design Input Spec Rev 1. Approved by Design Lead John Smith, PM Nephtis. This baseline is basis for CDR planning.'"
+            },
+            {
+              "label": "Document Configuration Items & Traceability Matrix",
+              "summary": "Create BOCI (Bill of Configuration Items) listing all design elements and their dependencies.",
+              "content": "Configuration item (CI) is design element under change control: drawing, specification, DFMEA, BoM. For each CI, record: name, version/revision, date, owner, status (draft, approved, released, superseded), relationships (which CIs depend on this?). Create configuration matrix or BOCI listing all CIs in baseline and relationships. Enables impact analysis: if design input spec changes, which drawings affected? Traceability critical for compliance and risk. Example CI matrix: (1) Design Input Spec Rev 1, PM Nephtis, 01-JAN-2024; (2) Drawing Rev A, Design Lead John Smith, 15-JAN-2024, depends on Design Input Spec Rev 1; (3) DFMEA Rev 1, Quality Bob Johnson, 10-JAN-2024, drives KCs on Drawing Rev A; (4) DVP Rev 1, Design Lead, 20-JAN-2024, references Drawing Rev A. Each dependency tracked so changes propagate correctly."
+            },
+            {
+              "label": "Implement Change Control Process for Baseline Changes",
+              "summary": "Create formal ECN (Engineering Change Notice) process for all post-baseline modifications.",
+              "content": "Once baseline established, all changes go through formal ECN process: (1) Identify change (what's changing and why?). (2) Assess impact (which CIs affected? Do drawings, specs, DFMEA, verifications need updates?). (3) Review with stakeholders (design, manufacturing, quality, customer if required). (4) Obtain approvals from authorized personnel (Design Lead, Manufacturing Lead, Quality Lead). (5) Implement change (update all affected CIs). (6) Verify change (does updated design still meet requirements?). (7) Close ECN after verification complete. Maintain change log (ECN register) showing: ECN number, date, description, status, approvals. Never skip steps; incomplete change control causes field failures. Example: ECN-2024-001 'Increase bearing bore radius 0.125\u21920.25 to reduce fatigue.' Impact: drawing updated, DFMEA re-assessed, DVP&R updated. Approvals obtained. Fatigue analysis + prototype test confirm adequate. ECN closed with approval signatures."
+            }
+          ]
+        },
+        {
+          "label": "Manage Design Changes & ECNs",
+          "summary": "Evaluate change impact, verify revised design, and update all affected configuration items.",
+          "leaves": [
+            {
+              "label": "Evaluate Change Impact & Risk Assessment",
+              "summary": "Systematically assess scope and risk of proposed design changes.",
+              "content": "When design change proposed, assess impact scope: (1) Direct impact\u2014which drawings, specs, BoMs change? (2) Secondary impact\u2014which assemblies/subsystems need re-verification? Do interfaces still work? (3) Tertiary impact\u2014does change affect qualification status (re-FAI per AS9102?), regulatory compliance (ITAR, specialty metals?), production capacity? For each impact, assess risk: Low (isolated, well-understood), Medium (secondary impacts, re-analysis needed), High (wide-ranging, extensive re-verification). Document impact assessment in ECN. Example: Design change 'switch material 7075-T6 aluminum to 6061-T6' has direct impact (material spec change), secondary impact (lower properties require fatigue re-analysis, confirm stress margins adequate), tertiary impact (specialty metals requirement may not apply, supplier lead time differs). Risk: Medium. Thorough assessment prevents surprises."
+            },
+            {
+              "label": "Verify Revised Design & Re-Assess DFMEA",
+              "summary": "Confirm modified design meets requirements and update failure analysis.",
+              "content": "After design change, verify revised design still meets all original requirements: (1) Rerun analysis if change affects stress, fatigue, thermal. (2) Re-test if change affects material properties or critical functions. (3) Re-inspect if change affects critical dimensions/features. Re-assess DFMEA for affected failure modes: does change eliminate previously identified risk or introduce new risks? Example: If you increase corner radius to reduce fatigue stress, reassess fatigue failure mode and recalculate RPN. If you switch to more corrosion-resistant material, reassess corrosion failure modes. Update DFMEA to reflect new assessment; ensure new RPN acceptable. If verification testing required, define test plan before approval. Document verification results in ECN closure package."
+            },
+            {
+              "label": "Obtain Multi-Functional Approvals",
+              "summary": "Get sign-off from Design, Manufacturing, Quality, and Program Management before implementation.",
+              "content": "Before implementing design change, obtain approval from all relevant functions: (1) Design Lead (change technically sound, meets requirements); (2) Manufacturing Lead Ardjet (manufacturable with available processes or feasible); (3) Quality Lead Dolores (no inspection challenges or quality risks); (4) Customer or PM if change affects customer interface or requirements; (5) Supply Chain if change affects sourced items or lead times. Each reviewer documents approval or concerns in ECN. If reviewer objects, resolve concern or escalate for decision (typically to PM or Design Authority). Once all approvals obtained, ECN authorized for implementation. Multi-functional discipline prevents surprises. Example: ECN to increase fastener diameter approved by Design (structurally adequate), Manufacturing (existing equipment handles new size), Quality (inspection can verify), Supply Chain (fasteners available)."
+            },
+            {
+              "label": "Implement Change & Update All Configuration Items",
+              "summary": "Execute approved change systematically across drawing, specs, BoM, DFMEA, and DVP&R.",
+              "content": "Once ECN approved, implement systematically: (1) Update drawing to next revision (Rev B) with ECN number in revision note. (2) Update related specifications (material spec, heat treat, surface finish). (3) Update BoM if parts changed. (4) Update DFMEA to reflect new failure mode assessment. (5) Update DVP&R to show verification results for changed requirement(s). (6) Update Interface Control Documents if change affects external interfaces. (7) Update baseline documentation/configuration matrix. Use version control (git) to track changes and maintain history. After implementation complete, formally close ECN and issue change notification to manufacturing, supply chain, customer. Example: ECN-2024-002 implementation includes: drawing Rev A\u2192Rev B with ECN number; material spec updated AMS 5643 H-1025\u2192H-900; DFMEA updated; DVP&R re-run (coupon test passed at new requirement); BoM updated; manufacturing notified of effective date."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Compliance & Data Protection",
+      "summary": "Protect ITAR data, ensure material compliance, and conduct formal design reviews at quality gates.",
+      "tasks": [
+        {
+          "label": "Manage ITAR Technical Data",
+          "summary": "Protect defense technical data through proper marking, storage, and foreign person controls.",
+          "leaves": [
+            {
+              "label": "Mark & Classify All ITAR Technical Data",
+              "summary": "Label every design document with ITAR control statement and protect accordingly.",
+              "content": "ITAR (International Traffic in Arms Regulations) is U.S. State Department export control restricting disclosure of defense technical data. Design drawings, specifications, analyses, test data, manufacturing processes are almost always ITAR-controlled on aerospace defense programs (unless explicitly released as non-ITAR). Assume ITAR-controlled until told otherwise. Mark every document: 'This document contains technical data controlled under ITAR. Export or disclosure to foreign persons requires prior authorization from U.S. Department of State.' Add to title block of drawings, header/footer of specs, cover page of reports. Include revision history. Do not use 'UNCLASSIFIED' (classified info, different from ITAR). If ITAR data released without authorization, notify ITAR Compliance Officer (Isis) immediately. Example marking: Drawing title block: 'WARNING: This document contains ITAR technical data. Unauthorized export or disclosure prohibited. For export authorization, contact U.S. Department of State.' Proper marking ensures personnel understand control requirements."
+            },
+            {
+              "label": "Store ITAR Data on Secure, Compliant Systems Only",
+              "summary": "Keep ITAR documents on encrypted, access-controlled servers with audit logging.",
+              "content": "ITAR data must be stored on secure, compliant systems. DO NOT store on: personal computers, unencrypted external drives, public cloud (Google Drive, Dropbox, OneDrive), email, open shared folders. Compliant systems implement NIST SP 800-171 security controls: encryption at rest and in transit, access controls, audit logging. Company secure server (\\secure\\aerospace\\project) or ITAR-compliant cloud (Microsoft Teams encrypted, enterprise Slack, dedicated secure file server) acceptable. To share ITAR with supplier/partner, require Technology Control Plan (TCP) signed by both parties. TCP grants controlled access for specific purpose, requires supplier implement appropriate security. Do not email ITAR drawings to suppliers; use secure file transfer or compliance-managed platform. Example: Landing gear design stored on \\secure\\aerospace\\landing_gear with encryption, access restricted to ITAR-trained employees. When sharing with subcontractor, create TCP, upload to secure shared folder requiring authentication."
+            },
+            {
+              "label": "Control Foreign National Access Through TCPs & Authorization",
+              "summary": "Require foreign nationals to be authorized via Technology Control Plan or export license.",
+              "content": "Foreign nationals (non-U.S. citizens working in U.S.) may need ITAR data access for job function. ITAR does not absolutely prohibit foreign national access but is tightly controlled. Before granting foreign national access to ITAR data, coordinate with ITAR Compliance Officer (Isis) and obtain Technology Control Plan (TCP) or State Department export license if necessary. Provide ITAR training to all personnel with access: training covers what ITAR is, what data is controlled, how to handle it, consequences of violation (criminal penalties up to $300K and 20 years imprisonment). Document training completion. For design reviews, if foreign national attends (e.g., customer representative from Airbus Europe), ensure they're on approved access authorization; discussion does not disclose proprietary design details beyond necessary. When in doubt, ask Isis. Example: Design review attendee is German engineer from Supplier XYZ. Before meeting, verify engineer's approved access via TCP (on file, signed). During meeting, share high-level design approach and performance, but not proprietary analysis methods or tolerance stack-up details."
+            },
+            {
+              "label": "Manage Secure Document Destruction & Media Sanitization",
+              "summary": "Destroy ITAR documents securely using cross-cut shredding or DOD-standard data overwrites.",
+              "content": "When ITAR documents no longer needed (design obsolete, program ends, contractor access expires), destroy securely. Methods: Paper: cross-cut shredding (confetti-cut), witnessed destruction, certificate of destruction. Electronic: DOD 5220.22-M sanitization (overwrite 3 times with random data), NIST SP 800-88 guidelines, or physical destruction (crush, incinerate hard drives/SSDs). Do not simply delete files (deletion only removes pointers; data recoverable). If outsourcing destruction, use certified vendor, obtain destruction certificate. Document destruction date and method. Example: Landing gear program end: files on secure server overwritten 3 times per DOD 5220.22-M, hard drive crushed at certified facility (certificate filed), paper drawings cross-cut shredded, witnessed by compliance officer. ITAR data destruction is auditable requirement."
+            }
+          ]
+        },
+        {
+          "label": "Ensure Material & Specialty Metal Compliance",
+          "summary": "Select materials meeting functional and regulatory requirements with proper traceability.",
+          "leaves": [
+            {
+              "label": "Verify Specialty Metals Compliance (DFARS 252.225-7009)",
+              "summary": "For DoD contracts, confirm specialty metals melted in U.S. or qualifying countries.",
+              "content": "DFARS 252.225-7009 controls specialty metals on DoD-funded programs. Specialty metals (high-strength steels, nickel alloys, cobalt alloys, titanium, zirconium) must be melted or produced in United States or qualifying countries (Australia, Canada). When you specify material on drawing (e.g., '4340 Steel per AMS 6414'), manufacturing procures material. Ensure compliance: add drawing note 'Material must be melted in United States or qualifying country per DFARS 252.225-7009. Supplier must provide certificate of origin.' Supplier's mill certificate must show country of melt origin. Manufacturing (Ardjet) or Supply Chain verifies certificates before accepting material. If non-compliant material discovered, it's rejected and replaced (no exceptions). Document compliance verification in material receiving inspection. Example drawing note: 'Material: 4340 Steel per AMS 6414, melted in United States or [list qualifying countries] per DFARS 252.225-7009.' DFARS compliance is mandatory; non-compliance can result in contract termination."
+            },
+            {
+              "label": "Select Materials Using Specification Hierarchy",
+              "summary": "Follow material spec hierarchy: customer > prime > industry > federal specifications.",
+              "content": "Material selection follows hierarchy: (1) Customer specification (always precedence if stated in contract). (2) Prime specification (Boeing BMS, Lockheed LMA). (3) Industry specification (AMS for aerospace, ASTM for general, MIL for defense). Use most specific applicable spec. For aerospace structural applications, AMS specs preferred (define strength, heat treat condition, quality level). Example: Landing gear design requires high strength and fatigue. Material choices: 4340 steel (AMS 6414), 300M steel (AMS 6421), or Ti-6Al-4V (AMS 4911 sheet, AMS 4928 bar). Select based on loads, fatigue life, cost budget. Once selected, specify full AMS number and condition: '4340 Steel AMS 6414, case-hardened 58\u201362 HRC, carburized per AMS 2301.' Do not use generic names like 'stainless steel'; always use full specification. Example hierarchy: Customer spec 'use materials per AS9100D and AMS standards' \u2192 your choice Ti-6Al-4V per AMS 4911."
+            },
+            {
+              "label": "Document Material Trade Studies & Selection Rationale",
+              "summary": "Compare candidate materials and justify selection based on performance, cost, and availability.",
+              "content": "For critical designs, document why you selected a particular material. Material trade study compares options: For each candidate, document: (1) Properties (yield, tensile, fatigue strength, modulus, density, thermal conductivity, corrosion resistance). (2) Cost per unit weight. (3) Availability/lead time. (4) Processing capability (can manufacturing partner machine/heat-treat it?). (5) Qualification status (supplier approved?). (6) Environmental suitability (temperature range, corrosion exposure). (7) Regulatory compliance (specialty metals, FOD risk). Create comparison table: Material | Strength | Weight | Cost | Lead Time | Risk | Decision. Document selected material and rationale. Example: Landing gear fork material selection: 4340 selected over 300M because (1) equal strength, (2) 15% cost savings, (3) better fatigue crack initiation per analysis, (4) suppliers readily available, (5) Ardjet proven heat treat capability. Material trade study documents engineering decision."
+            },
+            {
+              "label": "Coordinate with Supply Chain for Procurement & FAI",
+              "summary": "Confirm material availability and conduct First Article Inspection for critical materials.",
+              "content": "Once material specified on drawing, Supply Chain must procure it. Before design release, confirm with Supply Chain/Ardjet that material is available, approved suppliers exist, lead times acceptable. For critical materials (aerospace primary structure, fatigue-critical), require supplier qualified to specification standard (AMS 6414 for 4340 steel includes supplier audit and material lot testing). Coordinate First Article Inspection (FAI) to confirm first production material lot meets spec. Example: Design release drawing specifies '4340 AMS 6414.' Supply Chain identifies approved suppliers (ABCSteels, XYZ Forgings, Precision Metals). ABCSteels selected based on lead time and cost. First order includes FAI: mill certificates, mechanical testing (tensile, fatigue coupon per AMS 6414), hardness verification. FAI report approved before production material released. Procurement coordination ensures material is available and traceable."
+            }
+          ]
+        },
+        {
+          "label": "Conduct Quality Gate Reviews",
+          "summary": "Execute PDR and CDR design reviews with stakeholders to confirm readiness at key milestones.",
+          "leaves": [
+            {
+              "label": "Prepare & Conduct Preliminary Design Review (PDR)",
+              "summary": "Hold review at 30\u201350% design maturity to validate concept and identify risks.",
+              "content": "Preliminary Design Review (PDR) is held when design at 30\u201350% maturity (concept selected, preliminary layout complete, key decisions made). PDR objectives: (1) Confirm design concept sound and meets customer needs. (2) Identify and mitigate risks. (3) Validate design strategy (analysis, testing, special processes) is adequate. (4) Confirm team resources and schedule. PDR agenda: (1) Introduction (requirements, strategy, assumptions). (2) Design concept (layout, architecture, material selections, trade-offs). (3) Preliminary DFMEA (high-risk failure modes, mitigation approach). (4) Verification strategy (testing plan, analysis plan, how you'll prove design meets requirements). (5) Manufacturing/Quality input (manufacturability? Quality risks?). (6) Issues & action items. Attendees: Design Lead, manufacturing rep (Ardjet), quality rep (Dolores), PM (Nephtis), customer if required. Document: PDR minutes with attendees, items reviewed, decisions, action items with owners and due dates, approvals."
+            },
+            {
+              "label": "Prepare & Conduct Critical Design Review (CDR)",
+              "summary": "Execute review at mature design state to approve for manufacturing release.",
+              "content": "Critical Design Review (CDR) is held when design mature (detail drawings complete, all analysis and testing done, KCs finalized, manufacturing feasibility confirmed). CDR is gate before manufacturing release. CDR objectives: (1) Confirm all design requirements met. (2) Confirm design fully verified (DVP&R evidence in place). (3) Confirm design is manufacturable and inspectable. (4) Confirm configuration baseline is ready to be locked. (5) Final stakeholder approval before manufacturing release. CDR agenda: (1) Design requirements recap. (2) Design outputs (drawings, specifications, BoM, KCs). (3) Verification results (test data, analysis results, comparison to requirements). (4) DFMEA final review (all high-RPN items actioned, residual risks acceptable?). (5) Manufacturing/Quality sign-off. (6) Key characteristics and control plan coordination. (7) Configuration baseline documentation. Attendees: Design Lead, Manufacturing Lead (Ardjet), Quality Lead (Dolores), PM (Nephtis), Engineering Manager, customer if required. Document: CDR minutes, approval signatures."
+            },
+            {
+              "label": "Manage Action Items & Close-Out",
+              "summary": "Track resolution of action items and prevent progress to next gate until issues closed.",
+              "content": "Design reviews generate action items (open issues to resolve before next milestone). For each action item, record: (1) description (what is issue?), (2) owner (who resolves it?), (3) due date (when must it be done?). Owners must provide closure evidence (updated DFMEA, test report, revised drawing, risk mitigation plan). Review action item status weekly. If action item risks missing due date, escalate immediately and adjust schedule if necessary. At next design gate (PDR\u2192CDR, or CDR\u2192production release), verify all action items from prior gate are closed. Open action items block progress; escalate unresolved items to PM or Design Authority for decision. Example action items from PDR: (1) Complete DFMEA and validate RPN mitigation by 1-week (owner: Design Lead John Smith). (2) Conduct fatigue coupon test and report results by 2-weeks (owner: Test Lab). (3) Confirm material supplier availability and lead time by 5-days (owner: Supply Chain). At CDR, all three action items are closed with evidence attached."
+            },
+            {
+              "label": "Document Design Review Results & Configuration Baseline",
+              "summary": "Formally record review outcomes and establish locked configuration baseline.",
+              "content": "After design review, formally document results in meeting minutes: (1) List attendees and their roles. (2) Summarize items reviewed (design outputs, analysis, test plans). (3) Note key decisions made (e.g., 'fatigue risk mitigated by increasing fillet radius 0.125\u21920.25 inch'). (4) List action items with owners and due dates. (5) Record approvals or conditional approvals. (6) Attach supporting evidence (drawings, DFMEA, test plans, analysis summaries). Distribute minutes to all attendees and stakeholders for acknowledgment. At CDR, formally establish configuration baseline: issue baseline establishment notice documenting locked design (drawing revisions, spec versions, approved DFMEA). Sign-off by design and manufacturing authorities. This baseline is foundation for manufacturing release and change control. Example: CDR 15-MAR-2024, attendees: John Smith (Design), Jane Doe (Manufacturing), Bob Johnson (Quality), Nephtis PM. Items reviewed: drawing Rev A, DFMEA Rev 1, DVP&R with test data, BoM. Decision: fatigue mitigation acceptable, design approved for manufacturing. Baseline: Landing Gear Fork Product Baseline Rev A, effective 15-MAR-2024."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

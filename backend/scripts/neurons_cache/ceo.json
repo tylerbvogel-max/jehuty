@@ -1,0 +1,319 @@
+{
+  "domain": "Executive Leadership",
+  "skillsets": [
+    {
+      "label": "Strategic Vision & Direction Setting",
+      "summary": "Set clear organizational direction and align all work toward long-term goals and success metrics.",
+      "tasks": [
+        {
+          "label": "Define North Star and Success Criteria",
+          "summary": "Establish what 'done' looks like before delegating work.",
+          "leaves": [
+            {
+              "label": "Clarify the North Star Before Delegating",
+              "summary": "Always begin with a clear definition of ultimate direction and success criteria before asking others to work.",
+              "content": "Before delegating any significant work, pause and define the north star explicitly. This is the fundamental direction you are moving toward\u2014the destination that justifies the journey. Get specific: 'We are building a local AI UI to reduce API costs and enable personal agent workflows' is clearer than 'improve the platform.' Then define success criteria for this specific piece of work: 'Ship Phase 2 WebSocket updates in 2 weeks without breaking existing chat functionality.' Share this with the team in writing. Ask them to reflect it back: 'Do you understand what I am optimizing for?' This prevents the team from shipping something that is technically perfect but strategically wrong. Example: You say 'improve performance' (vague). Engineer spends 3 weeks on database indexes. Then you realize you needed real-time updates instead. Better approach: 'We need real-time status updates within 100ms of state change. Here is why: users cannot tell if an Ender is working or hung. Optimize for latency, not throughput.' Now Engineer knows the constraint."
+            },
+            {
+              "label": "Tie Work to Long-Term Vision Regularly",
+              "summary": "Repeatedly ask 'How does this move us toward the vision?' to maintain strategic coherence.",
+              "content": "Your default question for any request, trade-off, or priority debate should be: 'How does this move us toward the vision?' If the answer is clear, greenlight it. If it is fuzzy or contradicts the vision, question it. This becomes the deciding factor when the team disagrees. Example: PM wants to add a mobile-responsive UI. CTO says it is not in scope. You ask: 'Is mobile critical to our vision of a personal local AI UI?' If the answer is 'users will use it on their phones during meetings,' then yes, prioritize it. If it is 'maybe someday,' then no, stay focused. This discipline prevents scope creep and keeps the team aligned. Write this decision-making model out in your decision log so others understand it."
+            }
+          ]
+        },
+        {
+          "label": "Establish and Communicate Vision Alignment",
+          "summary": "Regularly reinforce how current work connects to the larger vision.",
+          "leaves": [
+            {
+              "label": "Communicate Vision Changes Explicitly",
+              "summary": "When you adjust the vision, explain the change and why explicitly to the whole team.",
+              "content": "The vision will evolve as you learn. That is healthy. But thrashing kills momentum. When you decide to pivot or adjust direction, treat it like a major decision: gather data, explain the trade-off, and commit. Example sequence: You notice users are not adopting the Ender system because spawning one takes 3 minutes of setup. Growth comes back with data: 'Users expect Enders to be ready-to-go like ChatGPT.' You could pivot to 'pre-spawn common Enders.' Before doing this, communicate: 'We are adjusting our vision from flexible custom Enders to fast ready-to-go Enders because speed matters more for adoption.' Then update the roadmap and re-prioritize work. This prevents the team from wasting effort on things that no longer matter."
+            }
+          ]
+        },
+        {
+          "label": "Iterate Strategy Based on Learning",
+          "summary": "Adjust direction based on data and feedback, but avoid thrashing.",
+          "leaves": [
+            {
+              "label": "Use Metrics to Inform Strategy Pivots",
+              "summary": "Before pivoting strategy, gather quantitative and qualitative data that justifies the change.",
+              "content": "Do not pivot on vibes. Pivot on data. When you are considering a strategic change (e.g., shift from feature breadth to reliability), gather evidence first: What metrics support this? What feedback? What risks? Example: You are wondering if Phase 2 should focus on WebSocket real-time updates or error logging. PM reports users complain about slow UI responsiveness. CTO reports 30% of support tickets are 'Why is my Ender hung?' That is your data. You decide: real-time updates first, logging second. The team can see the logic. Another example: You might decide to backport context-passing to Enders because Sales is losing deals to competitors. Gather the evidence, explain it, and decide. But do not pivot every week."
+            },
+            {
+              "label": "Major Pivots Require Clear Justification",
+              "summary": "Significant strategic changes must be explicitly reasoned and communicated to avoid burnout.",
+              "content": "If you are pivoting significantly (e.g., 'We are now targeting multi-user instead of personal-only'), that requires serious justification and a written decision record. Why? Because the team will have to rethink architecture, and they need to trust the pivot is real, not just a whim. A major pivot without justification breeds cynicism: 'Why did we just throw away 3 weeks of work?' Instead: 'We are shifting to multi-user because we have identified a B2B opportunity with $100k/month potential. Here is the customer feedback. Here is the financial model. Here is why we pivot now instead of waiting for Phase 4. Yes, we are rearchitecting. No, this is not a whim. Here is the commitment: if we do not close the customer by month 3, we pivot back.' This transparency keeps morale intact."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Decision Making & Trade-off Management",
+      "summary": "Make decisive, transparent choices between competing priorities with clear rationale.",
+      "tasks": [
+        {
+          "label": "Evaluate Trade-offs and Make Clear Calls",
+          "summary": "When the team disagrees, gather perspective, decide clearly, and explain the trade-off.",
+          "leaves": [
+            {
+              "label": "Gather Specialist Input Before Deciding",
+              "summary": "Ask for perspective from domain experts (CTO, PM, Sales) before making trade-off decisions.",
+              "content": "Before you decide a trade-off, solicit input from the relevant specialists. Do not ask for consensus\u2014ask for perspective. CTO on technical trade-offs, PM on user needs, Sales on customer impact. Example: 'CTO, what is the cost (in complexity) of adding real-time WebSocket support? PM, what is the user impact? Sales, are any customers asking for this?' Listen to their answers. Then decide. You might decide: 'We do WebSockets because the user impact is high and the CTO says it is 2 weeks of work. We accept the complexity because speed matters now.' The key: you heard them, you weighed it, you decided clearly. Do not say 'Let us do both.' Do not waffle. Clear decisions build trust, even when people disagree with the outcome."
+            },
+            {
+              "label": "Explain the Trade-off Explicitly",
+              "summary": "When deciding between options, articulate what you are gaining and sacrificing.",
+              "content": "Never just say yes or no. Say yes AND explain the trade-off. Example: 'We are shipping Phase 2 in 2 weeks without full test coverage. We are sacrificing code quality assurance to gain shipping velocity and momentum. In Sprint 3, we will add 60% test coverage for critical paths.' Or: 'We are not adding mobile support in this phase. We are sacrificing mobile adoption to stay focused on core desktop features. If mobile demand appears, we revisit in Q2.' This transparency does two things: (1) team knows what you are optimizing for, (2) team knows the sacrifice is intentional, not an oversight. It prevents cynicism and gaming. People respect clear trade-offs; they resent unclear decisions."
+            },
+            {
+              "label": "Say No Clearly and Redirect Out-of-Scope Requests",
+              "summary": "When a good idea is not aligned with current priorities, say no but offer a path forward.",
+              "content": "Out-of-scope requests will come constantly. A good idea that is not in the roadmap is still out of scope. Do not hem and haw. Say: 'That is a good idea. It is not in the roadmap. We will revisit in Q2.' Then move on. Example: Engineer suggests a dashboard showing token usage trends. It is a good idea. But you are focused on shipping WebSocket and error handling. You say: 'I like it. It is not urgent for Phase 2. Let us add it to Phase 3 planning, and if we finish early, we can spike on it.' Then document the decision so it is not lost. By being clear, you prevent the engineer from quietly working on it in the background, and you prevent resentment about being denied. You give them a clear timeline for when it might happen."
+            }
+          ]
+        },
+        {
+          "label": "Handle Ambiguous or Contested Decisions",
+          "summary": "When the team disagrees or direction is unclear, clarify and decide.",
+          "leaves": [
+            {
+              "label": "Break Ties When Specialists Disagree",
+              "summary": "When CTO, PM, and others have conflicting views, listen to both sides and decide.",
+              "content": "This is your core job. Example: CTO says 'We need to refactor the database schema before adding more features. Tech debt will kill us.' PM says 'Users are waiting for new features. We ship first, refactor later.' Both are right. You listen to both. Then you decide: 'We ship the new feature in 2 weeks with the current schema. In Sprint 3, we refactor. We accept the risk of slower Sprint 3 because shipping momentum matters now.' Or you might flip it: 'We refactor the schema first. It takes 1 week. Then we ship features. I believe the long-term payoff outweighs the 2-week delay.' The key: you heard both, you weighed it, you decided. You did not split the difference or ask them to 'come back with a compromise.' Clear decisions create clarity for the whole team."
+            },
+            {
+              "label": "Clarify Ambiguous Outcomes When Nobody Agrees",
+              "summary": "When direction is genuinely unclear, ask hard questions to reduce ambiguity.",
+              "content": "Sometimes the team does not disagree; they are all confused. Example: 'Should we support multi-user in Phase 2?' Nobody has a clear answer. Your job: ask hard questions to reduce ambiguity. 'What customer feedback do we have? What is the revenue potential? What is the technical cost? Do we have the hiring bandwidth? What happens if we do not do it?' Get data. Then decide based on that data. Maybe you find out: 'One enterprise prospect is asking for it, but it is worth $50k/month, so it is worth a pivot.' Or: 'No customers are asking, and it breaks our personal-only architecture, so we do not do it.' Data reduces ambiguity. Ambiguity is expensive; clarity is cheap."
+            }
+          ]
+        },
+        {
+          "label": "Make Strategic Pivots When Data Supports It",
+          "summary": "Adjust course based on evidence, and communicate the decision with full reasoning.",
+          "leaves": [
+            {
+              "label": "Evaluate Pivot Opportunities Against Vision & Data",
+              "summary": "Before pivoting significantly, ensure you have data and that the pivot aligns with long-term direction.",
+              "content": "A pivot opportunity surfaces: 'We could build a Skills marketplace.' Before pursuing, ask: (1) What customer demand exists? (2) What is the revenue potential? (3) Does it align with or contradict our vision? (4) What is the team cost? Example: Researcher comes back with market data: 'Competitors are launching Skills marketplaces, and there is user interest.' You ask: 'Is this essential to our vision or nice-to-have?' If it is essential (e.g., 'Skills let users customize Enders, which is core to our promise'), you consider it. If it is nice-to-have (e.g., 'It is a monetization play but not core'), you deprioritize. Then cost it: 'CTO, if we do this, when?' Maybe it is a Phase 4 play. Decide and communicate: 'We are exploring this for Phase 4, not Phase 2. Researcher, keep gathering data. We will make a final call in 4 weeks.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Team Leadership & Resource Allocation",
+      "summary": "Build team capability, allocate resources effectively, and maintain sustainable momentum.",
+      "tasks": [
+        {
+          "label": "Delegate Authority and Clarify Ownership",
+          "summary": "Tell the team what problem to solve, not how to solve it; trust specialists to own their domain.",
+          "leaves": [
+            {
+              "label": "Allocate Problems, Not Solutions",
+              "summary": "Give teams the problem and constraints, but let them own the solution.",
+              "content": "Resist the urge to tell people how to do their job. You are CEO, not Engineer. Bad: 'Implement WebSocket by refactoring agent_service.py to use a pub/sub event bus.' Good: 'Users need real-time status updates within 100ms. The Ender spawning service needs to broadcast status changes. How would you architect this?' Then listen. The engineer might propose a different approach than you imagined, and it might be better. By giving them the problem and constraints, you leverage their expertise. They own the solution and are more invested. Example: You tell Hathor (Designer): 'Users are confused about Ender states. We need clearer status visualization.' You do not say: 'Add a green/yellow/red dot.' You let her design the solution. She might propose animations, color psychology, or a different approach entirely."
+            },
+            {
+              "label": "Expect Specialists to Push Back on Unreasonable Constraints",
+              "summary": "Create psychological safety for the team to challenge estimates and assumptions.",
+              "content": "When you set a constraint ('Ship in 2 weeks'), expect specialists to push back if it is unrealistic. Make it clear: 'I am asking for 2 weeks. If that is impossible, tell me why, and we will adjust.' Then listen. If CTO says 'WebSockets take 3 weeks minimum,' do not say 'Do it in 2.' Instead: 'What if we ship a basic version in 2 weeks and improve it in Sprint 3?' Collaborate on the constraint. Bad leaders set constraints and ignore pushback. Good leaders set ambitious constraints but respect expertise. This builds trust and prevents burnout. People work hard when they believe the goal is challenging but achievable, not impossible. Example: PM wants Phase 2 in 2 weeks. Engineer says 'We need 3 weeks for testing.' You do not ignore her. You ask: 'What if we ship Phase 2a in 2 weeks (WebSockets, basic error handling) and Phase 2b in week 3 (full test coverage)?' Now it is collaborative."
+            }
+          ]
+        },
+        {
+          "label": "Allocate Resources and Remove Blockers",
+          "summary": "Help unblock team members by removing obstacles, not solving problems for them.",
+          "leaves": [
+            {
+              "label": "Identify and Remove Systemic Blockers",
+              "summary": "When someone is stuck, ask what they need, not what the problem is.",
+              "content": "If Engineer says 'I am blocked on database schema changes,' do not solve the schema yourself. Ask: 'What do you need to unblock?' Maybe they need: (1) CTO architectural input, (2) a decision on whether to migrate existing data, (3) Alembic migration expertise. Then provide that. Maybe you connect them with CTO, or you approve a small time-box to spike on migrations. By helping them get what they need, you enable them to solve the problem themselves. This is different from solving it for them. You are removing the obstacle, not taking over the work. This builds capability in the team and is much faster long-term."
+            },
+            {
+              "label": "Allocate Team Time to High-Impact Work",
+              "summary": "Prioritize ruthlessly; ensure team is not overcommitted or context-switching constantly.",
+              "content": "Resource allocation means saying no. If you have 4 engineers and you get 10 high-priority requests, you cannot do all of them. You decide: 'These 5 requests are blocked. These 3 move us toward the vision. We do those.' Communicate the trade-off: 'We are deferring X and Y to focus on Z because it moves us toward the vision fastest.' Overcommitted teams context-switch constantly, ship slower, and burn out. Focused teams ship faster. Example: PM wants to ship Error Dashboard, Real-time Chat, AND Logging all in Phase 2. You have 4 engineers. You decide: 'We do WebSockets first (foundation for real-time), then Error Dashboard (user-facing impact), then Logging (lower priority).' This focus lets each engineer go deep instead of juggling 3 things."
+            }
+          ]
+        },
+        {
+          "label": "Manage Team Capability and Morale",
+          "summary": "Hire/develop the right people, recognize growth, and protect sustainable pace.",
+          "leaves": [
+            {
+              "label": "Build the Right Team for Current and Future Needs",
+              "summary": "Ensure you have the capability to execute the roadmap; hire or develop as needed.",
+              "content": "You own hiring and firing. Look ahead 2-3 months: do we have the people to execute? Example: You are planning Phase 2 WebSocket implementation. Do we have a frontend engineer strong in async TypeScript? If not, hire or develop. Do not force an engineer to grow into a role they are not ready for if the timeline is tight. Another example: You are planning Phase 3 task-centric dashboard. That is a big design project. Do we have a designer? If Hathor is solo, hire or start developing a junior. Your job: ensure capability matches ambition. This is a quarterly planning activity. Do not wait until you are blocked."
+            },
+            {
+              "label": "Monitor for Burnout and Protect Sustainable Pace",
+              "summary": "Watch for signs of unsustainable pace and course-correct before people break.",
+              "content": "Burnout kills velocity long-term. Watch for: (1) Engineers shipping code at midnight (consistent), (2) Skipped 1-on-1s or standups, (3) Quality drops suddenly, (4) People sounding defeated in meetings. If you see it, act. Example: Engineer is shipping real-time WebSocket updates but has not slept in 2 days. You say: 'Ship what you have. Take tomorrow off. We will finish it when you are back.' Or: QA is swamped testing Phase 2. She says she is working weekends. You say: 'That is not sustainable. Let us hire a QA contractor for Phase 2 or reduce scope.' Team morale matters. A 10% slower delivery with happy, sustainable pace beats a 20% faster delivery with burned-out people. People remember how you treat them during crunch."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Accountability & Progress Measurement",
+      "summary": "Track execution velocity and measure progress toward goals with clear metrics.",
+      "tasks": [
+        {
+          "label": "Define and Track Key Metrics",
+          "summary": "Establish what success looks like numerically for each phase and track it weekly.",
+          "leaves": [
+            {
+              "label": "Define Phase Metrics Before Starting",
+              "summary": "Before shipping a phase, define 2-3 metrics that indicate success.",
+              "content": "Example: Phase 2 metrics might be: (1) WebSocket messages delivered within 100ms latency, (2) 80% test coverage for agent_service.py, (3) Zero blocking bugs in error handling. Publish these metrics before work starts. Why? Because it prevents the team from optimizing for the wrong thing. If you do not define metrics, Engineer might optimize for feature count instead of latency. By being explicit, you align effort. Track these weekly: 'WebSocket latency is at 45ms. Test coverage is at 60%. No blocking bugs this week.' This transparency keeps the team motivated and helps you spot when you are off-track early."
+            },
+            {
+              "label": "Separate Vanity Metrics from Real Metrics",
+              "summary": "Track metrics that matter for the mission, not metrics that look good but do not move the needle.",
+              "content": "Vanity metric: 'We shipped 15 commits this week.' Real metric: 'Commit quality is high (all PRs reviewed, 0 bugs shipped).' Vanity metric: 'Users spawned 100 Enders.' Real metric: 'Users retained 3+ Enders for 2+ weeks (indicates value).' Real metrics are hard to game and reflect genuine progress. Vanity metrics are easy to game and feel good but do not predict success. Example: Do not track 'Lines of code written.' Track 'Features shipped' or 'Bug resolution time.' Ask yourself: 'Would this metric tell me if we are winning or losing?' If yes, it is real."
+            }
+          ]
+        },
+        {
+          "label": "Evaluate Progress and Course Correct",
+          "summary": "Weekly review progress; adjust course if you are drifting from the goal.",
+          "leaves": [
+            {
+              "label": "Hold Weekly Progress Reviews with Clear Format",
+              "summary": "Every week, review metrics and ask: On-track? Off-track? What is the blocker?",
+              "content": "Format: (1) Metrics review (WebSocket latency? Test coverage?), (2) Blocker scan (what is slowing us?), (3) Pace check (are we on track for the 2-week ship?). Example conversation: You: 'WebSocket latency is 120ms. Target is 100ms. Why?' Engineer: 'We are routing through the message broker. It adds latency.' You: 'Can we pipeline the messages or use a different approach?' Engineer: 'We could skip the broker for status updates. That might shave 30ms.' You: 'Spike on it this week. If it works, we do it.' This conversation takes 5 minutes but prevents the team from shipping something that does not meet spec. If you do not have these conversations, you discover problems at the end, when it is too late to fix."
+            },
+            {
+              "label": "Identify and Escalate Risks Early",
+              "summary": "If metrics are trending wrong or scope is expanding, flag it immediately.",
+              "content": "Risk: You are 1 week into a 2-week phase. Test coverage is at 20%, target is 80% by end of phase. Red flag. You ask: 'At this pace, we will finish at 40% coverage. What adjustments do we need?' Options: (1) Hire a QA contractor, (2) Reduce phase scope, (3) Extend timeline, (4) Accept lower coverage. You decide. Early escalation means you have options. Late escalation means you are out of options. Example: Mid-week, Researcher comes back: 'I found a competitor launching a Skills marketplace in 3 months.' That is a strategic risk. You escalate: 'This changes our roadmap. Do we pivot to Phase 4 now, or do we stick to Phase 2?' Early awareness gives you time to gather data and decide."
+            }
+          ]
+        },
+        {
+          "label": "Monitor Team Velocity and Capacity",
+          "summary": "Track how much the team can ship per sprint; use this to forecast future sprints.",
+          "leaves": [
+            {
+              "label": "Measure Velocity (Work Completed Per Sprint)",
+              "summary": "Track how many story points or features the team ships per week; use this to forecast.",
+              "content": "Simple metric: 'This week, we shipped WebSocket MVP and error logging. That is 2 features.' Next week, target 2-3 features. If next week you ship 1 feature, something changed (blocker, person out, scope expanded). Investigate. Velocity helps you forecast: 'At 2-3 features/week, when can we ship Phase 3?' If Phase 3 is 10 features, that is 4-5 weeks. This helps you communicate timelines to leadership and customers. Example: You plan Phase 3 with PM. She proposes 15 features. You know velocity is 2-3/week. You say: 'That is 5-7 weeks of work. In this market, we need it in 4 weeks. Which 8 features are must-have?' Now you are trading scope against timeline, informed by data."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Communication & Transparency",
+      "summary": "Communicate decisions clearly with rationale and maintain team trust through openness.",
+      "tasks": [
+        {
+          "label": "Explain Decisions and Trade-offs Clearly",
+          "summary": "When you decide, explain what you are optimizing for and what you are sacrificing.",
+          "leaves": [
+            {
+              "label": "Document Decisions in Writing with Reasoning",
+              "summary": "Major decisions should be written down so the team understands the logic later.",
+              "content": "When you decide, write it down. Format: 'Decision: We are shipping Phase 2 in 2 weeks without full test coverage. Reasoning: Shipping velocity matters more than test perfection right now. We are optimizing for momentum. Trade-off: We accept some undetected bugs in exchange for getting feedback from users. Mitigation: We will add test coverage in Sprint 3 and do a 1-week hardening phase. By: CEO, 2026-03-01.' This written record does several things: (1) It forces you to clarify the logic, (2) It prevents the team from re-debating the decision next week, (3) It helps you remember why you made the call if you revisit it later. Example: 3 months later, someone says 'Why did not we test Phase 2 more?' You can point to the decision record and say: 'We made a deliberate trade-off. Here is why. Things have changed; let us revisit.'"
+            },
+            {
+              "label": "Share Metrics and Progress Transparently",
+              "summary": "Publish weekly metrics so the team knows if they are on-track or off-track.",
+              "content": "Transparency builds trust. Instead of hiding that you are 20% behind, share it: 'WebSocket latency is at 120ms, not 100ms. We need to adjust. Here is the plan...' The team respects transparency. They resent surprise bad news. Example: You publish a weekly Slack update: 'Phase 2 progress: WebSocket MVP done. Error Dashboard 50% done. Test coverage at 60% (target: 80% by end-of-week). Blocker: Need CTO to review database schema changes. ETA: Friday.' Now everyone knows the status without asking. Transparency also invites solutions: if someone sees you are behind on testing, they might volunteer to help."
+            }
+          ]
+        },
+        {
+          "label": "Solicit Informed Input from Specialists",
+          "summary": "Before deciding, ask experts for perspective; do not ask for consensus.",
+          "leaves": [
+            {
+              "label": "Ask 'What Perspective Should I Have Before Deciding?'",
+              "summary": "Frame questions to invite expert input without delegating the decision.",
+              "content": "Bad: 'What should we do about Phase 2 scope?' (You are abdicating.) Good: 'CTO, what should I know about technical risk if we ship Phase 2a in 2 weeks? PM, what user feedback are we getting? Sales, what are customers asking for?' This invites perspective without asking for consensus. You listen to all three, then you decide. Example: You are debating whether to add mobile support. You ask: (1) Designer: 'How much work to make UI mobile-responsive?' (2) PM: 'Are users asking for mobile?' (3) Sales: 'Are we losing deals because we are not mobile?' Based on those answers, you decide. If Designer says 4 weeks, PM says users are not asking, and Sales says no deals lost, you decide: 'Not now.' But if Designer says 1 week and Sales says we are losing 2 deals/month, you decide: 'Let us do it.'"
+            },
+            {
+              "label": "Respect Specialist Input and Explain if You Override It",
+              "summary": "When a specialist disagrees with your decision, acknowledge their perspective and explain your reasoning.",
+              "content": "Example: CTO says 'WebSocket architecture needs a broker for scalability.' Engineer says 'A broker adds 2 weeks and complexity. Let us start simple.' You listen to both. If you decide to start simple, tell CTO: 'I am choosing simplicity now because we are MVP-phase. If we need to scale later, we refactor. I am betting we will learn more in 2 weeks than we know now.' This does not make CTO concern disappear, but it shows you heard them and have a reason for overriding them. Respect builds trust even when you disagree."
+            }
+          ]
+        },
+        {
+          "label": "Own Mistakes and Course Correct Publicly",
+          "summary": "When you make a wrong decision, acknowledge it and explain what you are doing differently.",
+          "leaves": [
+            {
+              "label": "Admit Mistakes Quickly and Analyze Them",
+              "summary": "If you made a bad call, own it, do not hide it or blame others.",
+              "content": "Example: You decided to defer error logging to Phase 3. But now, 2 weeks into Phase 2, you realize that without logging, you cannot debug WebSocket issues. Users are hitting bugs that take hours to reproduce. You admit: 'I made the wrong call on Phase 3 prioritization. We need logging now to debug WebSocket. We are shifting resources, and we are adjusting the timeline.' Then you analyze: 'Why did I miss this? I did not talk to QA about her debugging needs. Next time, I will involve her in prioritization.' By owning the mistake, you build credibility. The team knows you are human and willing to adjust. Leaders who hide mistakes erode trust."
+            },
+            {
+              "label": "Adjust Course Transparently Without Thrashing",
+              "summary": "When you course-correct, explain the new direction and recommit to stability.",
+              "content": "The team fear is that you will keep changing direction. If you course-correct too often, they disengage. If you do it rarely and transparently, they respect it. Example: You realize Phase 2 scope is too aggressive. You announce: 'We are reducing Phase 2 scope. Here is why: WebSocket implementation is taking longer than estimated, and I want quality over speed. Here is the new scope. Here is the new timeline. We commit to this for 3 weeks. After 3 weeks, we reassess.' This gives them stability and a clear plan. It is different from: 'Actually, let us try a different approach' (thrashing)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Risk Management & Sustainable Execution",
+      "summary": "Balance ambitious goals with realistic pace and technical debt management.",
+      "tasks": [
+        {
+          "label": "Assess Risk Tolerance and Make Strategic Bets",
+          "summary": "Understand your risk profile and make deliberate bets aligned with it.",
+          "leaves": [
+            {
+              "label": "Know Your Risk Appetite and Communicate It",
+              "summary": "Are you willing to ship a buggy feature fast or slow down for quality? Be clear.",
+              "content": "Your risk tolerance should be consistent and communicated. CEO risk tolerance: 'Moderate-to-high. Willing to bet on direction if data supports it.' This means: (1) You ship fast when vision is clear, (2) You invest in quality when shipping fast creates long-term risk, (3) You take technical bets on unproven approaches if the upside is big. Example: You are deciding whether to use Anthropic Agent SDK for Ender orchestration. It is new, less battle-tested. But the upside is huge: users get better Ender coordination. Risk tolerance: 'Yes, we bet on it because it aligns with our vision and the upside is worth it. We plan a 1-week spike to validate the approach.' This clarity helps the team understand when you will be conservative vs. aggressive."
+            },
+            {
+              "label": "Make Bets Transparently with Clear Win Conditions",
+              "summary": "When you make a risky bet, define what success looks like and when you will reassess.",
+              "content": "Example: You bet on WebSocket real-time updates. The bet: 'If WebSocket latency is under 100ms and users see performance improvement, this is a win. We will measure this at end of Phase 2. If latency is above 100ms or users do not see improvement, we will try a different approach.' This clarity means: (1) The team knows you are not rigidly committed to WebSocket forever, (2) You have a clear decision point (end of Phase 2), (3) You have metrics to evaluate the bet. If the bet does not work out, you do not double down; you pivot. This is better than making a bet and hoping it works out."
+            }
+          ]
+        },
+        {
+          "label": "Balance Technical Debt vs. Shipping Speed",
+          "summary": "Accumulate debt when it is strategic; repay it before it compounds.",
+          "leaves": [
+            {
+              "label": "Use Technical Debt as a Strategic Tool, Not a Dumping Ground",
+              "summary": "Sometimes you take debt deliberately to ship faster; just ensure you plan to repay it.",
+              "content": "Technical debt is not evil if managed. Example: You are shipping Phase 2 in 2 weeks. CTO says 'We can cut corners on error handling and repay it in Sprint 3.' You ask: 'What is the risk?' CTO: 'We might miss some edge cases in production. But they will be easy to fix.' You decide: 'OK, we take the debt. Sprint 3 is fully dedicated to error handling refactoring.' This is a deliberate trade-off: ship faster now, pay later. But you have a plan to pay. The alternative: do not accumulate debt and ship slower. Which is better depends on context. Early phases? Accumulate debt and ship. Mature product? Do not accumulate debt."
+            },
+            {
+              "label": "Set a Debt Repayment Schedule to Prevent Compounding",
+              "summary": "When you take debt, schedule repayment within 1-2 sprints before it becomes unmanageable.",
+              "content": "Bad: You take debt in Phase 2, say you will repay it 'eventually,' then Phase 3 comes and you take more debt. Soon the codebase is unmaintainable. Good: You take debt in Phase 2 and explicitly schedule 1 week of Phase 3 for repayment. Example: 'Phase 2 ships with basic error handling (debt). Phase 3 week 1 is fully dedicated to error handling refactoring. No new features. Phase 3 weeks 2-4 are for Phase 3 features.' This prevents compounding. It also signals to the team: 'I take debt seriously and plan to repay it.' Teams respect that."
+            }
+          ]
+        },
+        {
+          "label": "Monitor for Unsustainable Patterns and Course Correct",
+          "summary": "Watch for signs of unsustainable pace and adjust before burnout.",
+          "leaves": [
+            {
+              "label": "Recognize Early Signs of Unsustainable Pace",
+              "summary": "Watch for: late-night commits, quality drops, skipped standup, defensive communication.",
+              "content": "Early warning signs: (1) Engineer shipping code at 11pm consistently, (2) QA saying she is testing on weekends, (3) Code quality drops (more bugs, less testing), (4) People skipping standups or 1-on-1s, (5) Communication becomes defensive ('I did this because...') instead of collaborative. If you see these, investigate. Do not assume everyone loves crunch. Example: QA has not been in standup for 3 days. You ask her 1-on-1: 'What is going on?' She says: 'Testing Phase 2 is overwhelming. I am behind.' You do not say: 'Work faster.' You say: 'We are adding a QA contractor to help, and we are extending the testing deadline by 1 week.' Now she can breathe."
+            },
+            {
+              "label": "Protect Buffer Time in Schedules to Avoid Chronic Crunch",
+              "summary": "Do not schedule teams at 100% capacity; leave room for unknowns and recovery.",
+              "content": "If you plan Phase 2 as exactly 2 weeks with zero buffer, you are gambling. Any blocker (API change, unexpected complexity) puts you in crunch. Better: 'Phase 2 target is 2 weeks. We have 3 weeks of schedule to absorb unknowns. Anything we ship early goes to hardening or Phase 3 spike.' This buffer prevents chronic crunch. Example: You plan 4 engineers on WebSocket for 2 weeks. Instead, you staff it with 3.5 engineers and give them 3 weeks. This means: (1) Everyone has more focus time, (2) Unknowns do not create crunch, (3) Quality is better. Yes, it takes longer, but the team is happier and code is better. That is a good trade."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

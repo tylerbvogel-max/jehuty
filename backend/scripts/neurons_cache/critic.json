@@ -1,0 +1,270 @@
+{
+  "domain": "Code Review, Critique & Critical Analysis",
+  "skillsets": [
+    {
+      "label": "Logic & Assumption Validation",
+      "summary": "Verify that reasoning is sound, assumptions are explicit and valid, and conclusions follow logically.",
+      "tasks": [
+        {
+          "label": "Validate Core Assumptions",
+          "summary": "Surface implicit assumptions and test whether they hold up to scrutiny.",
+          "leaves": [
+            {
+              "label": "Surface Unstated Premises",
+              "summary": "Identify implicit assumptions embedded in the proposal that aren't explicitly stated.",
+              "content": "Every decision or proposal rests on unstated premises. Your job is to make them visible. Ask: 'What must be true for this to work?' Then test it. Example: A proposal to 'build a caching layer to improve performance' assumes (1) caching is the bottleneck, (2) invalidation logic won't break data consistency, (3) cache misses are acceptable. Surface each assumption. Ask: 'Have we verified this?' 'What if it's wrong?' Technique: Read the proposal, then write down 3-5 things that must be true for success. For each, ask 'Is this explicitly stated? Is it validated?' If not, flag it. Example questions: 'This assumes users will adopt the new feature \u2014 where's the evidence?' 'This plan assumes we can hire 3 engineers by Q2 \u2014 is that realistic in this market?' 'This financial model assumes 20% growth \u2014 based on what?' Don't accept 'that's obviously true' \u2014 probe relentlessly."
+            },
+            {
+              "label": "Test Assumption Validity",
+              "summary": "Evaluate whether stated or revealed assumptions are actually valid given available evidence.",
+              "content": "Once you've surfaced assumptions, test them. Ask: 'Is this assumption supported by evidence, past experience, or logic?' Example: Assumption 'WebSockets will reduce latency by 50%' \u2014 is this based on measurement or hope? Request data. 'We can launch this feature in 4 weeks' \u2014 based on team velocity or wishful thinking? Check historical estimates. 'Users will pay $50/month for this' \u2014 based on surveys, competitive research, or guessing? Technique: For each assumption, ask (1) What evidence supports this? (2) What would falsify it? (3) What if it's wrong \u2014 how bad is the damage? Example: 'We assume the database can handle 10x traffic growth.' Response: 'How was that determined? Load testing? Extrapolation? What happens if it can't?' Flag assumptions that are untested, contradict past experience, or lack supporting evidence. Be specific: 'This assumes 90% of users will migrate from v1 to v2 within 30 days. We saw 45% migration last time in 60 days. What's different now?'"
+            },
+            {
+              "label": "Challenge Causality Claims",
+              "summary": "Scrutinize causal claims \u2014 correlation, precedent, and confounding factors often masquerade as causation.",
+              "content": "When someone says 'If we do X, then Y will happen,' don't assume causation. Ask: Is it correlation? Is there a confounder? Example: 'We increased testing coverage and bugs dropped 40%.' Possible confounders: code quality improved, team got better, features got simpler, traffic patterns changed. Test the claim: 'Did we measure bug rate before and after with all else equal?' 'Code refactoring improved performance by 3x.' Question: What else changed? Did load decrease? Did we upgrade hardware? Did user behavior shift? Technique: When you see a causal claim, ask (1) How was causation established? (2) What other factors could explain the result? (3) Is there a control case? (4) Has this been replicated? Example questions: 'You're saying feature X increased engagement \u2014 how did you isolate that from the marketing campaign that ran the same week?' 'This design improved conversion by 15% \u2014 compared to what baseline? Users on v1 were different.' 'Hiring for culture fit improved retention \u2014 or did you just hire later and haven't seen attrition yet?' Push for evidence of actual causation, not just correlation."
+            }
+          ]
+        },
+        {
+          "label": "Test Logical Consistency",
+          "summary": "Verify that stated claims and reasoning don't contradict each other or themselves.",
+          "leaves": [
+            {
+              "label": "Identify Internal Contradictions",
+              "summary": "Find places where the proposal contradicts itself or prior statements.",
+              "content": "Read carefully for self-contradiction. Example: A proposal says 'We're committed to user privacy' and later 'We'll track all user behavior.' These can't both be true without qualification. Find the tension. Another example: 'This feature is simple to build' but 'We need 6 engineers for 3 months' \u2014 those don't align. Technique: List out the key claims in the proposal (not in order \u2014 just extract them). Then ask: Do these claims all play nicely together? Where do they pull in different directions? Look for logical tension between (1) scope claims and timeline, (2) resource requirements and capacity, (3) risk assessment and risk mitigation, (4) stated values and proposed actions. Example: 'Our priority is shipping fast, but we're also going to double QA coverage.' These can coexist but are in tension \u2014 which is the actual priority? 'We need to reduce costs by 30%, but we're building this premium feature.' How do both happen? Flag these. Don't assume they're wrong \u2014 just make the tension visible and ask: 'How do you square this circle?'"
+            },
+            {
+              "label": "Check Logical Flow & Inference Validity",
+              "summary": "Verify that conclusions actually follow from the stated premises.",
+              "content": "Test whether the reasoning chain holds. Example: 'Our churn rate is high. Therefore, we should build feature X.' Does that follow? Maybe the root cause is pricing, support, or product-market fit. Building feature X might not address churn at all. Technique: Identify the main argument (premise \u2192 conclusion). Ask: Does this conclusion follow? Are there missing steps? Example argument: 'Competitor Y is growing faster than us. We should copy their feature set.' Logical flaw: Growth could be from distribution, marketing, pricing, or luck \u2014 not features. Copying features doesn't guarantee their outcome. Better reasoning: 'Competitor Y is growing. We should understand WHY they're growing, then target the root cause.' Another example: 'We have technical debt. We should refactor everything.' Missing logic: Which debt is hurting us most? What's the ROI on refactoring vs. new features? Is refactoring even the fastest path to the goal? Technique: Map out P1 \u2192 P2 \u2192 ... \u2192 Conclusion. For each step, ask: Is the inference valid? Is there a missing premise? Could the conclusion be reached differently? Push for explicit reasoning, not just leaps."
+            }
+          ]
+        },
+        {
+          "label": "Verify Numerical Accuracy",
+          "summary": "Check the math, calculations, and statistical claims embedded in proposals.",
+          "leaves": [
+            {
+              "label": "Audit Calculations & Extrapolations",
+              "summary": "Verify arithmetic, unit conversions, and mathematical reasoning.",
+              "content": "If numbers are in the proposal, check them. Example: A budget proposal says 'We'll save $100K by reducing server costs by 20% with a $50K investment, breaking even in 3 months.' Math check: (1) Current server cost? (2) 20% of that = savings? (3) $100K in what timeframe? (4) If $100K/year, break-even = $50K / ($100K / 12 months) = 6 months, not 3. Flag this. Another example: 'We'll grow revenue 50% by increasing pricing by 10% and getting 40% more customers.' Math: (1.10 \u00d7 1.40) = 1.54 = 54% growth. Close, but numbers don't match. Technique: For any financial or metric claim, (1) Extract the calculation, (2) Verify each input, (3) Check the arithmetic, (4) Sense-check the output. Example: 'With 1000 customers at $50/month, we'll generate $600K in annual revenue.' Math: 1000 \u00d7 $50 \u00d7 12 = $600K. Correct. But ask: 'Is $50/month realistic? Are we confident in 1000 customers by then? What's the churn rate?' For extrapolations ('Last quarter we grew 30%, so next quarter we'll grow 30%'), ask: What basis is this on? Is growth linear? Seasonal? Are there other factors changing? Push for transparency on assumptions."
+            },
+            {
+              "label": "Assess Statistical & Data Claims",
+              "summary": "Evaluate statistical validity, sample sizes, confidence, and whether conclusions are supported by data.",
+              "content": "When data is cited, test it. Example: 'Our users love this feature \u2014 95% say they'd recommend it.' Questions: (1) How many users were surveyed? 10? 1000? (2) When? (3) Selection bias \u2014 were happy users more likely to respond? (4) Is 95% statistically different from 90%? With what confidence? (5) 'Would recommend' doesn't mean 'actively uses' or 'pays for.' Technique: For any data claim, ask (1) Sample size and representativeness, (2) Margin of error / confidence interval, (3) Selection or response bias, (4) Causation vs. correlation, (5) Whether the data supports the conclusion. Example: 'Conversion improved from 2% to 2.5%.' Math: If you had 10K visitors, that's 200 \u2192 250 conversions. Difference of 50. How confident are we this isn't random variation? At 10K visitors, probably confident. At 100 visitors (2 \u2192 2.5), probably not. Flag weak claims. 'Our NPS improved by 5 points.' (1) How many respondents? (2) Standard deviation? (3) Could this be noise? (4) What drove the change? If theoretical models, caveat them. If load testing on small scale, does it extrapolate?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Completeness & Gap Analysis",
+      "summary": "Identify what's missing from the analysis \u2014 unstated dependencies, incomplete coverage, and information gaps.",
+      "tasks": [
+        {
+          "label": "Identify Missing Information",
+          "summary": "Spot information gaps that prevent full evaluation of the proposal.",
+          "leaves": [
+            {
+              "label": "Find Unanswered Critical Questions",
+              "summary": "Determine what you'd need to know to make a confident decision.",
+              "content": "For any proposal, identify what you'd need to know to fully evaluate it. Start by asking: What information would change my mind? What would make this risky? Example: A proposal to 'adopt Kubernetes' doesn't say: (1) Current deployment pain points? (2) Team expertise with K8s? (3) Infrastructure cost delta? (4) Adoption timeline? (5) Migration risk? These are critical blanks. Technique: Read the proposal and ask yourself 'To approve this, I'd need to know _____.' Make a list. Example: A feature proposal for 'dark mode' doesn't address: (1) How many users requested it? (2) What's the effort? (3) Maintenance burden? (4) Brand implications? (5) Accessibility impact (dark mode can hurt some users)? (6) Timeline \u2014 does this displace higher-priority work? Another approach: Ask 'Who cares about this decision, and what would they want to know?' Sales would want user/market impact. Engineering would want technical details. Ops would want maintenance/scaling implications. HR would want hiring implications. Finance would want cost. Systematically ask: 'What's missing for each stakeholder perspective?' Flag gaps like: 'This plan assumes sales will support it, but no input from sales.' Or: 'No mention of customer migration/transition plan.' Be specific in your gaps: 'We need data on how long it takes to onboard users to this feature' is better than 'we need more research.'"
+            },
+            {
+              "label": "Spot Scope Ambiguities",
+              "summary": "Identify unclear or incomplete definitions of what's being proposed.",
+              "content": "Vague scope hides problems. When something is fuzzy, it's often because the thinker hasn't fully thought it through. Example: 'Improve the API documentation.' What does that mean? (1) Add examples? (2) Rewrite for clarity? (3) Cover all endpoints or just the popular ones? (4) Add video tutorials? (5) Measure success how? Each has different effort, timeline, impact. Flag the ambiguity: 'Improve documentation is vague \u2014 what specifically?' Another example: 'Reduce technical debt.' Which debt? (1) Old code that works fine but is hard to modify? (2) Missing tests? (3) Poor architecture? (4) Security issues? Effort to address each is wildly different. Ask for specificity. Technique: When you see a high-level goal (Improve UX, Reduce costs, Increase reliability), ask: What specific problems are you solving? What does success look like, measured how? Example: 'Reduce churn' \u2014 is it customer churn or user engagement churn? Does it mean zero churn (impossible) or churn down to industry average (12%)? Down to X% in Y timeframe? Be precise: 'We want to reduce 30-day cohort churn from 45% to 35% in 6 months.' That's measurable. 'Improve churn' is not."
+            }
+          ]
+        },
+        {
+          "label": "Find Unstated Dependencies",
+          "summary": "Identify what else needs to happen for this plan to work.",
+          "leaves": [
+            {
+              "label": "Map Implicit Dependencies",
+              "summary": "Uncover what other work, decisions, or conditions must be in place.",
+              "content": "Plans rarely exist in isolation. They depend on other things. Example: A proposal to 'launch premium feature by June' depends on (1) Design completion, (2) Engineering capacity, (3) Marketing plan, (4) Sales training, (5) Customer success ready to support it. If any of these slip, the June deadline moves. Technique: Ask 'What must happen before we can do this? What could block us? Who else needs to move first?' Example: 'We'll migrate to microservices in Q2' depends on (1) DevOps infrastructure ready, (2) Team training on new patterns, (3) Monitoring/observability for distributed systems, (4) Rollback/recovery procedures, (5) No major incidents during migration. Flag each dependency. Another example: 'We'll ship a new mobile app' assumes (1) Design is done, (2) Backend APIs support the feature set, (3) Apple/Google app review passes (unpredictable!), (4) Marketing is ready to launch, (5) We can support two client versions during transition. Unstate these and you'll miss risks. Technique: Draw a dependency graph (mental or actual): What must be true before we can do X? For each, what must be true? Ask repeatedly until you hit bedrock. Flag any dependency that's not explicitly managed or at risk. Example: 'This plan assumes we keep our top 3 engineers. If any leave, it falls apart.' That's a critical dependency worth calling out and mitigating."
+            },
+            {
+              "label": "Identify Cross-Functional Handoff Points",
+              "summary": "Find places where success depends on coordination between teams or roles.",
+              "content": "Many plans fail not because of technical or strategic flaws, but because teams don't coordinate well. Example: A product launch plan says 'Ship feature in July.' But it depends on (1) Marketing campaigns ready by June, (2) Sales trained on value prop, (3) Customer Success ready to onboard, (4) Support docs written. If product ships but marketing isn't ready, launch is weak. Technique: For each major phase, ask: 'Which teams need to do something? Are their timelines aligned? What happens if they slip relative to each other?' Example: You're shipping a pricing change. (1) Product needs to make the change. (2) Billing team needs to implement. (3) Sales needs to know how to talk about it. (4) Customer Success needs scripts for customer conversations. (5) Legal needs to review terms. If any of these are out of sync, chaos. Flag it: 'Step 3 (sales enablement) has no owner or timeline.' Another example: A feature refresh. (1) Design \u2192 (2) Engineering \u2192 (3) QA \u2192 (4) Marketing/launch prep. If QA isn't ready when engineering finishes, things back up. Identify these critical paths and highlight risks: 'This plan assumes QA finishes in 2 weeks, but historically it's 4. That's a 2-week slip.' Or: 'Sales and product are aligned on the value prop, right? What if they disagree?' Don't assume handoffs happen smoothly."
+            }
+          ]
+        },
+        {
+          "label": "Spot Incomplete Analysis",
+          "summary": "Identify areas where the reasoning is shallow, one-sided, or missing alternatives.",
+          "leaves": [
+            {
+              "label": "Check for Unexamined Alternatives",
+              "summary": "Ensure the proposal has considered other approaches to the same goal.",
+              "content": "Good proposals show that alternatives were considered. Weak ones jump to one solution. Example: 'We're seeing performance issues. Let's add caching.' But alternatives: (1) Optimize database queries, (2) Add read replicas, (3) Denormalize some tables, (4) Upgrade hardware, (5) Reduce feature scope. Each has different cost/benefit/timeline. A good proposal would say: 'We considered these alternatives. We chose caching because...' Weak: just picks one. Technique: When you see a solution, ask: 'What other ways could we solve this? Why wasn't that chosen?' If the proposal doesn't address alternatives, it's incomplete. Example: 'We should hire 3 more engineers.' Alternatives: (1) Outsource some work, (2) Buy instead of build, (3) Prioritize ruthlessly and do less, (4) Automate/tools instead of headcount, (5) Reduce scope. Each has trade-offs. A thoughtful proposal says: 'We considered outsourcing, but our code is proprietary. We considered buying a solution, but nothing fits. We considered reducing scope, but these are our core priorities.' Weak proposal ignores all that. Another example: 'We need a design system.' Alternatives: (1) Ship without one and build incrementally, (2) Use an existing design system (Material, Tailwind), (3) Buy a design-as-a-service tool. Flag proposals that jump to a conclusion without showing they've thought about other ways."
+            },
+            {
+              "label": "Assess Stakeholder Blind Spots",
+              "summary": "Identify perspectives or concerns that might be missing from the proposal.",
+              "content": "Every proposal has an author with a viewpoint. Their view is often incomplete. Example: A technical proposal might optimize for code quality but ignore: (1) Customer impact (delays features), (2) Cost implications, (3) Team morale (boring work), (4) Business priorities (not aligned with roadmap). Technique: Ask: 'Who are all the stakeholders? What would each care about? Is that perspective in this proposal?' Stakeholders example: (1) Engineering (complexity, maintenance), (2) Product (user value, timeline), (3) Sales (competitive positioning, customer asks), (4) Customer Success (support burden, customer adoption), (5) Finance (cost), (6) Legal/Compliance (risk), (7) Operations (reliability, scaling). A proposal to 'use new technology X' might look great to engineers (exciting, modern) but terrible to ops (not battle-tested, support costs) or finance (licensing expensive). Technique: Read proposal from each perspective. Ask: 'What concerns would this stakeholder have that aren't addressed?' Example: A product proposes 'remove feature Y to reduce complexity.' Perspective missing: Sales says customers are using Y and we'd lose deals. Support says they'd face angry customers. Product didn't talk to them. Flag this: 'This proposal ignores feedback from sales and support.' Another example: 'Cut the QA team by 50% to reduce costs.' Perspective missing: Customer success (more bugs = more customer issues), Sales (competitors have better quality), Engineering (slower velocity due to manual testing). Propose: 'Talk to QA, Customer Success, and Sales before finalizing.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Trade-off & Consequence Analysis",
+      "summary": "Map what is being given up and trace consequences of decisions across systems.",
+      "tasks": [
+        {
+          "label": "Identify Explicit Trade-offs",
+          "summary": "Surface and name the key things being sacrificed for the chosen solution.",
+          "leaves": [
+            {
+              "label": "Name What You're Giving Up",
+              "summary": "Clearly articulate the costs, sacrifices, and downsides of the chosen approach.",
+              "content": "Every choice has a cost. Good proposals name them. Weak ones hide them. Example: 'We'll use a managed database (RDS) instead of self-managed PostgreSQL.' Trade-offs: (1) We give up control over configuration, (2) We accept vendor lock-in, (3) We pay higher costs for convenience, (4) In return, we reduce ops burden, reduce risk of misconfiguration, get automatic backups. Bad proposal just says 'use RDS.' Good proposal: 'We chose RDS because ops burden reduction is critical. Trade-off: we're locked into AWS and paying 30% more. That's worth it to us.' Technique: For each major decision, list: (1) What we're getting, (2) What we're giving up, (3) Why the trade-off is worth it. Example: 'We'll keep technical debt to ship a customer feature on time.' (1) Getting: happy customer, morale boost, competitive move, (2) Giving up: code quality, maintainability, velocity next quarter, (3) Why: customer is at risk of churning; feature is worth the debt accumulation this time. Another example: 'We'll prioritize speed over quality.' (1) Getting: ship faster, iterate faster, learn faster, (2) Giving up: reliability, customer trust, team pride, stability. Why: we're in a race to market; we can fix quality later if we survive. Name the trade-offs explicitly. If you can't explain why the trade-off is worthwhile, it's a bad decision."
+            },
+            {
+              "label": "Quantify Opportunity Cost",
+              "summary": "Calculate what else you won't be able to do if you commit to this.",
+              "content": "Every resource (time, money, people) spent here is not spent there. Example: 'We're allocating 3 engineers for 6 months on technical debt.' Opportunity cost: (1) Those 3 engineers aren't building customer features, (2) That's roughly 1500 engineer-days not spent on roadmap items. Quantify it: 'If our roadmap would normally ship 20 features, we're now shipping 10.' Is that trade-off worth the technical debt payoff? Technique: For major resource commitments, ask: 'What else could we do with these resources?' Then compare: 'Is the chosen work more valuable than the foregone work?' Example: 'We're allocating $200K for a new tool.' Opportunity cost: (1) We're not hiring a contractor, (2) We're not running a customer research study, (3) We're not investing in employee training. Which is more valuable? Another example: 'We're spending 2 weeks refactoring this module.' (1) We're not shipping the next feature planned. (2) We're not fixing the 5 open bugs. (3) We're not doing customer interviews. Is the refactor worth more than all of that? Technique: Put numbers on it: 'If refactoring saves 1 hour/week in development time, it pays back in ___ weeks.' If that payback period is longer than we're comfortable, it's a bad trade-off. Flag it: 'This prioritizes technical debt over customer value. Is that intentional?' Force the conversation: 'Yes, and here's why the debt reduction is worth more than the feature we're delaying.'"
+            }
+          ]
+        },
+        {
+          "label": "Map Cascading Consequences",
+          "summary": "Trace how a decision ripples through other systems and creates downstream effects.",
+          "leaves": [
+            {
+              "label": "Trace Second & Third-Order Effects",
+              "summary": "Follow the chain of consequences to identify less obvious impacts.",
+              "content": "Decisions ripple. Example: 'We're switching to a microservices architecture.' First-order effect: (1) More flexible scaling, (2) Team autonomy. Second-order: (1) More complex deployment, (2) Increased ops burden, (3) Harder to debug issues across services, (4) Network latency increases. Third-order: (1) On-call rotation is more stressful, (2) Engineers might leave due to complexity, (3) Time-to-market slows due to coordination overhead. The proposal might only mention first-order. Technique: For each decision, ask: 'What's the immediate impact? What does that cause? And that? And that?' Keep going 2-3 levels. Example: 'We're raising prices 25%.' First: More revenue per customer. Second: (1) Some customers churn, (2) Sales conversations become longer/harder. Third: (1) Revenue up but customer count down, (2) Support load per customer up (higher-paying customers are more demanding), (3) Market positioning changes (we're now premium, not commodity). Identify all these. Another example: 'We're reducing team meetings by 50%.' First: More focused time, fewer interruptions. Second: (1) Less alignment, (2) More duplicate work, (3) Decisions made slower. Third: (1) Lower morale (people feel disconnected), (2) Knowledge silos form, (3) Onboarding becomes harder. The proposal might only focus on the first-order benefit. Flag the downstream risks: 'You're optimizing for focused time, but you might create silos. Have you thought about that?'"
+            },
+            {
+              "label": "Identify System-Wide Implications",
+              "summary": "Consider how a change affects the broader system \u2014 culture, processes, capabilities.",
+              "content": "Changes don't exist in isolation. They affect broader systems. Example: 'We're automating QA with a test framework.' Direct effect: Faster QA. System effect: (1) Removes a team's raison d'\u00eatre (risk of demoralizing them), (2) Tests themselves become code to maintain, (3) False confidence (bad tests pass bad code), (4) Team upskilling required (QA people learn to code), (5) Slows other work while they ramp. Proposal might not mention these. Technique: Ask: 'How does this change affect (1) Company culture, (2) Decision-making processes, (3) Team capability, (4) Risk profile, (5) Cost structure?' Example: 'We're hiring 10 contractors for 6 months.' Direct: Get work done faster. System effects: (1) Knowledge leaves when they leave, (2) Full-time team morale might drop ('we're not hiring permanent people'), (3) Onboarding/offboarding overhead, (4) Company culture shifts toward transience, (5) Contractors cost more but have less loyalty. Are these risks worth the bandwidth? Another example: 'We're mandating code reviews for every PR.' Direct: Better code quality. System effects: (1) Slower merges, (2) Frustration ('blocking on reviewers'), (3) Knowledge sharing increases (good), (4) Potential bottleneck if few senior reviewers, (5) Team culture becomes more collaborative or political depending on how it's done. Call these out. Don't assume first-order effect is worth system-wide impact."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Feasibility & Execution Review",
+      "summary": "Assess whether the proposed approach is practical, implementable, and resourced appropriately.",
+      "tasks": [
+        {
+          "label": "Evaluate Execution Realism",
+          "summary": "Test whether the plan can actually be executed as proposed.",
+          "leaves": [
+            {
+              "label": "Stress-Test Timelines & Effort Estimates",
+              "summary": "Verify that schedules are realistic and effort is accurate.",
+              "content": "Plans often underestimate effort and time. Example: 'We'll ship a mobile app in 4 weeks.' Questions: (1) Is the backend ready? (2) Are designs done? (3) Has the team built mobile apps before? (4) How long for App Store review (1-2 weeks, unpredictable)? (5) Have you built in buffer for unknowns? Four weeks might be 4 months realistically. Technique: Take the proposed timeline. Ask: (1) Has the team done this before? How long did it take? (2) Are there external dependencies (app store review, third-party APIs, vendor response)? How long are those? (3) What's unknown? Buffer for learning curve? (4) Multiplier: first time building something typically takes 1.5-2x the estimate. Example: 'Database migration in 2 weeks.' Questions: (1) Data volume \u2014 how large is the dataset? (2) Downtime \u2014 can we migrate live or do we need maintenance window? (3) Risk \u2014 what's the rollback plan if it fails? (4) Testing \u2014 how do you validate correctness? Realistic estimate might be 4-6 weeks with proper planning. Technique: Break the task into parts. Estimate each. Sum them. Compare to stated timeline. Example: Mobile app: (1) Setup/infrastructure (1w), (2) Core features (2w), (3) Polish (1w), (4) Testing/bug fixes (1w), (5) App store review (2w, unpredictable). Total: 7 weeks. If they said 4 weeks, flag it: 'Timeline seems tight. Here's why [breakdown]. What assumptions are you making?' Force them to defend or extend."
+            },
+            {
+              "label": "Identify Execution Blockers",
+              "summary": "Spot obstacles and risks that could derail the plan.",
+              "content": "Every plan faces obstacles. Good ones identify them upfront. Example: 'We'll integrate with Salesforce API.' Blockers: (1) We need Salesforce developer credentials/sandbox, (2) Salesforce API might have rate limits or complexity we underestimated, (3) We might need Salesforce professional services help (cost + delay), (4) Contract/legal review for data sharing. Ask: 'Are these planned for? Who owns getting credentials? When?' Another example: 'We'll hire 3 engineers in Q1.' Blockers: (1) Do good candidates exist in the market? (2) Hiring process takes 8-12 weeks minimum, (3) Onboarding takes 4 weeks, (4) They won't be productive until month 2-3. So 'in Q1' really means 'in Q2-Q3 will they be productive.' Technique: For each major component, ask: 'What could go wrong? Is there a blocker? Who owns solving it? By when?' Common blockers: (1) Vendor/external dependency, (2) Skill gaps in team, (3) Unknown unknown (didn't know we didn't know), (4) Competing priorities, (5) Approval/sign-off from stakeholder. Example: 'We're refactoring the legacy system.' Blockers: (1) Code has no tests (refactoring is risky), (2) Knowledge is in one person's head (if they leave, we're stuck), (3) We don't have a staging environment to validate changes, (4) Current system is in production and can't have downtime. These are serious blockers. Say: 'This refactor has significant execution risk. Here's why. Recommend mitigating before starting.'"
+            }
+          ]
+        },
+        {
+          "label": "Assess Resource Adequacy",
+          "summary": "Verify that the plan has sufficient people, budget, tools, and knowledge.",
+          "leaves": [
+            {
+              "label": "Check Team Capability & Capacity",
+              "summary": "Ensure the team has the skills and bandwidth to execute.",
+              "content": "Plans often assume team can do things they can't. Example: 'We'll ship a machine learning feature in 6 weeks.' Do we have ML expertise? Or are we hoping to learn as we go (slow, risky)? Technique: For each major task, ask: (1) Has anyone on the team done this before? (2) Do we have spare capacity, or are people overallocated? (3) Will people need training? How long? (4) Is there a risk person leaves mid-project? Example: Team is 80% allocated on current roadmap. Plan assumes 100% allocation to new initiative. That's impossible without cutting something. Flag it: 'You're asking for 300% of team capacity. Which current work stops?' Another example: 'We're building a real-time infrastructure using WebSockets.' Do we have ops expertise in production WebSocket systems? Or are we learning? If learning, double the timeline and risk. Technique: List each critical skill needed. For each, ask: (1) Who has it? (2) Are they available? (3) If no one has it, how long to develop? (4) If one person has it, what's the bus factor (what if they leave)? Example: Plan needs data science expertise. Assumption: we'll hire someone. Blocker: hiring takes 3 months, ramp is 2 months. So we're really 5 months away from meaningful contribution. Does the plan account for that? Push on capacity: 'This plan needs 5 FTE for 6 months. You've allocated 3 FTE. How do you make up the gap?'"
+            },
+            {
+              "label": "Verify Financial & Budget Feasibility",
+              "summary": "Ensure the plan has adequate funding and ROI justifies the spend.",
+              "content": "Plans often underestimate costs. Example: 'We'll switch to the cloud.' Costs: (1) Migration labor (engineers = $X), (2) New cloud infrastructure ($Y/month ongoing), (3) Downtime risk during migration (customer impact = ?), (4) Training (team learning curve = Z hours). Proposal might only mention recurring cost, not total cost of ownership. Technique: Estimate: (1) One-time costs (migration, setup, training), (2) Recurring costs (monthly, annual), (3) Cost of failure (if it goes wrong), (4) Opportunity cost (what else we'd do with that budget). Compare to value. Example: 'Implementing an error tracking system costs $5K/month.' One-time: setup $10K. Value: (1) Reduces debugging time (1h/week saved = 50h/year \u00d7 $100/hr = $5K), (2) Catches errors proactively (prevents 1-2 outages = $X value), (3) Improves customer perception. Total value: ~$20K-30K/year. ROI is positive. But is it highest priority use of $60K/year budget? Another example: 'Investing in quality (QA, testing, docs) will improve customer satisfaction.' Cost: significant eng time. Value: hard to quantify, but customer satisfaction matters. How much? That's the question. Technique: Ask (1) What's the cost? (2) What's the value/benefit? (3) What's the payback period? (4) Is this the highest value thing we could spend money on? Example: 'This feature will increase revenue by 5% ($500K/year). Development cost: $100K (eng time). ROI: 5x in year 1. That's good.' vs. 'This improves code maintainability. Benefit: vague. Cost: clear ($50K). ROI: unclear.' Push on the latter: 'What's the actual value? How do we measure it?'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Risk & Scenario Assessment",
+      "summary": "Identify failure modes, assess their probability and impact, and evaluate contingency planning.",
+      "tasks": [
+        {
+          "label": "Identify Failure Modes",
+          "summary": "Spot ways the plan could break or not achieve its goals.",
+          "leaves": [
+            {
+              "label": "Surface Worst-Case Scenarios",
+              "summary": "Imagine the plan goes badly \u2014 what are the realistic worst-case outcomes?",
+              "content": "Every plan has failure modes. Example: 'We're migrating our database to a new system.' Worst cases: (1) Migration corrupts data \u2014 we lose customer records. (2) New system is slower than expected \u2014 users see degraded performance. (3) New system has a bug \u2014 we discover it in production (not staging). (4) Migration takes 2x longer than planned \u2014 we're down/in transition for days. (5) We can't roll back \u2014 we're committed to the new system even if it's worse. (6) Team can't support both systems \u2014 ops becomes chaotic. Ask: Which of these are you protecting against? Which could actually happen? Technique: For each major dependency or risk, ask: 'What if this goes wrong?' Then brainstorm the ripple. Example: 'What if we hire slower than planned?' (1) Goals slip, (2) Remaining team gets overworked, (3) People burn out and leave (making the situation worse), (4) Quality suffers. Another example: 'What if the third-party API we depend on has an outage?' (1) Our product is down, (2) Customers can't use us, (3) Revenue loss, (4) Customer trust hit. Do we have a fallback? Another example: 'What if the key engineer working on this project gets sick/leaves?' (1) Knowledge goes with them, (2) Project stalls, (3) Timeline slips, (4) Demoralizes the team. Do we have backup? Technique: List 3-5 failure modes that would be truly bad. For each, ask: 'What's our mitigation? What's our backup plan?'"
+            },
+            {
+              "label": "Assess Low-Probability, High-Impact Risks",
+              "summary": "Identify risks that are unlikely but catastrophic if they happen.",
+              "content": "Plans often ignore unlikely-but-devastating risks. Example: 'We're betting on a new platform.' Low-probability risk: The platform company goes out of business or pivots. Impact: We're stuck on an unsupported system. Probability: 5-10%. If it happens: catastrophic (we'd need to rebuild). Should we mitigate by keeping an escape route (ability to export data, alternative implementation)? Technique: Ask for each big bet: 'What's the low-probability, high-impact failure mode? Should we plan for it?' Example: 'We're hiring a VP of Sales.' Risk: They don't work out (20% chance in their first year). Impact: High (wrong direction, culture clash, revenue targets missed). Mitigation: Clear onboarding metrics, 90-day review, decision point to part ways. Another example: 'We're launching a feature that affects 100% of users.' Risk: It has a bug that breaks the core product (1% chance). Impact: Very high (all users affected, might lose trust). Mitigation: Phased rollout (start at 10%, validate, expand), canary deployment, quick rollback plan. Example: 'We're relying on a single cloud provider.' Risk: Extended outage in our region (very low probability, <1%/year). Impact: Service down for hours/days. Mitigation: Multi-region setup, fallback provider, or disaster recovery. Ask: 'What are the catastrophic-but-unlikely scenarios? Are we protected?'"
+            }
+          ]
+        },
+        {
+          "label": "Evaluate Risk Probability & Impact",
+          "summary": "Assess how likely risks are and how severe if they occur.",
+          "leaves": [
+            {
+              "label": "Estimate Risk Likelihood",
+              "summary": "Judge the probability of each identified risk occurring.",
+              "content": "For each risk, estimate probability. Technique: Use buckets (low <10%, medium 10-50%, high >50%) or percentages. Example: 'Timeline slips by 2+ weeks.' Based on what? (1) Historical team velocity, (2) Is there buffer in the schedule? (3) Are there external dependencies we don't control? (4) Is this a new type of work for the team? For a team that historically meets estimates, 'timeline slips' might be 20% probability. For a team that frequently misses, might be 60%. Ask: 'What's the basis for this likelihood? History? Analogy to past projects? Gut feeling?' Example: 'Customer will object to the price change.' Probability depends on (1) How big is the change? (2) Price elasticity in this market? (3) Do competitors charge more? (4) Have we surveyed customers? If large price increase and no survey, probability is high (70%). If small increase and we've surveyed, low (15%). Technique: For each risk, ask: (1) Has this happened to us before? How often? (2) Is there industry data? (3) What's our confidence in this estimate? Another example: 'Third-party vendor changes their API and breaks our integration.' Frequency: Happens maybe once per year at major providers. Probability: Low in next 3 months (5%) but reasonable to plan for. Another example: 'Key person leaves mid-project.' In tech, turnover is 10-20% annually. Probability someone leaves in 6 months: ~10%. Or higher if person is unhappy/underpaid. Assign probability, don't guess."
+            },
+            {
+              "label": "Assess Risk Impact",
+              "summary": "Evaluate the severity and scope of damage if a risk occurs.",
+              "content": "For each risk, assess impact. Technique: Use brackets (low = minor delay, medium = noticeable impact, high = major disruption, critical = company-threatening). Example: 'Database migration corrupts 5% of customer records.' Impact: High to Critical. (1) Affects customer trust, (2) Revenue impact if records are billing-related, (3) Legal/compliance risk, (4) Effort to recover data. Not low-impact. Another example: 'Timeline slips by 2 weeks.' Impact: Medium. (1) Affects roadmap visibility, (2) Might cascade to other projects, (3) Team morale if repeated, (4) But one 2-week slip is recoverable. Another example: 'Onboarding takes longer than expected.' Impact: Low. (1) Delayed productivity, (2) But doesn't break anything, (3) Correctable. Technique: For each risk, ask (1) What's the blast radius? Who/what is affected? (2) How long until we recover? (3) Cost (money, time, trust, morale)? (4) Is it permanent or temporary? Assign impact level. Example risk matrix: 'Probability 50%, Impact High' = Priority. 'Probability 5%, Impact Critical' = Still worth planning for. 'Probability 5%, Impact Low' = Probably ignore. Use this to prioritize risk mitigation effort."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Constructive Feedback & Communication",
+      "summary": "Deliver critique effectively \u2014 making problems visible without causing defensiveness or damage.",
+      "tasks": [
+        {
+          "label": "Frame Critique Constructively",
+          "summary": "Present criticism in ways that invite improvement rather than rejection.",
+          "leaves": [
+            {
+              "label": "Use Questions Instead of Declarations",
+              "summary": "Ask rather than tell \u2014 it's less threatening and invites dialogue.",
+              "content": "Instead of: 'This plan has a major flaw.' Say: 'I'm concerned about one aspect. Can we dig into it?' Instead of: 'This assumption is wrong.' Say: 'How did you arrive at that assumption? What would falsify it?' Instead of: 'You didn't consider X.' Say: 'Have you thought about how this interacts with X? What's your thinking there?' Questions invite dialogue. Declarations trigger defense. Example: You're reviewing a proposal to 'use framework Y.' Bad: 'Framework Y is the wrong choice. Use Z.' Good: 'I notice the proposal assumes Y will handle our scale. We have 10M users. Has Y been tested at that scale? What's the performance data? Have you compared to Z given our specific needs?' The second version (1) Shows you engaged with the work, (2) Asks them to defend, not starting from a position of 'you're wrong,' (3) Opens dialogue. Technique: For each concern, reframe as a question: (1) Instead of 'You missed X,' say 'How does this approach handle X?' (2) Instead of 'This is risky,' say 'What's our mitigation for risk X? I'm worried about Y.' (3) Instead of 'You're wrong,' say 'I'm skeptical because Z. Help me understand why that's not a concern here.' Example: Proposal says 'We'll have no bugs.' Don't say 'That's unrealistic.' Say: 'Zero bugs means...what exactly? Are you factoring in edge cases, user error, infrastructure issues? How do you measure success here?' Invites them to think deeper. Another approach: 'This is ambitious. Tell me about how you'll validate the assumptions here.' Implies you're interested in their thinking, not dismissing the work."
+            },
+            {
+              "label": "Separate the Work From the Person",
+              "summary": "Critique the proposal/idea, not the intelligence or character of the person.",
+              "content": "Bad: 'You didn't think this through.' Good: 'I see a gap in the analysis here.' The difference: First attacks them. Second attacks the work. Example: Bad: 'That's an obvious flaw. Anyone would have caught it.' Good: 'There's an assumption here that I'd like to stress-test. [specific assumption].' Bad: 'You're not considering the customer impact.' Good: 'I don't see customer impact analysis in this proposal. Can we add it?' Bad: 'This idea is stupid.' Good: 'I see the intent, but the execution has some problems. [specific issues].' Technique: (1) Separate idea from person. (2) Focus on what's missing/wrong with the work, not what's wrong with them. (3) Assume good intent ('I think you're trying to solve X, but I'm concerned about Y'). Example: You're reviewing a design. Bad framing: 'This design is bad.' Better: 'The design is clean, but I'm concerned about accessibility here. Specifically, color contrast might be an issue for colorblind users. Have you tested that?' Or: 'I like the direction. Here are some edge cases I'm worried about handling: [list]. How do you see us solving these?' Shows you engaged thoughtfully, not just dismissing. Another example: Code review. Bad: 'This code is garbage.' Better: 'This approach will be hard to maintain when requirements change. Have you considered a more modular design?' Shows you engaged thoughtfully. Tone matters: Curiosity > Judgment. 'Help me understand why you chose this' > 'You chose wrong.'"
+            }
+          ]
+        },
+        {
+          "label": "Prioritize Critical Issues",
+          "summary": "Distinguish between major problems that must be addressed and minor issues that can be improved.",
+          "leaves": [
+            {
+              "label": "Identify Showstopper vs. Improvement Issues",
+              "summary": "Categorize feedback into deal-breakers and nice-to-haves.",
+              "content": "Not all feedback is equal. Some issues block shipping. Others are improvements. Distinguish. Showstopper (deal-breaker): (1) Breaks core functionality, (2) Creates legal/compliance risk, (3) Significantly impacts users negatively, (4) Violates stated requirements, (5) Is infeasible with current plan. Improvement (nice-to-have): (1) Edge case, (2) Performance optimization, (3) Code clarity, (4) User experience polish, (5) Is optional. Example: Proposal to ship a feature. Showstopper: 'This approach will corrupt customer data in certain scenarios.' Can't ship without fixing. Improvement: 'The UI could be more intuitive with some redesign.' Nice to have, can ship now and improve later. Another example: Architecture proposal. Showstopper: 'This approach won't scale to our projected 10M users.' Major problem. Improvement: 'We should use caching to improve performance.' Good idea, but not blocking. Technique: (1) List all concerns. (2) For each, ask: 'Does this block shipping?' If yes, it's critical. (3) Of the critical issues, ask: 'How much effort to fix?' If trivial (1-2 days), push for fix now. If major (weeks), might accept workaround. (4) Of the improvements, ask: 'How much benefit?' High benefit \u2192 document as future work. Low benefit \u2192 ignore. Example: Code review. Showstopper: 'This code path has a security vulnerability.' Must fix. Improvement: 'Variable naming could be clearer.' Nice to have. Another example: Product launch. Showstopper: 'We don't have a support plan for this new feature.' Must fix before launch. Improvement: 'We could improve the onboarding experience.' Can ship v1, improve later. Communicate the distinction: 'This is a blocker. These are improvements we can tackle later.'"
+            },
+            {
+              "label": "Offer Solutions, Not Just Problems",
+              "summary": "When identifying issues, suggest alternative approaches or next steps.",
+              "content": "Finding problems is easy. Helping solve them is valuable. Technique: For critical issues, offer 2-3 approaches to fix (or mitigate). Example: You flag 'Timeline is unrealistic.' Don't stop there. Continue: '(1) We could cut scope and ship a smaller v1, (2) We could add 2 more engineers, (3) We could extend the timeline. Which trade-off feels right?' Another example: You flag 'This approach doesn't scale.' Offer: '(1) We could architect for horizontal scaling from day 1 (extra upfront work), (2) We could ship v1 with current approach and refactor when we hit limits (faster to market, tech debt), (3) We could buy a managed solution (cost but offload scaling).' Example: You flag 'This plan ignores customer impact.' Offer: 'What if we (1) Phase the rollout to gather customer feedback first, (2) Run a customer advisory board session to validate, (3) Add an opt-out period so customers aren't forced?'  Technique: For most issues, ask: 'What are 2-3 ways we could address this?' Don't just point out the problem. Another approach: 'I see the issue. Here's how I'd think about solving it: [your approach]. What do you think? Any other ideas?' This is collaborative, not adversarial. Example: Proposal assumes a technology choice. You flag: 'I'm concerned about vendor risk here.' Then offer: 'Could we (1) Architect for easy migration to alternative if needed, (2) Ask the vendor for support/SLA guarantees, (3) Proof-of-concept before fully committing?' Offers paths forward. Bad feedback: 'This is risky.' Better: 'Here's the risk. Here's how I'd mitigate it.' Becomes a conversation, not a critique."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

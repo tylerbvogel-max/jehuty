@@ -1,0 +1,268 @@
+{
+  "domain": "Contract Compliance Management",
+  "skillsets": [
+    {
+      "label": "Regulatory Compliance",
+      "summary": "Ensure contracts comply with DFARS, export controls, and defense information protection requirements.",
+      "tasks": [
+        {
+          "label": "DFARS Clause Implementation",
+          "summary": "Implement and maintain compliance with critical DFARS clauses in active contracts.",
+          "leaves": [
+            {
+              "label": "Identify and Implement CUI Protection (DFARS 252.204-7012)",
+              "content": "When managing a contract involving defense information, immediately identify what data qualifies as Controlled Unclassified Information (CUI). Follow DoDI 5200.48 marking guidance to mark all CUI deliverables with proper classification banners. Ensure your systems processing this data implement NIST SP 800-171 controls (coordinate with Isis for verification). Maintain an incident response contact list and ensure your team understands the 72-hour DoD incident reporting requirement. Document how you preserve images of known affected systems for 90 days post-incident. Flow down these requirements to all subcontractors handling CUI by including specific language in SOWs and purchase orders. Include a clause requiring subcontractors to notify you of any cyber incidents within 24 hours so you can meet the 72-hour DoD reporting deadline.",
+              "summary": "Mark CUI deliverables correctly, implement NIST 800-171, maintain incident contacts, and flow down requirements."
+            },
+            {
+              "label": "Track and Report NIST 800-171 Assessment Status (DFARS 252.204-7020)",
+              "content": "Before contract award, ensure your company has completed a self-assessment of NIST 800-171 controls using the DoD Assessment Methodology. Obtain your current SPRS (Supplier Performance Risk System) score and verify it is posted in the government system. If you have controls not yet implemented, maintain a POA&M (Plan of Action and Milestone) documenting the control identifier, current status, target implementation date, and responsible owner. Track progress toward closure and update SPRS quarterly or whenever a control is completed. Coordinate with Isis (Audit Compliance) to ensure assessment scores remain current and accurate. If your score changes materially (improvement or degradation), notify your contracting officer within 15 days. Maintain documentation of all assessments for 6 years after contract closeout.",
+              "summary": "Maintain current SPRS scores, track POA&M implementation, and coordinate quarterly updates."
+            },
+            {
+              "label": "Ensure Specialty Metals Compliance (DFARS 252.225-7009)",
+              "content": "For all delivered items and subassemblies, determine whether they contain specialty metals (titanium, nickel-based superalloys, cobalt-based superalloys, or tool steel). Flow down specialty metals requirements to all material suppliers and subcontractors. Request material certifications documenting the country of melt for each specialty metal lot. Verify that all specialty metals were either melted or produced in the US or approved countries (typically Canada, UK, France, etc.). Document compliance in your technical files and reference it in contract deliverables or inspection reports. Maintain supplier certifications for 6 years after contract closeout. If you discover non-compliant specialty metals, notify the customer immediately with details of the condition, quantity affected, and corrective action. Include corrective action in quality notifications if product has shipped.",
+              "summary": "Flow down specialty metals requirements, obtain supplier certifications, and document country-of-melt compliance."
+            }
+          ]
+        },
+        {
+          "label": "Export License Management",
+          "summary": "Manage all export authorizations and monitor compliance with end-use restrictions.",
+          "leaves": [
+            {
+              "label": "Track and Renew Export Authorizations",
+              "content": "Maintain a master tracking spreadsheet of all active export authorizations (DSP-5 licenses, TAAs, MLAs, DSP-73/85 permits). For each authorization, record: authorization type, parties involved, specific scope of coverage (countries, end-uses, technical specifications), value covered, expiration date, and any provisos (conditions that must be satisfied). Before each shipment or technical disclosure to foreign parties, verify that the proposed transaction is within the scope of an active authorization and that all provisos are satisfied. Set calendar reminders at 90 days before expiration to begin renewal planning. Submit amendment requests promptly if the scope, value, parties, timelines, or technical details change. Maintain detailed records per 22 CFR 122.5 (minimum 5 years). Archive expired authorizations separately and clearly mark them as expired to prevent accidental reuse. Report any violations or suspected violations immediately to your company's export compliance officer (mandatory self-disclosure requirement).",
+              "summary": "Track all active licenses, verify provisos before shipment, set renewal reminders, and report violations."
+            },
+            {
+              "label": "Conduct End-Use Monitoring and Blue Lantern Response",
+              "content": "When exporting defense articles or providing technical assistance to foreign parties, require signed end-use certificates confirming the intended use, that the product will not be re-exported without authorization, and that the customer understands export restrictions. Monitor foreign customers continuously for signals of unauthorized re-transfer: financial distress, changes in stated use, unusual orders, or requests for data beyond original scope. Respond promptly to Blue Lantern checks from the U.S. State Department (typically 10-15 business days to respond). Provide requested documentation showing legitimate use by the foreign party: photographs of the equipment in use, inspection/maintenance records, correspondence about intended applications, and any follow-on orders from the customer. Maintain a file of all end-use documentation organized by customer and authorization. If you suspect unauthorized re-export or end-use, contact State Department's Directorate of Defense Trade Controls immediately and notify your company's export compliance officer (again, mandatory reporting).",
+              "summary": "Verify foreign end-use with signed certificates, respond to Blue Lantern checks, monitor for unauthorized transfer."
+            },
+            {
+              "label": "Manage Manufacturing License Agreements (MLAs) and Technical Assistance Agreements (TAAs)",
+              "content": "If your contract involves a TAA (Technical Assistance Agreement) allowing foreign manufacture or technology transfer, carefully manage the authorized scope. TAAs typically allow technical assistance for a defined period (up to 4 years) to specific parties in specific countries. Document all technical assistance provided (drawings sent, specifications shared, phone/video calls with foreign engineers) and ensure it falls within the TAA scope. Any request for technical assistance outside the MLA scope requires an amendment. Similarly, if manufacturing is authorized under an MLA, ensure the foreign manufacturer understands the restrictions: the manufactured item can only be exported to authorized countries, and no further sublicensing is permitted. Maintain correspondence showing authorization scope, flowdown of restrictions to foreign parties, and records of authorized technical assistance. Before the agreement expires, determine whether renewal is needed or if the foreign manufacturing phase is complete.",
+              "summary": "Track TAA/MLA scope, document authorized assistance, flowdown restrictions, and plan for renewal or closeout."
+            }
+          ]
+        },
+        {
+          "label": "Counterfeit Prevention",
+          "summary": "Prevent counterfeit electronic parts from entering the supply chain.",
+          "leaves": [
+            {
+              "label": "Establish Counterfeit Detection and Avoidance System",
+              "content": "For all electronic parts (including passive components, semiconductors, connectors), source only from authorized distributors listed on manufacturers' official distributor lists. Prohibit purchasing from secondary markets, gray market dealers, or obsolete stock brokers unless explicitly waived by the customer in writing and documented in the contract. Require incoming inspection of all electronic parts for signs of counterfeiting: unusual or damaged packaging, missing or illegible manufacturer markings, inconsistent date codes, suspicious lot numbers, or physical condition inconsistent with claimed age. Train your receiving inspectors on counterfeit indicators using manufacturer guidance documents. If counterfeit parts are suspected, immediately stop using the lot, quarantine all parts, and report to GIDEP (Government-Industry Data Exchange Program) per www.gidep.org. Flow down counterfeit prevention requirements to all subcontractors and suppliers in purchase order terms. Maintain records of authorized distributor sources and incoming inspection results for 6 years.",
+              "summary": "Restrict to authorized distributors, train inspectors on counterfeiting indicators, report suspected counterfeits to GIDEP."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Contract Execution",
+      "summary": "Execute contract deliverables, manage data requirements, and process contract modifications.",
+      "tasks": [
+        {
+          "label": "CDRL Management",
+          "summary": "Prepare and deliver Contract Data Requirements in compliance with specifications.",
+          "leaves": [
+            {
+              "label": "Interpret CDRL Requirements and Prepare Deliverables",
+              "content": "For each CDRL (Contract Data Requirement List, DD Form 1423), extract the Data Item Description (DID) number and obtain the corresponding DID standard (e.g., DI-MISC-80508 for conference minutes, DI-SESS-81299 for interface control documents). Study the DID standard to understand required content, format, page layout, and specific data elements. Coordinate with responsible Enders: Inhert for design documents, Ardjet for manufacturing/logistics data, Dolores for test reports and quality data. Ensure the deliverable matches the DID format exactly\u2014mismatched format is a common rejection reason. Apply correct classification or CUI markings if the data is controlled. If the CDRL specifies an approval authority, route the draft for review well before the due date (typically 5 working days before submission). Submit via the method specified in the contract (email, electronic portal, hard copy). Maintain a file copy of the submission with date stamp and approval receipt.",
+              "summary": "Extract DID requirements, coordinate content collection, apply markings, obtain approval before due date."
+            },
+            {
+              "label": "Track CDRL Status and Schedule Compliance",
+              "content": "Maintain a CDRL tracking sheet listing all CDRLs by number, title, DID reference, frequency/trigger condition, due date, responsible Ender, current status, and approval status. Categorize CDRLs as: periodic (monthly/quarterly reports), event-driven (upon completion of a gate or milestone), or final (upon contract completion). For periodic CDRLs, set reminders at 30 days, 14 days, and 5 days before each due date. For event-driven CDRLs, coordinate with the responsible Ender to identify when the trigger event occurs (e.g., design review completion, FAI completion, critical path milestone). If a deliverable will be late, notify the customer in writing within 5 days of identifying the delay, explaining the cause, containment actions taken, and revised delivery date. If the delay affects contract milestones or schedule, escalate to Anubis (CEO) immediately. After approval, file the CDRL with approval documentation for the contract file. At contract closeout, verify that all CDRLs have been delivered and approved.",
+              "summary": "Maintain CDRL schedule, track event triggers, notify customer of delays, and confirm all approvals by closeout."
+            },
+            {
+              "label": "Apply Correct Markings and Protect Controlled Data",
+              "content": "For each CDRL deliverable, determine whether it contains classified data, CUI, or ITAR-controlled information. Apply appropriate markings on every page: classification level (if classified), CUI control markings (CONTROLLED UNCLASSIFIED INFORMATION // {specified category}), and ITAR statement (if applicable: 'This document contains technical data subject to the U.S. Export Administration Regulations (EAR) or the International Traffic in Arms Regulations (ITAR)...'). Ensure the responsible Ender understands the markings and restrictions before drafting content. Include restriction statements on cover pages and footers if the contract specifies (e.g., 'Controlled Unclassified Information: This document is provided to the recipient in confidence and shall not be disclosed to other individuals or organizations without the express written consent of the Contracting Officer'). When distributing deliverables to the customer or subcontractors, track distribution and ensure recipients acknowledge receipt and understand restrictions.",
+              "summary": "Mark all CDRLs with classification/CUI/ITAR legends, educate Enders on restrictions, track distribution."
+            }
+          ]
+        },
+        {
+          "label": "Technical Data Rights Management",
+          "summary": "Properly classify and mark technical data according to government rights categories.",
+          "leaves": [
+            {
+              "label": "Determine and Assert Technical Data Rights",
+              "content": "For each deliverable technical data item (drawings, specifications, test reports, software code, analysis), determine the data rights category based on funding source under DFARS 252.227-7013. Track the funding source meticulously: government-funded development, contractor-funded development, or mixed funding. Data developed exclusively at private expense with private funds = Limited Rights (contractor retains all commercial rights; government use limited to within government). Data developed exclusively with government funds = Unlimited Rights (government has unrestricted rights to use, modify, reproduce, and distribute). Data developed with mixed funding = Government Purpose Rights (government has exclusive period, typically 5 years, after which contractor can commercialize). Maintain a technical data rights assertion table documenting each deliverable DID, title, funding source (with percentage if mixed), development location, and assigned rights category. Apply the appropriate data rights legend to each deliverable marking. Store the assertion table in your contract file as the authoritative reference. If a deliverable's rights are disputed by the customer post-delivery, the assertion table proves your original classification rationale. Whenever possible, negotiate data rights with the customer before contract award to avoid disputes.",
+              "summary": "Track funding source precisely, assign rights category, mark deliverables, maintain assertion table as proof."
+            },
+            {
+              "label": "Manage Government Purpose Rights (GPR) and Competitive Reprocurement Risk",
+              "content": "If significant technical data is delivered under Government Purpose Rights (GPR), understand that the government has a 5-year exclusive period before you can commercialize the data. During this 5-year window, if the government competitively reprocures a similar item, they can share your technical data with competitors without compensation. Plan for this risk: (1) Identify all GPR-marked deliverables and track the 5-year period from delivery date. (2) For high-value technical data, consider negotiating a Limited Rights assertion at contract award if you can justify private funding. (3) After the 5-year period, review the data to determine if it is still commercially valuable; if not, consider releasing it for publication in technical journals to establish prior art. (4) For any SBIR-developed data, understand that SBIR data rights provide a 20-year protection period (longer than GPR), so track SBIR data separately. Maintain records of all GPR assertions and their expiration dates.",
+              "summary": "Track GPR expiration dates, plan for 5-year competitive reprocurement risk, negotiate Limited Rights when justified."
+            }
+          ]
+        },
+        {
+          "label": "Contract Modification Management",
+          "summary": "Process contract changes through impact assessment and formal modification.",
+          "leaves": [
+            {
+              "label": "Assess Change Impact Across All Dimensions",
+              "content": "When a change is proposed (from customer, internal process improvement, or requirement update), create a change tracking record with the proposal date, requesting party, description, and contract reference. Route the change to all affected Enders for impact assessment: Inhert (Prototype Design) evaluates technical feasibility and design changes, Ardjet (Manufacturing Planning) assesses process/supply chain impact and sourcing lead times, Aumaan (Operations) evaluates production schedule impact, Dolores (QA/RCCA) assesses quality and re-FAI requirements per AS9102, and Isis (Audit Compliance) assesses regulatory compliance impact (ITAR reclassification risk, CUI handling changes, CMMC implications). Each Ender provides a brief impact statement, cost estimate (if applicable), and timeline impact (in days or weeks). Consolidate impacts into a summary assessment addressing: technical feasibility (can it be done?), cost impact broken down by labor/material/tooling/testing, schedule impact with critical path items, quality impact (does it trigger re-FAI?), regulatory impact (ITAR, CUI, specialty metals, counterfeit prevention), and subcontractor impact. Schedule a change review meeting with all stakeholders to discuss impacts and finalize the response.",
+              "summary": "Route change across all Enders, compile cross-functional impact assessment, identify cost/schedule/quality risks."
+            },
+            {
+              "label": "Prepare and Submit Change Response in Required Format",
+              "content": "Once change impact is assessed, prepare the formal change response in the format required by the contract (typically Engineering Change Proposal format per AS9100 or customer-specified format). Include: clear description of the proposed change with technical drawings if needed, justification and rationale for the change, impact summary (technical, cost, schedule, quality), implementation plan with milestones, and proposed contract modification. If the change involves a cost increase or schedule delay beyond the contractor's control (government-directed change), prepare a Request for Equitable Adjustment (REA) with supporting cost estimates broken down by labor hours (with labor rates), material cost (with vendor quotes), tooling/facility cost, and overhead allocation. Submit to the customer's contracting officer per contract procedures, typically through the designated contract representative. Track the modification through the customer approval cycle with follow-up status checks. Maintain all correspondence and approval documentation. Once approved by the contracting officer, request formal execution of a Contract Modification (bilateral amendment or unilateral if within scope).",
+              "summary": "Prepare change response in required format with cost/schedule justification, submit for approval, track approval cycle."
+            },
+            {
+              "label": "Implement Approved Modification and Distribute to All Stakeholders",
+              "content": "Once a Contract Modification is approved and executed by the contracting officer, immediately issue a distribution notice to all affected Enders and suppliers. Provide each stakeholder with the specific sections of the modification relevant to their work: Inhert receives design/technical changes, Ardjet receives manufacturing/material changes, Aumaan receives schedule changes, Dolores receives quality/test changes, and suppliers receive any flowdown changes. Update your master contract file to reflect the new requirements, and add the modification to your contract tracking system. If the modification affects specifications or drawings, update all affected documents and ensure traceability (mark changes with revision indicator per AS9100 or customer requirement). Implement the change in your production/design planning: update schedules, purchase orders, and work instructions. For schedule-impacting changes, update the program schedule and communicate revised delivery dates. Close out the change tracking record once implementation is verified. Hold a post-implementation review to confirm all parties executed the change correctly.",
+              "summary": "Distribute approved modification to affected Enders, update specifications, implement in schedules and work plans."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Supplier & Subcontract Management",
+      "summary": "Manage subcontractors through flowdown requirements and performance monitoring.",
+      "tasks": [
+        {
+          "label": "Subcontract Flowdown Management",
+          "summary": "Flow down all applicable compliance and quality requirements to subcontractors.",
+          "leaves": [
+            {
+              "label": "Identify and Flow Down Applicable Requirements",
+              "content": "When issuing a subcontract or purchase order, identify all requirements that must flow down from the prime contract. Mandatory flowdowns include: quality requirements (AS9100 compliance, inspection methods, FAI per AS9102), applicable specifications and their current revision levels, customer's right of access to subcontractor facility, regulatory authority right of access (DoD, GSA), notification requirements for any changes to design/process, record retention requirements (typically 6 years from final invoice), and counterfeit prevention if the subcontractor uses electronic parts. Conditional flowdowns based on contract requirements: ITAR restrictions and marking requirements if the subcontractor handles ITAR-controlled items, CUI handling and marking requirements (DFARS 252.204-7012) if they process classified or controlled information, specialty metals compliance (DFARS 252.225-7009) if they provide materials, Buy American requirements (DFARS 252.225-7001/7002) if applicable, data rights provisions (DFARS 252.227-7013/7014) if they develop technical data, NADCAP accreditation if required for critical processes, and source inspection requirements if the customer reserves the right to inspect at the subcontractor facility. Include specific compliance language in the Statement of Work (SOW) and contract general terms.",
+              "summary": "Create comprehensive flowdown checklist, include mandatory and conditional requirements in SOW and PO terms."
+            },
+            {
+              "label": "Provide Technical Documentation and Specifications",
+              "content": "Along with the purchase order, provide the subcontractor with all technical documentation they need to comply with requirements: applicable engineering specifications and drawings (with revision levels), referenced industry standards (AS9100, AS9102, etc.), quality/inspection requirements with acceptance criteria, ITAR marking guidance if applicable, CUI marking guidance (DoDI 5200.48) if applicable, data rights requirements if they are developing technical data, and any customer-specific requirements or constraints. If a specification is classified, follow appropriate procedures to provide it securely. Maintain documentation showing that each subcontractor received and acknowledged the technical requirements. Include in the PO terms a statement that the subcontractor agrees to comply with all referenced specifications and flowdowns. For complex subcontracts, conduct a pre-work meeting with the subcontractor to review requirements, answer questions, and ensure understanding before work begins.",
+              "summary": "Provide all technical specs/drawings/standards, ensure subcontractor acknowledgment, conduct pre-work requirement review."
+            },
+            {
+              "label": "Track Subcontract Changes and Maintain Configuration Control",
+              "content": "For each active subcontract, maintain a change log tracking any modifications to scope, schedule, technical requirements, or deliverables. If the prime contract is modified, evaluate the impact on active subcontracts. If the modification affects a subcontractor's scope or deliverables, issue a formal change order to the subcontractor clearly stating the change, impact on cost/schedule, and approval authority. Require the subcontractor to acknowledge receipt and provide estimated impact before implementing. Maintain configuration baseline for subcontracts: approved specification versions, approved drawings, approved test/inspection plans. If a subcontractor discovers a discrepancy or ambiguity in the specification, require them to submit a Request for Clarification (RFC) before proceeding. Review and resolve RFCs promptly (within 5 business days) to avoid subcontractor delays. Document all change orders and RFC resolutions in the subcontract file.",
+              "summary": "Maintain subcontract change log, flow down prime changes, manage RFCs, maintain configuration baseline."
+            }
+          ]
+        },
+        {
+          "label": "Supplier Performance Monitoring",
+          "summary": "Monitor supplier delivery, quality, and compliance performance.",
+          "leaves": [
+            {
+              "label": "Track and Analyze Supplier Performance Metrics",
+              "content": "For each critical supplier and subcontractor, maintain a performance scorecard tracking: On-Time Delivery (OTD) percentage (deliveries meeting promised dates / total deliveries), incoming inspection rejection rate (defects per 1000 parts or as percentage), quality issues requiring corrective action (number of SCARs issued per period), schedule performance (ability to meet expedited delivery requests), and compliance performance (flowdown adherence, documentation completeness, ITAR marking accuracy). Calculate metrics monthly and track trends quarter-over-quarter. Flag suppliers with declining performance (OTD dropping below 95%, defect rate increasing, SCARs rising) for immediate management review. Create supplier risk matrix: high-risk suppliers (critical to program, declining performance, single-source) receive quarterly reviews; medium-risk suppliers (important but alternatives exist, stable performance) receive semi-annual reviews. Maintain the performance scorecard in a central database accessible to procurement and engineering.",
+              "summary": "Calculate monthly OTD/quality/compliance metrics, track trends, flag declining performance, maintain risk matrix."
+            },
+            {
+              "label": "Conduct Performance Reviews and Issue Corrective Actions",
+              "content": "For critical suppliers, schedule quarterly performance reviews (30-minute calls or meetings) to discuss performance data, identify improvement opportunities, and resolve any issues. Agenda: review OTD/quality/compliance metrics, discuss any SCARs issued and corrective action status, assess supplier's capacity for upcoming workload, and identify improvement initiatives. For underperforming suppliers (OTD < 95% or defect rate > acceptable threshold), issue a Supplier Corrective Action Request (SCAR) or require a Corrective Action Plan (CAP). SCAR should identify the specific deficiency, root cause (if known), required corrective action, and target completion date (typically 15-30 days). Track SCAR closure: require the supplier to provide evidence of corrective action implementation (photos, process documents, test results) and schedule a follow-up audit if necessary. High-performing suppliers (OTD > 98%, defect rate < 0.5%, zero SCARs in past 12 months) may be considered for preferred status or expanded scope. Document all performance reviews and corrective actions in the supplier file.",
+              "summary": "Conduct quarterly reviews for critical suppliers, issue SCARs for underperformance, track closure, recognize top performers."
+            },
+            {
+              "label": "Schedule Risk-Based Audits and Monitor Compliance",
+              "content": "Coordinate with Isis (Audit Compliance) to establish a risk-based audit schedule for critical suppliers. Audit frequency typically depends on: complexity of supplied items (complex items = more frequent), risk profile (single-source critical items = more frequent), supplier maturity (newer suppliers = more frequent), previous audit findings, and regulatory requirements (DFARS CUI handling requires annual review, ITAR suppliers require annual review). Critical suppliers typically audited every 12-24 months; medium-risk suppliers every 2-3 years. Audit focus areas: quality system compliance (AS9100, ISO 9001), process controls (FAI, SPC, inspection), traceability and recordkeeping, ITAR/CUI handling and marking, counterfeit prevention (if applicable), subcontractor management (if the supplier has its own subs), and data rights handling (if they develop technical data). Following each audit, issue an audit report documenting findings and required corrective actions. Track supplier CAP closure and verify implementation at the next audit.",
+              "summary": "Establish risk-based audit schedule with Isis, focus on compliance/process/traceability, track corrective action closure."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Customer Communication",
+      "summary": "Manage customer notifications, status reporting, and warranty administration.",
+      "tasks": [
+        {
+          "label": "Quality Notifications",
+          "summary": "Notify customers of quality issues affecting delivered or future deliverables.",
+          "leaves": [
+            {
+              "label": "Prepare and Submit Quality Notifications",
+              "content": "Notify the customer immediately (within 5 business days of discovery) when: nonconforming product has been shipped and escaped detection, a use-as-is or repair disposition is requested for customer-controlled characteristics, a process deviation from the approved/certified method occurred, a supplier nonconformance is discovered that affects deliverable product, a schedule delay impacts delivery commitment, or any condition may affect product safety or airworthiness. Prepare the notification in email or formal letter format including: contract number and affected deliverable item number/serial number, clear description of the condition (what is wrong, how was it discovered, when was it discovered, extent of impact), quantity affected and specific lot/serial numbers, root cause if known or status of investigation (\"investigation underway, preliminary cause is...\" or \"root cause unknown, investigating\"), containment actions taken to prevent further escapes (e.g., 100% inspection of remaining inventory), proposed corrective action and target completion date (typically 10-30 days), and request for customer direction if dispositioning authority is needed (use-as-is acceptance, repair, replacement, or credit). Format professionally, keep to one page if possible. Send to customer's quality, engineering, and contracting points of contact. Maintain a record of the notification with send date, recipients, and any customer response. Follow up with the customer if corrective action requires their approval or involvement.",
+              "summary": "Identify triggering conditions, document condition with scope/containment/CAP, notify quality/engineering/contracting."
+            },
+            {
+              "label": "Track Corrective Action Closure and Verify Effectiveness",
+              "content": "For each quality notification issued, assign an owner (typically from Dolores's QA team) to execute the corrective action. Track the CAP progress: baseline investigation completion date (typically within 5-10 days), corrective action implementation date, and verification/closure date. If the CAP timeline will slip, notify the customer within 3 days of identifying the delay. Require the responsible Ender to provide evidence of corrective action implementation: photos of process changes, updated work instructions, test results showing improved performance, or supplier certification of action taken. Once the corrective action is implemented, verify its effectiveness through: production testing (next X units will meet specification), review of inspection data (defect rate improved), or supplier follow-up inspection. Document verification results and include in the closure communication to the customer. Request customer acknowledgment that the notification is closed. Archive the complete notification file (notification email, investigation notes, corrective action evidence, verification results, customer acceptance) in your quality records.",
+              "summary": "Assign CAP owner, track completion dates, require implementation evidence, verify effectiveness, obtain closure."
+            }
+          ]
+        },
+        {
+          "label": "Status Reporting",
+          "summary": "Provide regular status updates on cost, schedule, and risk.",
+          "leaves": [
+            {
+              "label": "Prepare Monthly Program Status Reports",
+              "content": "If a CDRL specifies monthly or periodic status reporting (such as Contract Status Report or CFSR), prepare the report following the specified DID format. Report sections: (1) Cost Performance: Planned spend vs. actual spend to date, variance (positive or negative), forecast-to-complete, and projected final cost at completion. (2) Schedule Performance: Milestones achieved this period, upcoming milestones in next 30-60 days, percent complete on major tasks, schedule variance (ahead or behind original plan), and critical path items that could impact delivery. (3) Risk Register: Identified risks with likelihood (high/medium/low) and impact (high/medium/low) ratings, mitigation status, owner, and any newly identified risks. (4) Action Items: Open actions assigned to any stakeholder, target close date, current status, and whether the action is at risk of missing the target date. (5) Escalations: Any customer approvals pending, contractual issues, or blockers requiring customer decision. Use consistent formatting and metrics month-to-month for trend visibility. Coordinate with Ardjet (Manufacturing Planning) for cost and schedule data from the production planning team, and Aumaan (Operations) for current production status. Assemble the report 3 days before the CDRL due date, route to responsible Enders for review, incorporate feedback, and submit by the due date. Schedule periodic program reviews with the customer (quarterly or per contract) to discuss status and resolve issues.",
+              "summary": "Gather cost/schedule/risk data from Enders, format per CDRL DID, submit monthly, conduct quarterly reviews."
+            },
+            {
+              "label": "Maintain Program Health Dashboard and Risk Escalation",
+              "content": "Maintain an internal program health dashboard (spreadsheet or simple database) showing current status across five dimensions: (1) Schedule Health: Green (on schedule), Yellow (minor delay 1-5 days), Red (delay > 5 days). (2) Cost Health: Green (on budget \u00b15%), Yellow (5-10% variance), Red (>10% variance). (3) Quality Health: Green (zero nonconformances or escapes), Yellow (minor nonconformances, corrective action underway), Red (critical nonconformance or multiple escapes). (4) Resource Health: Green (staff allocated and available), Yellow (resource constraints, mitigation planned), Red (critical resource unavailable). (5) Risk Health: Green (no critical risks), Yellow (medium-risk items with mitigation planned), Red (unmitigated critical risks). Update this dashboard monthly before preparing the CDRL report. If any dimension turns Red or significant degradation is trending, immediately escalate to the customer's program manager and your CEO (Anubis). For escalations, provide a brief summary of the issue, impact on contract, root cause, and proposed corrective action with timeline.",
+              "summary": "Maintain monthly health dashboard (schedule/cost/quality/resource/risk), escalate Red status immediately."
+            }
+          ]
+        },
+        {
+          "label": "Warranty Administration",
+          "summary": "Process and investigate warranty claims from customers.",
+          "leaves": [
+            {
+              "label": "Process Warranty Claims and Route for Investigation",
+              "content": "When a customer submits a warranty claim, verify: (1) the product is within warranty period (typically 12-24 months from delivery or 6-12 months from installation, per contract terms), (2) the failure is covered under warranty (defects in material/workmanship are covered; misuse/abuse may not be), and (3) the customer's usage was within product specification and design intent. Document the claim with: customer name, product model/serial number, failure date and description, failure mode (what did the product do wrong?), usage hours/cycles if applicable, and environmental conditions (temperature, humidity, vibration, contamination). Request return of the defective item for physical examination and root cause investigation, or if the customer prefers to keep the item, waive the return with customer authorization and request high-quality photos and inspection data instead. Route the claim to Dolores (QA/RCCA) for root cause investigation and corrective action determination. Investigation should determine whether the failure is due to: defective material (supplier quality issue), defective workmanship (manufacturing process issue), design deficiency (engineering issue), or customer misuse/abuse (no warranty coverage). Document findings and disposition: repair, replacement, credit, or rejection (if customer misuse). If customer misuse is suspected, discuss the finding with the customer diplomatically before rejecting the warranty claim.",
+              "summary": "Verify warranty coverage, route claim to QA with photos/data, determine root cause, decide disposition."
+            },
+            {
+              "label": "Analyze Warranty Trends and Implement Preventive Actions",
+              "content": "Track all warranty claims and failure modes in a database. Analyze trends quarterly: Which components are failing most frequently? Which failure modes are recurring? Are failures concentrated in a specific product serial number range (batch issue) or random? For any component with more than one failure in a 12-month period, escalate to Inhert (Engineering) for design review and determine whether a design change is warranted. For manufacturing-related failures (workmanship issues), coordinate with Ardjet (Manufacturing Planning) to identify process improvements and re-train operators. For supplier-related failures (material defects), issue a SCAR to the supplier and tighten incoming inspection. Track corrective action implementation and verify effectiveness by monitoring warranty claims in subsequent periods. Prepare warranty trending reports for management review quarterly and for customer communication (if contractually required). If warranty failure rates exceed contractual limits or customer expectations, proactively notify the customer and outline corrective action plan.",
+              "summary": "Track failures by component/mode, escalate recurring issues to Engineering/Manufacturing, implement corrective actions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Contract Administration & Closeout",
+      "summary": "Manage contract records, compliance verification, and formal contract closeout.",
+      "tasks": [
+        {
+          "label": "Contract Closeout Execution",
+          "summary": "Execute the contract closeout checklist and formally close the contract.",
+          "leaves": [
+            {
+              "label": "Complete Contract Closeout Checklist",
+              "content": "As the contract nears completion (when final deliverable ships), prepare to close it out by verifying: (1) all deliverable items have been shipped and accepted by the customer (obtain customer acceptance letter or email), (2) all CDRLs have been delivered and approved (verify in contract file), (3) all engineering changes have been incorporated and verified (closed-out in change tracking system), (4) all government-furnished property (GFP) has been returned or dispositioned per customer direction, (5) all open nonconformances (NCRs) or corrective actions (CARs) have been resolved, (6) final invoice has been submitted and payment received, (7) technical data rights have been reconciled (actual delivered items match rights assertions), (8) export license notifications have been sent if required (TAA/MLA provisions), (9) classified material has been destroyed or transferred per DD Form 254 requirements, and (10) records have been archived per retention requirements (typically 6 years from final invoice). Assign an owner for each checklist item to verify completion. Compile the contract completion documentation: purchase orders and subcontracts marked complete, CDRL approval receipts, change modification documentation, inspection/acceptance records, quality records (NCRs, CARs, warranty claims), and data rights assertion table. Prepare a final invoice summary reconciling all billing to contract scope and verify no outstanding invoices remain.",
+              "summary": "Verify all deliverables/CDRLs complete, reconcile data rights, obtain customer acceptance, archive records."
+            },
+            {
+              "label": "Obtain Customer Acceptance and Process Final Payment",
+              "content": "Request written acceptance from the customer acknowledging that all contract deliverables have been received and accepted (or accepted with minor deviations if applicable). Acceptance can be in the form of: signed acceptance letter, email from customer quality manager or contracting officer, or inspection report indicating acceptance. If the customer identifies any outstanding issues during closeout (e.g., missing documentation, minor discrepancy), work with the responsible Ender to resolve within 10 business days. Once all issues are resolved and the customer provides acceptance, submit the final invoice (if not already submitted). Include with the final invoice a contract completion statement: 'All contract deliverables, as specified in the contract and amendments, have been completed and delivered. No outstanding contractual obligations remain.' Track the invoice through customer accounts payable to ensure payment is received. Upon receipt of final payment, formally notify all Enders that the contract is closed out and archived.",
+              "summary": "Obtain customer written acceptance, resolve outstanding issues, submit final invoice, verify payment receipt."
+            }
+          ]
+        },
+        {
+          "label": "Records Management and Compliance Auditing",
+          "summary": "Maintain contract records and verify ongoing compliance.",
+          "leaves": [
+            {
+              "label": "Organize and Archive Contract Records",
+              "content": "Throughout the contract and at closeout, maintain a centralized contract file organized as follows: (1) Contract Documents: original contract, all modifications (changes), purchase orders to suppliers, amendments, DD Forms (254 for classified contracts), and any supplemental agreements. (2) Technical Documentation: design specifications, drawings (with revision history), interface control documents, and standards references. (3) Quality/Inspection Records: FAI reports (AS9102 forms), inspection and test reports, nonconforming materials reports (NCRs), corrective action requests (CARs), and warranty claim records. (4) Customer Communication: emails, meeting minutes, status reports, quality notifications, change request documentation, and approvals. (5) Data Management: technical data rights assertion table, CUI/ITAR marking documentation, and export authorization records. (6) Compliance: NIST 800-171 implementation status, supplier compliance records, and audit reports. Organize chronologically or by category for easy retrieval. Ensure original signatures are retained on key documents (contract, modifications, approvals). Convert original documents to electronic format (scanned or PDF) with backups maintained. Ensure electronic files are in a format that cannot be easily modified (PDF preferred, not Word). Retain records per contract requirements (typically 6 years from final invoice). After retention period expires, document destruction of records.",
+              "summary": "Organize contract file by document type, retain originals/backups, maintain for 6 years post-closeout."
+            },
+            {
+              "label": "Prepare for Compliance Audits and Respond to Auditors",
+              "content": "When preparing for a compliance audit (by DoD, DCAA, customer, or regulatory authority), assemble the following audit-ready packages: (1) Contract Compliance Verification: flowdown checklist showing what was flowed down to suppliers and subcontractors, evidence of CUI/ITAR marking on deliverables, evidence of NIST 800-171 implementation (if CUI contract), export authorization tracking and end-use documentation (if ITAR contract). (2) Cost/Schedule Performance: invoices and payment records, labor reports (if DCAA-auditable contract), cost estimate vs. actuals reconciliation, schedule baselines and progress reports. (3) Quality/FAI Documentation: FAI reports per AS9102 for first articles, inspection and test records, supplier quality ratings, warranty claims and corrective actions. (4) Change Management: change tracking showing all modifications, impact assessments, and approvals. (5) Subcontractor Oversight: SCAR records, supplier performance reviews, and audit reports. Provide auditor access to records within requested timeframe (typically 5-10 business days). Designate a single point of contact for the auditor to streamline communication. If the auditor identifies deficiencies, document the finding and prepare a corrective action plan addressing root cause and preventive measures. Follow up with the auditor to confirm CAP implementation.",
+              "summary": "Assemble audit packages by category, designate auditor contact, provide timely responses, track corrective actions."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

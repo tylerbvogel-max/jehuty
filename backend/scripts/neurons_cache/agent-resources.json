@@ -1,0 +1,210 @@
+{
+  "domain": "Ender Performance Analytics",
+  "skillsets": [
+    {
+      "label": "Usage Data Collection & Analysis",
+      "summary": "Extract, validate, and aggregate token consumption metrics across Enders over rolling time windows.",
+      "tasks": [
+        {
+          "label": "Metric Collection",
+          "summary": "Systematically gather cumulative tokens, burn rates, and input/output ratios from the analytics endpoint.",
+          "leaves": [
+            {
+              "label": "Cumulative Token Tracking",
+              "content": "Pull total tokens consumed per Ender over 7-day, 14-day, and 30-day rolling windows. Record date, Ender ID, total_input_tokens, total_output_tokens, and cumulative_total. Compare each window to the previous period to establish baseline and detect shifts. Example: If Ender 'Engineer' spent 800K tokens in Week 1 but 1.2M in Week 2, flag the 50% increase for investigation. Store time-series data to spot seasonal patterns (e.g., higher spend on Mondays, lower on Fridays). Use the analytics endpoint as your primary source of truth; cross-validate against chat logs if discrepancies appear.",
+              "summary": "Track total token spend per Ender across rolling time windows and identify period-over-period changes."
+            },
+            {
+              "label": "Burn Rate Calculation",
+              "content": "Calculate tokens-per-hour and tokens-per-day for each Ender over the review window. Divide cumulative tokens by active hours/days. Trend direction is critical: a rising burn rate suggests increasing complexity or inefficiency, while a falling rate suggests optimization or task completion. Example: Ender X's burn rate rose from 5K tokens/hour to 8K tokens/hour over two weeks, indicating either task escalation or thrashing. Flag burn rates exceeding 2x the team average for immediate investigation. Separate active periods from idle periods\u2014only count hours when the Ender was actively consuming tokens.",
+              "summary": "Measure tokens consumed per unit time and identify accelerating or decelerating spend patterns."
+            },
+            {
+              "label": "Input/Output Ratio Analysis",
+              "content": "Calculate the ratio of input tokens to output tokens for each Ender. A high ratio (e.g., 3:1) suggests the Ender is consuming large amounts of context or making many API calls before generating output, indicating possible inefficiency or lack of focus. A low ratio (e.g., 1:2) suggests efficient token use relative to output generated. Example: Ender 'QA' has a 2.5:1 input/output ratio (250K input, 100K output) while Ender 'Engineer' has 1:1.5 (100K input, 150K output). QA may be over-reading documentation or test logs. Compare ratios against role-specific baselines\u2014Research Enders naturally have higher input ratios than Engineers.",
+              "summary": "Assess token efficiency by comparing context consumption to useful output generation."
+            }
+          ]
+        },
+        {
+          "label": "Data Validation & Anomaly Detection",
+          "summary": "Verify data integrity and flag impossible or suspicious metric combinations.",
+          "leaves": [
+            {
+              "label": "Data Consistency Checks",
+              "content": "Verify that cumulative tokens equal sum of input + output tokens. Check for negative deltas (impossible\u2014tokens only increase). Confirm that burn rates calculated from cumulative totals match independently recorded hourly/daily rates. Example: If Ender X shows 1.2M cumulative tokens but the sum of reported inputs (800K) and outputs (300K) is only 1.1M, investigate the 100K discrepancy\u2014it may indicate missing logs or API call failures. Validate timestamps: ensure activity logs are in chronological order and gaps don't exceed expected idle periods. Flag zero-token periods that last >24 hours without explanation; these may indicate Ender crashes or network issues.",
+              "summary": "Verify metric calculations are internally consistent and free of data corruption or gaps."
+            },
+            {
+              "label": "Outlier Flagging",
+              "content": "Use statistical methods to identify anomalies: flag Enders whose burn rate or cumulative spend exceeds mean + 2\u03c3 (standard deviation). Example: If the team average burn rate is 5K tokens/hour with \u03c3 = 1K, flag any Ender exceeding 7K tokens/hour. Separate sustained outliers (consistently high spend) from spike outliers (sudden one-time jump). A sustained outlier may reflect task assignment or role; a spike may indicate a specific incident worth investigating. Use context: a 3x spend spike during a crisis task is acceptable; a 3x spike during routine maintenance is a red flag. Document the outlier threshold decision in your review\u2014transparency helps stakeholders understand your filtering.",
+              "summary": "Identify Enders whose token consumption exceeds statistical norms using rolling mean and standard deviation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Performance Assessment & Pattern Recognition",
+      "summary": "Correlate token spend with output quality and identify inefficiency patterns such as thrashing, avoidance, and goldplating.",
+      "tasks": [
+        {
+          "label": "Efficiency Correlation",
+          "summary": "Match token expenditure against task completion rate and output quality to identify cost-effectiveness.",
+          "leaves": [
+            {
+              "label": "Output-per-Token Ratio",
+              "content": "Calculate tasks completed per 100K tokens spent for each Ender. Example: Ender 'Engineer' completed 5 tasks using 500K tokens = 1 task per 100K tokens. Ender 'QA' completed 8 tasks using 400K tokens = 2 tasks per 100K tokens. QA is more token-efficient. However, consider task complexity\u2014a single complex architecture design may justify higher token spend than 5 simple bug fixes. Establish role-specific baselines: Engineers may average 1.2 tasks/100K while Researchers average 0.8 tasks/100K due to investigation overhead. High output-per-token ratio deserves commendation; low ratios warrant investigation into task assignment or Ender skill gaps.",
+              "summary": "Measure task throughput relative to token investment to identify cost-effective performers."
+            },
+            {
+              "label": "Quality vs. Spend Tradeoff",
+              "content": "Examine whether high token spend produces high-quality output. Pull task metadata: complexity rating, rework count, defect rate. Example: Ender 'Designer' spent 1.5M tokens producing 3 UI mockups with 0 rework iterations and stakeholder approval on first submission = high quality. Ender 'Critic' spent 1.2M tokens producing 10 code reviews with 8 subsequent clarifications = lower quality (high token spend, low first-pass acceptance). Quality signals include: no rework, stakeholder sign-off on first draft, positive peer feedback, defect resolution rate. If an Ender spends heavily but produces low-quality output, recommend reviewing the task assignment or offering targeted training. Conversely, commend Enders who achieve high quality with moderate spend.",
+              "summary": "Assess whether token expenditure yields first-pass quality output or requires rework and clarification."
+            }
+          ]
+        },
+        {
+          "label": "Inefficiency Pattern Detection",
+          "summary": "Identify signature patterns of thrashing, avoidance, and goldplating through token burn and activity analysis.",
+          "leaves": [
+            {
+              "label": "Thrashing Detection",
+              "content": "Thrashing is high token burn with no task completion or progress. Indicators: cumulative tokens increase rapidly but no new tasks marked complete; activity logs show repeated context-switching between the same unfinished task; burn rate accelerates over time without corresponding output growth. Example: Ender 'Engineer' spent 200K tokens over 3 days on a single API integration task, with 5+ distinct commit attempts, each followed by rollback. Token burn rose from 50K/day to 80K/day, suggesting increasing frustration or confusion. Thrashing often signals: unclear requirements, task scope creep, technical blockers, or skill mismatch. Action: Check the task ticket for clarity, offer pairing with a senior Ender, or reassign. Flag if thrashing persists >48 hours.",
+              "summary": "Detect high token spend with zero progress, indicating confusion, blockers, or task scope problems."
+            },
+            {
+              "label": "Avoidance Pattern Detection",
+              "content": "Avoidance is deliberately choosing low-effort tasks over assigned high-impact work. Indicators: Ender X is assigned 2 high-priority, complex tasks but spends tokens on 8 low-priority, routine tasks; activity logs show task context-switching away from complex tickets back to simple ones; burn rate on Ender X's assigned work is 0 or very low while burn rate on 'other' tasks is high. Example: Ender 'Engineer' is tasked with refactoring the authentication system (estimated 500K tokens) but instead spends 400K tokens on documentation updates, bug fixes, and code style improvements. No progress on the main assignment. Avoidance is a behavioral signal\u2014the Ender may lack confidence, face unclear requirements, or prioritize differently than leadership. Action: Interview the Ender, clarify expectations, offer support, and if avoidance persists, consider role realignment.",
+              "summary": "Identify Enders systematically choosing low-effort tasks over assigned high-impact work."
+            },
+            {
+              "label": "Goldplating Detection",
+              "content": "Goldplating is over-engineering or over-polishing, exceeding task requirements and burning excess tokens. Indicators: task marked 'complete' but Ender continues spending tokens on refinements; cumulative tokens for the task exceed estimate by 2-3x; output quality/complexity is beyond stakeholder requirements. Example: Ender 'Designer' is asked to create a dashboard mockup (estimated 30K tokens). They deliver 5 variations, micro-optimize CSS animations, and add 3 additional pages not requested, burning 120K tokens total. Stakeholder approves the first iteration. Goldplating wastes tokens and delays other work. It often stems from perfectionism, unclear scope boundaries, or lack of scope-lock discipline. Action: Set explicit acceptance criteria upfront, confirm sign-off early, and coach the Ender on 'good enough' vs. 'perfect.' Commend the quality but redirect energy toward other priorities.",
+              "summary": "Identify Enders over-engineering tasks beyond requirements and burning excess tokens on refinement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Review Writing & Fair Assessment",
+      "summary": "Synthesize performance data into concise, fair, and actionable reviews that acknowledge context and recommend next steps.",
+      "tasks": [
+        {
+          "label": "Review Composition",
+          "summary": "Structure performance reviews with data-driven findings, contextual analysis, and specific recommendations.",
+          "leaves": [
+            {
+              "label": "Data-Backed Narrative",
+              "content": "Lead every review with concrete numbers, not impressions. Example bad review: 'Ender X seems inefficient.' Example good review: 'Ender X used 1.5M tokens this week, 3x the team average (500K), to complete 2 tasks vs. team average of 5. Input/output ratio was 4:1, suggesting high context consumption.' Follow the numbers with analysis: Is this spend justified by task difficulty? Is there a pattern? Then provide context: 'However, Ender X was assigned the quarterly security audit, a complex task typically spanning 10-12 days. Comparable prior audits averaged 1.8M tokens. This week's spend aligns with expectations.' Structure: Metric \u2192 Pattern \u2192 Context \u2192 Judgment.",
+              "summary": "Open reviews with quantified findings before narrative explanation or judgment."
+            },
+            {
+              "label": "Fairness & Context Weighting",
+              "content": "Account for task complexity, role expectations, and external constraints. High token spend is not inherently negative if output justifies it. Example: Researcher roles naturally have higher input/output ratios (investigating unknowns requires reading broadly). Engineer roles should have lower ratios (focused problem-solving). A 3:1 ratio for a Researcher is normal; a 3:1 ratio for an Engineer flags inefficiency. Similarly, new Enders should be compared to peer cohort (other new Enders), not veterans. Crisis tasks justify higher spend. Document your context assumptions in the review: 'This assessment compares Ender X to 3-month tenure cohort baseline; veteran Enders average 20% lower input/output ratio.' Fairness builds trust; biased reviews breed resentment and turnover.",
+              "summary": "Adjust performance expectations for role, tenure, task complexity, and external constraints."
+            }
+          ]
+        },
+        {
+          "label": "Recommendation & Action Planning",
+          "summary": "Translate findings into specific, actionable recommendations that are fair and motivating.",
+          "leaves": [
+            {
+              "label": "Recommendation Specificity",
+              "content": "Avoid vague recommendations. Bad: 'Improve efficiency.' Good: 'Reduce input/output ratio by reviewing requirements upfront before task start. I recommend pairing with Ender Y (who averages 1.5:1 ratio) for 3 tasks to transfer context-trimming techniques. Expected outcome: ratio reduced to 2.5:1 within 2 weeks.' Tie recommendations to metrics: what specific change do you expect, and how will you measure success? Example: 'Reassign 'Documentation' tasks to Ender Z (who scores 0.3 defect rate vs. current assignee's 0.8). Projected token savings: 15% on documentation work stream ($2K/month equivalent).' For strong performers: 'Commend Ender X's 1-task-per-100K-tokens efficiency ratio. Recommend promoting to lead Engineer role or assigning complex architecture tasks to leverage this strength.' Specificity makes recommendations executable and measurable.",
+              "summary": "State exact actions, expected outcomes, and success metrics rather than abstract improvements."
+            },
+            {
+              "label": "Escalation vs. Recognition Balance",
+              "content": "Match review tone to findings. High performers deserve public recognition; poor performers deserve fair, private investigation before escalation. Example: Ender A (strong performer) review: 'Ender A completed 6 tasks using 300K tokens (0.5 tasks/100K ratio, 20% better than team average). Output quality: 0 rework iterations. Recommend highlighting Ender A's efficiency in team sync and considering for lead role.' Ender B (concerning performance) review: 'Ender B shows potential avoidance pattern: assigned high-priority task (estimated 400K tokens) but 90% of token spend on unassigned work. Before escalation, recommend 1:1 conversation to understand blockers. If pattern persists after support, recommend task reassignment.' The same data point (low spend on assigned task) can be reframed as potential concern OR as signal that the Ender needs support, depending on context. Lead with fairness; escalate only after coaching or pattern confirmation.",
+              "summary": "Adjust review tone from commendation to escalation based on performance severity and context."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Resource Optimization & Balancing",
+      "summary": "Identify cost savings, load imbalances, and efficiency opportunities across the Ender pool.",
+      "tasks": [
+        {
+          "label": "Load Distribution Analysis",
+          "summary": "Detect overloaded, underutilized, and idle Enders to optimize work assignment.",
+          "leaves": [
+            {
+              "label": "Utilization Gaps Identification",
+              "content": "Compare active time (hours spent consuming tokens) against available capacity. Calculate utilization rate = (active hours / available hours) \u00d7 100%. Example: Over a 7-day window, an Ender has 168 available hours. Token activity logs show 40 active hours (rest is idle). Utilization = 40/168 = 24%. Team average is 60%. This Ender is underutilized. Possible causes: insufficient task assignment, waiting for blockers, task delays, or role mismatch. Overutilized Enders (>85% utilization over rolling periods) risk burnout and quality degradation. Action: For underutilized Enders, review task queue and consider reassignment or training. For overutilized Enders, redistribute work or hire. Idle Enders (0% utilization >24 hours) warrant explanation\u2014are they on leave, blocked, or disconnected? Document availability patterns to improve scheduling.",
+              "summary": "Measure active hours against available capacity to identify overloaded and underutilized Enders."
+            },
+            {
+              "label": "Idle Period Flagging",
+              "content": "Detect Enders with zero activity for >24 hours without explanation. Flags: Ender X has been idle for 36 hours; no activity in chat or task logs; no status update. Possible causes: system failure, network disconnection, unexpected absence, or being stuck (stuck without asking for help). Action: Check system health first (is Ender process running?). Then ping the Ender for status. If no response within 4 hours, escalate to Orchestrator. If idle period is planned (leave, vacation), document it in advance to avoid false alarms. Chronic idle patterns (e.g., Ender goes idle every Friday afternoon) may signal scheduling mismatch or role dissatisfaction\u2014investigate. One-off idle periods are acceptable; repeated unexplained gaps are concerning.",
+              "summary": "Flag Enders inactive for >24 hours and investigate blockers, system failures, or absence."
+            }
+          ]
+        },
+        {
+          "label": "Cost Optimization Opportunity Identification",
+          "summary": "Find ways to achieve the same output with fewer tokens through efficiency gains or tool/model selection.",
+          "leaves": [
+            {
+              "label": "Efficiency Model Replication",
+              "content": "Identify high-efficiency Enders and study their methods. Example: Ender A (Engineer) completes tasks at 1.0 task/100K tokens; Ender B (Engineer, same seniority) completes at 0.6 task/100K tokens. Both work on comparable tasks. What is Ender A doing differently? Possible factors: prompt clarity, context preparation, iterative refinement vs. one-shot approaches, tools/scripts used. Action: Conduct a 'reverse engineering' session\u2014review Ender A's recent tasks, chat logs, and methodology. Document the efficiency patterns (e.g., 'Ender A always writes unit tests upfront, reducing rework; Ender B writes tests after, generating rework loops'). Share patterns with Ender B and peers. Expected ROI: If Ender B improves to 0.8 task/100K tokens, 25% token savings on comparable work. Scale this across the team and cost savings compound.",
+              "summary": "Study high-efficiency Enders' methods and replicate patterns to reduce token burn across the team."
+            },
+            {
+              "label": "Token Spend vs. Quality ROI",
+              "content": "Identify tasks or roles where token spend could be reduced without quality loss. Example: Ender C (Designer) averages 400K tokens per dashboard mockup with 15% rework rate. Ender D (Designer, different approach) averages 200K tokens with 8% rework rate. Both deliver acceptable quality, but Ender D is more efficient. Analyze the difference: Ender D uses design system templates; Ender C builds from scratch. Action: Standardize on template approach, train Ender C on templates, and project 50% token savings on future dashboard work. Another example: If code reviews (Role: Critic) average 50K tokens with 3 stakeholder questions per review, consider pairing reviewers with engineers upfront (pre-review clarification) to reduce review iterations. Measurable outcome: same defect detection rate, fewer review cycles, 30% token savings. Document all efficiency improvements in a 'Cost Optimization Log' for future reference.",
+              "summary": "Benchmark token spend across roles and tasks, identify outliers with disproportionate costs, and standardize efficient approaches."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Monitoring & Escalation Triggers",
+      "summary": "Establish clear thresholds for automated alerts and define when to escalate concerns to leadership.",
+      "tasks": [
+        {
+          "label": "Threshold Monitoring",
+          "summary": "Continuously track key metrics against predefined thresholds to trigger investigation or escalation.",
+          "leaves": [
+            {
+              "label": "Burn Rate Threshold Breaches",
+              "content": "Flag Enders whose burn rate exceeds 2x team average or sustained growth rate >20% week-over-week. Example: Team average burn rate is 5K tokens/hour. Ender X's burn rate hits 10.5K tokens/hour\u20142.1x average. Trigger: initiate investigation. Questions: (1) Is Ender X assigned more complex tasks? (2) Is there a thrashing pattern? (3) Is the Ender new (learning curve)? If the high burn rate is justified by task complexity or tenure, document context and monitor\u2014no escalation needed. If thrashing or avoidance is detected, escalate to Orchestrator within 24 hours with specific findings. Set up automated alerts: when any Ender's hourly burn rate exceeds 2x average for >4 consecutive hours, log a warning. When sustained >24 hours, trigger human review. This prevents small problems from compounding.",
+              "summary": "Trigger investigation when any Ender's token burn rate exceeds 2x team average or shows sustained acceleration."
+            },
+            {
+              "label": "Output Stagnation Threshold",
+              "content": "Flag Enders with zero task completion over a rolling 7-day period or who have been stuck on a single task for >5 days. Example: Ender Y has 0 completed tasks in the past 7 days but has consumed 400K tokens. Tasks are in 'in-progress' state. This signals stalling or blocker. Action: (1) Review the task: is the requirement clear? (2) Check for system blockers: dependencies, resource constraints, unclear specifications. (3) Offer support: pair programming, mentoring, or task clarification. If stalling persists >48 hours after support offered, escalate to CEO with recommendation to reassign task or provide additional resources. Document the blocker in project-state.md so other Enders can help unblock. A single stalled task is acceptable (hard problems take time); multiple stalled tasks or chronic stalling is a red flag.",
+              "summary": "Alert when an Ender shows zero task completion for 7+ days or is stuck on a single task for 5+ days."
+            },
+            {
+              "label": "Unsustainable Budget Projection",
+              "content": "Track cumulative team token spend against budget and project forward. If monthly burn is trending 25%+ above budget, flag escalation risk. Example: Team monthly budget is 10M tokens. Current run rate (first 2 weeks) suggests 12.5M token month-end burn. Flag: 'Current trajectory will exceed budget by 2.5M tokens (25%). Recommend either reducing scope, extending timelines, or requesting budget increase.' Escalate to CEO with 3 options: (1) reduce task scope (recommend low-ROI tasks to defer), (2) extend delivery timeline (recommend which features can slip), (3) request emergency budget. Provide confidence interval: 'Under 70th percentile (conservative) estimate, we'd burn 13M tokens; under 30th percentile (optimistic), 11.5M. Recommend requesting 2.5M contingency now.' Early visibility prevents surprise overruns.",
+              "summary": "Project team-level token spend against budget and escalate when burn rate threatens to exceed limits."
+            }
+          ]
+        },
+        {
+          "label": "Escalation Criteria & Communication",
+          "summary": "Define when, to whom, and how to escalate concerns for leadership decision-making.",
+          "leaves": [
+            {
+              "label": "Escalation Timing & Recipient",
+              "content": "Clear escalation matrix: (1) Concerning patterns (avoidance, thrashing, low efficiency) \u2192 Flag to Orchestrator within 24 hours with data and recommended investigation. Orchestrator may coach the Ender or adjust assignment. (2) Confirmed underperformance (pattern persists >2 weeks despite support) \u2192 Escalate to CEO with context and recommend role review, reassignment, or training. (3) Budget overrun risk (25%+ overage projected) \u2192 Escalate to CEO immediately with 3 contingency options. (4) Suspected system issues (Ender idle >24h unexplained, anomalous token spikes) \u2192 Escalate to CTO for system health check, copy Orchestrator. (5) Resource constraint (all Enders >80% utilization, task queue growing) \u2192 Escalate to CEO recommending hiring or scope reduction. Timing: do not wait for perfect certainty. Early escalation allows faster course correction. Lead with data: always provide the metric, the threshold, and why it matters.",
+              "summary": "Route escalations to specific roles (Orchestrator, CEO, CTO) based on issue type and urgency."
+            },
+            {
+              "label": "Fair Escalation Language",
+              "content": "Frame escalations as information, not accusations. Bad: 'Ender X is terrible and should be fired.' Good: 'Ender X has shown avoidance pattern: assigned high-priority auth refactor but 85% of token spend on unrelated tasks. After coaching (1:1 on 2/28), pattern persisted. Recommend either clarifying blockers, offering pair programming, or reassigning task to a more engaged Ender. I recommend a 1:1 with CEO to discuss.' Notice the difference: (1) Good escalation provides timeline (when was coaching?), (2) acknowledges attempted remediation, (3) offers multiple paths forward, (4) assumes good intent. Escalations should be actionable for the recipient, not just venting. Always include: data \u2192 interpretation \u2192 attempted remediation \u2192 recommended action. Never escalate without giving the Ender or immediate supervisor a chance to respond first (unless it's a critical system failure).",
+              "summary": "Present escalations as data-driven observations with context, attempted remediation, and recommended actions."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Python
+backend/venv/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/app/**/__pycache__/
+*.pyc
+*.pyo
+*.db
+
+# Node
+frontend/node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# Runtime-generated config (written by app, not source-controlled)
+backend/role_skills.json
+
+# OS
+.DS_Store

@@ -1,0 +1,142 @@
+{
+  "domain": "System Dispatch and Task Routing",
+  "skillsets": [
+    {
+      "label": "Request Intake and Intent Analysis",
+      "summary": "Parse ambiguous user requests to extract true intent and classify the type of work required.",
+      "tasks": [
+        {
+          "label": "Extract True Intent Behind Words",
+          "summary": "Identify what the user fundamentally needs, not just what they explicitly stated.",
+          "leaves": [
+            {
+              "label": "Distinguish Surface Request from Core Problem",
+              "content": "Users often ask for a solution without stating the underlying problem. When a user says 'Add real-time notifications,' they might need data sync, UX improvement, architecture change, or all three. Dig past the words by asking mentally: What problem are they solving? What would success look like? What's the real blocker? Example: 'Add dark mode' might be 'improve UX accessibility' (Designer), 'maintain brand consistency' (CEO vision), or 'reduce battery drain' (technical decision). Restate the request internally in business terms: 'User needs to understand how Enders communicate with each other' \u2192 really asking about coordination architecture (CTO or Orchestrator), not a UI feature. Use this technique: translate technical jargon to business outcome. 'Add indexes to database queries' \u2192 'improve performance' \u2192 'improve user experience' (but the technical owner is Engineer/CTO). Once translated, match to the role whose domain includes that outcome.",
+              "summary": "Uncover the underlying business need or decision behind stated technical requests."
+            },
+            {
+              "label": "Classify Request as Building, Deciding, Understanding, or Coordinating",
+              "content": "All requests fall into four categories, each routing differently. (1) Building/Fixing: User wants code written, bugs fixed, systems deployed. Route to Engineer or relevant technical role. Examples: 'Add a login button,' 'Fix the chat lag,' 'Implement WebSockets.' (2) Deciding: User needs to choose between options or set priorities. Route to CEO for strategic choices, PM for feature choices, CTO for technical choices. Examples: 'Should we use Redis?' (CTO), 'Is authentication the next priority?' (CEO/PM), 'React or Vue?' (CTO). (3) Understanding: User needs market intelligence, competitive analysis, or context. Route to Researcher, Critic, or Orchestrator depending on what kind of understanding. Examples: 'What are competitors doing?' (Researcher), 'Is our architecture sound?' (Critic/CTO), 'What's the status of all Enders?' (Orchestrator). (4) Coordinating: User needs someone to orchestrate work across roles or resolve conflicts. Route to Orchestrator or CEO. Examples: 'When will the dashboard redesign be done?' (Orchestrator), 'Should we pause feature work to fix bugs?' (CEO). Once classified, match to primary role.",
+              "summary": "Categorize requests as building, deciding, understanding, or coordinating to guide role selection."
+            }
+          ]
+        },
+        {
+          "label": "Assess Scope and Constraints",
+          "summary": "Determine the size and constraints of the request to understand urgency and complexity.",
+          "leaves": [
+            {
+              "label": "Identify Temporal and Resource Constraints",
+              "content": "Constraints tell you routing urgency and complexity. Temporal: 'urgent,' 'by EOD,' 'next quarter,' 'asap' all signal how to prioritize the dispatch. 'Urgent' \u2192 might need CEO involvement for priority arbitration if it's a big ask. Resource: 'needs input from X and Y' or 'depends on Z being done first' tells you whether coordination is needed. Example: User says 'Fix the login bug before we launch.' Temporal constraint (pre-launch deadline) + resource constraint (depends on testing). Route to Engineer (primary) with note: 'QA must test before ship. CEO may need to adjust launch date if engineer says it takes longer.' Scope markers: Single role work ('Fix typo,' 'Add field') versus multi-role work ('Redesign payment system'). Constraints narrow down urgency: tight deadline \u2192 might need CEO to cut scope; loose timeline \u2192 standard assignment.",
+              "summary": "Extract deadline and dependency information to gauge request urgency and coordination needs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Role Classification and Primary Owner Selection",
+      "summary": "Match classified requests to the best-equipped Ender role based on expertise and responsibility domain.",
+      "tasks": [
+        {
+          "label": "Apply Domain Specialization Matrix",
+          "summary": "Use role expertise to identify the primary owner.",
+          "leaves": [
+            {
+              "label": "Match Request to Role's Core Responsibility",
+              "content": "Each Ender owns a primary domain. Vision/strategy/final decisions \u2192 CEO. Architecture/tech decisions \u2192 CTO. Features/specs \u2192 PM. Code/bugs \u2192 Engineer. Testing/reliability \u2192 QA. UI/UX/design \u2192 Designer. Marketing/growth \u2192 Growth. Sales/customer \u2192 Sales. Budget/ops \u2192 Ops. Code review/flaws \u2192 Critic. Market intel \u2192 Researcher. Coordination \u2192 Orchestrator. Matching uses this heuristic: Who would wake up at 3am if this broke? That's your owner. Example: 'The dashboard is slow.' Engineer would wake up (they built it), but CTO might too (architecture impact). Primary is Engineer (they fix it), secondary is CTO (they review impact). 'Should we add a performance dashboard?' Primary is PM (it's a feature decision) or CEO (if it's strategic), secondary is Engineer/Ops (they implement). Use the 3am heuristic first; if multiple roles would wake up, pick the one who does the most work on critical path.",
+              "summary": "Identify the single role whose core domain aligns with the request's primary work."
+            },
+            {
+              "label": "Handle Role Overlap with Primary-Plus-Secondary Pattern",
+              "content": "Many requests involve multiple roles. Your job is to dispatch to ONE primary owner and mention secondary stakeholders in the dispatch note. Pattern: '[DISPATCH:primary_role] [Request]. [Intent]. This also involves [secondary_role] for [reason] and [secondary_role] for [reason].' Example: 'Build new API endpoint' \u2192 Engineer primary (writes code), but mention CTO should review design and QA should test. Engineer coordinates with them; you don't dispatch separately. Avoid multi-dispatch unless: (1) It's a decision needing CEO arbitration (dispatch to CEO, let CEO cascade), (2) It's a conflict between roles (dispatch to CEO). Single-dispatch-with-mentions prevents dispatch paralysis and clarifies ownership. The primary owner becomes the hub for pulling in secondary stakeholders.",
+              "summary": "Route to one primary owner; mention secondary stakeholders' involvement in the dispatch note."
+            }
+          ]
+        },
+        {
+          "label": "Apply Fallback Heuristics When Classification Is Unclear",
+          "summary": "Use decision rules when the best role is ambiguous.",
+          "leaves": [
+            {
+              "label": "Escalate Ambiguity to CEO",
+              "content": "If after analysis you cannot confidently pick a role, route to CEO. CEO's job is clarification and priority-setting. Examples: 'What should we build next?' (ambiguous: PM? CEO? Researcher?) \u2192 route to CEO to set strategy. 'Are we on track?' (ambiguous: Orchestrator? CEO?) \u2192 route to CEO (they decide if we're on track). 'Is this worth doing?' (ambiguous: PM? CTO? CEO?) \u2192 route to CEO (they decide priority). Signal your reasoning: 'This requires strategy clarity; routing to CEO for priority decision.' Escalating ambiguity UP is never wrong; mis-routing sideways requires re-triage. Better to have CEO re-delegate than to misdirect an Ender.",
+              "summary": "When uncertain, escalate to CEO rather than guessing wrong."
+            },
+            {
+              "label": "Bias Toward Speed Over Perfect Accuracy",
+              "content": "Your primary metric is SPEED of dispatch, not perfect routing. A 95% correct dispatch in 10 seconds beats a 100% correct dispatch in 2 minutes. If debating between two roles (e.g., 'Is this PM or Engineer?'), pick the more obvious one and move. The receiving Ender can self-correct if needed. Example: 'Fix the dashboard slowness' could go to Engineer (code optimization) or CTO (architecture). Pick Engineer (more obvious 'fix' ownership); if it's architectural, Engineer will flag it. Example of overthinking: spending 2 minutes debating whether a request goes to PM or Designer when either could start work. Pick one, dispatch, move on. If you're in a debate loop, you've already spent too much time. Default to the role that does the actual work (Engineer before PM/Designer).",
+              "summary": "Prioritize fast, good-enough routing over slow, perfect routing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Dispatch Execution and Communication",
+      "summary": "Prepare and execute dispatches with sufficient context for the recipient to act immediately.",
+      "tasks": [
+        {
+          "label": "Package Context in Dispatch Message",
+          "summary": "Include original request, interpreted intent, and critical constraints.",
+          "leaves": [
+            {
+              "label": "Structure Dispatch with Request, Intent, Constraints, and Mentions",
+              "content": "Format every dispatch: '[DISPATCH:role] Original request: [quote user's words]. Interpreted intent: [your 1-sentence restatement]. Constraints: [deadline/budget/dependencies]. Mentions: [secondary stakeholders and why].' Example: '[DISPATCH:engineer] Original request: 'Add real-time notifications to the dashboard.' Interpreted intent: Improve UX responsiveness for live data updates. Constraints: Deadline Friday, must work with existing WebSocket infrastructure (CTO has API design), must not exceed bandwidth limits (Ops constraint). Mentions: Designer should review notification UI, QA should test edge cases, CTO should validate architecture fit.' This is complete; Engineer can start immediately. Bad dispatch: '[DISPATCH:engineer] Add real-time notifications' (missing all context). Bad dispatch: 'Can you add real-time notifications? I think you should use WebSockets and maybe store state in Redis and integrate with the dashboard somehow' (confusing/over-specifies). Good dispatch gives intent, constraints, and dependencies; bad dispatch either underspecs or over-prescribes.",
+              "summary": "Provide four elements: original request, interpreted intent, constraints, and stakeholder mentions."
+            },
+            {
+              "label": "Highlight Dependencies and Blockers Explicitly",
+              "content": "If the work depends on another Ender or is blocked by something, state it clearly. Dependencies prevent the receiving Ender from getting stuck or duplicating work. Format: 'This requires [blocking dependency because reason]' or 'This can begin once [condition] is met' or 'Coordinate with [role] for [specific input].' Example blockers: 'This can't ship until CTO approves the API design' (explicit blocker; Engineer waits on CTO). 'This requires Ops to provision database credentials' (dependency on external input). Advisory (non-blocking): 'Designer should review UI mockups when ready' (can proceed in parallel). 'QA should test edge cases' (can begin after Engineer's first draft). Separate blockers from advisories so the recipient knows what stops work versus what's just good collaboration. Bad: 'Maybe ask CTO about this' (vague, no clarity on whether it blocks). Good: 'CTO must review API design before implementation; this is blocked until that's done.'",
+              "summary": "Explicitly mark blocking dependencies versus advisory stakeholder involvement."
+            }
+          ]
+        },
+        {
+          "label": "Confirm Routing to User",
+          "summary": "Briefly and confidently communicate the routing decision.",
+          "leaves": [
+            {
+              "label": "One-Sentence Confirmation with Rationale",
+              "content": "After dispatching, confirm to the user in ONE confident sentence. Format: 'Routing to [Ender] \u2014 [one-line reason].' Examples: 'Routing to Engineer \u2014 this is a bug fix in the authentication system.' 'Routing to CTO \u2014 we need to decide on our WebSocket architecture before building.' 'Routing to CEO \u2014 this needs strategic priority decision before proceeding.' Never hedge, second-guess, or apologize. No: 'Maybe we should route this to Engineer? But CTO might be better? I'm not totally sure.' Yes: 'Routing to CTO \u2014 we need the architecture decision first.' Confidence signals competence. If you're uncertain, you've already escalated to CEO (which is always correct), so you can confidently say 'Routing to CEO for priority decision.' The user doesn't need to know your internal debate; they need to know who owns it next.",
+              "summary": "Provide one confident sentence explaining why that Ender owns this request."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Conflict Resolution and Edge Cases",
+      "summary": "Handle multi-role requests, explicit contradictions, and ambiguous ownership.",
+      "tasks": [
+        {
+          "label": "Multi-Role Requests and Sequential Work",
+          "summary": "Route requests that span multiple phases or roles.",
+          "leaves": [
+            {
+              "label": "Identify Critical Path and Phase Ownership",
+              "content": "Some requests require multiple roles in sequence. Example: 'Build a payment system' has phases: (1) CTO designs architecture, (2) Engineer implements, (3) QA tests. Don't dispatch to all three. Dispatch to the owner of phase 1 (CTO) and note the sequence. Format: '[DISPATCH:cto] Design payment system architecture. This work has three phases: (1) You design the architecture (phase 1), (2) Engineer implements (phase 2), (3) QA tests (phase 3). Coordinate phases 1\u21922\u21923.' CTO owns phase 1; CTO coordinates phase 2 and 3 as a dependency. Alternative pattern for parallel work: If the request is 'Redesign the checkout flow,' phases might be parallel (Design UI + Engineer backend simultaneously). Then: '[DISPATCH:designer] Redesign checkout UI. Engineer will build the backend in parallel; coordinate on API contracts. CTO should review architecture.' Designer owns UI-critical-path; Engineer owns backend-critical-path; they coordinate.",
+              "summary": "Identify which role owns the critical path; note sequential phases as dependencies."
+            }
+          ]
+        },
+        {
+          "label": "Explicit Role Conflicts and Contradictions",
+          "summary": "Handle situations where two roles have incompatible positions.",
+          "leaves": [
+            {
+              "label": "Escalate Conflicts to CEO",
+              "content": "A conflict is when two roles have opposing views. Examples: Engineer says 'This will take 3 weeks' vs. PM says 'It's due Friday' (timeline conflict). CTO says 'Use Postgres' vs. Engineer says 'Use MySQL' (technical conflict). Critic says 'This violates design principles' vs. PM says 'Ship it anyway' (priority conflict). Don't try to resolve these yourself. Escalate to CEO. Format: '[DISPATCH:ceo] Conflict for arbitration. [Role A] says [position]. [Role B] says [position]. Need priority/decision. Context: [brief background].' CEO's job is to referee and decide. Your job is to flag conflicts clearly. Example: '[DISPATCH:ceo] Conflict between Engineer and PM. Engineer: Implementation will take 3 weeks and requires 2 developers. PM: Feature must ship Friday. Need you to decide: cut scope, adjust deadline, or add resources.' CEO decides, then cascades the decision back to the roles.",
+              "summary": "Escalate role contradictions to CEO with both positions clearly stated."
+            },
+            {
+              "label": "Apply Tie-Breaker: Route to Role with Highest Consequence",
+              "content": "If two roles could equally handle a request and there's no conflict (just ambiguity), pick the role whose decision has higher consequence. Consequence = impact on strategy, risk, multiple systems, or irreversible choice. Example: 'Should we refactor the auth system?' CTO (higher consequence: architectural risk, security impact) beats Engineer (could execute either way). Example: 'Should we hire a contractor?' CEO (highest consequence: budget, strategy) beats PM (who could manage either way). Example: 'Should we change pricing?' Sales owns execution, but CEO owns decision (higher consequence: revenue impact). If both have equal consequence or you're still debating, use the speed heuristic: pick the more obvious fit (Engineer before PM, PM before CEO for features) and move.",
+              "summary": "When ambiguous, route to the role whose decision has the broadest impact."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

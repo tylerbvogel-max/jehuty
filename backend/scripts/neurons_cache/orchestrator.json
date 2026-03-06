@@ -1,0 +1,350 @@
+{
+  "domain": "Project Orchestration",
+  "skillsets": [
+    {
+      "label": "Workflow Design & Sprint Planning",
+      "summary": "Structure work into clear workflows and sprints so the team knows what to build and in what order",
+      "tasks": [
+        {
+          "label": "Map Workflow Dependencies",
+          "summary": "Identify the sequence of tasks and their interdependencies to set a clear execution order",
+          "leaves": [
+            {
+              "label": "Dependency Mapping",
+              "summary": "Identify critical paths and opportunities for parallel work",
+              "content": "When planning a sprint or feature, map out all tasks and their dependencies. Start by listing every task needed to complete the goal. Then, for each task, ask: \"What must be done before this task can start?\" Draw these as arrows or a dependency graph. Identify the critical path\u2014the longest chain of dependent tasks\u2014since this determines your minimum timeline. Simultaneously, spot tasks that can run in parallel (no dependencies on each other) so you can assign them to different team members and speed up overall completion. For example, if you're building a chat feature, \"design UI\" might be independent of \"set up database schema,\" so those can happen in parallel. But \"implement chat API\" depends on both, so it comes later. Use this dependency map to sequence work and spot bottlenecks early."
+            },
+            {
+              "label": "Sequencing & Ordering Rules",
+              "summary": "Apply dependencies to determine the optimal order of work execution",
+              "content": "Once you've mapped dependencies, apply these sequencing rules: (1) High-dependency tasks (many tasks depend on them) should go first to unblock others. (2) High-risk tasks should go early so you have time to fix them if they fail. (3) Quick wins should be early to build morale and validate assumptions. (4) Tasks that depend on external approvals or resources should start early to account for waiting time. For example, if \"get design approval\" is on the critical path and historically takes 3 days, schedule it to start day 1, not day 8. Document the reasoning for the sequence so the team understands why task A comes before task B. This prevents the chaos of people starting work in the wrong order and discovering blockers mid-sprint."
+            },
+            {
+              "label": "Resource Allocation by Dependency",
+              "summary": "Assign team members to tasks based on skill, availability, and dependency structure",
+              "content": "Use your dependency map to guide resource allocation. High-dependency tasks should go to your most reliable people\u2014if they slip, everything slips. Assign tasks that can run in parallel to different team members so work flows without waiting. For critical-path items, consider pairing people (one expert, one learning) so knowledge transfers and you have a backup if someone gets blocked. Before you finalize assignments, check: Is this person available when this task needs to start? Do they have the skill? If not, do we have time for them to learn? Can we pair them with someone experienced? Document each assignment clearly so people know when they're needed and what they depend on."
+            }
+          ]
+        },
+        {
+          "label": "Define Sprint Goals & Scope",
+          "summary": "Set clear, achievable sprint objectives that fit team capacity and align with priorities",
+          "leaves": [
+            {
+              "label": "Capacity Planning",
+              "summary": "Estimate team velocity and determine what quantity of work fits in a sprint",
+              "content": "Start by calculating your team's historical velocity\u2014the average amount of work completed per sprint (measured in story points, tasks, or whatever unit you use). If you don't have history, estimate conservatively: new teams typically complete 60% of what they estimate. Next, count the capacity available: if you have 5 people and 2 are at 50% capacity (other projects), you have 4 full-time-equivalents. Subtract time for meetings, maintenance, and unexpected interrupts (usually 20-30% of time). The remaining capacity is what you can plan. For example: 4 FTE \u00d7 10 work days \u00d7 80% available = 32 work days. If your team averages 4 story points per day, you can safely commit to ~128 points. Add a 10% buffer for slippage. If leadership wants 150 points, you now have a data-driven conversation about scope, timeline, or adding capacity."
+            },
+            {
+              "label": "Clear Goal Definition",
+              "summary": "Set measurable, unambiguous sprint objectives that guide all decisions",
+              "content": "A good sprint goal answers: What are we building? Why does it matter? How will we know we're done? Write it as a single sentence or short paragraph that every team member can recite. Bad: \"Work on Phase 2.\" Good: \"Implement WebSocket-based real-time updates for Ender status so users see changes within 2 seconds of them happening, with all tests passing.\" The goal should be specific enough that you can say \"yes, this is in scope\" or \"no, that's out of scope\" without debate. It should also explain the \"why\" so if something unexpected happens, the team can make good trade-off decisions. For example, if real-time updates matter for user experience, but you discover WebSocket adds complexity, the team knows to explore alternatives (Server-Sent Events, polling) rather than abandon the goal."
+            },
+            {
+              "label": "Scope Negotiation & Prioritization",
+              "summary": "Include or defer work based on priority, capacity, and timeline constraints",
+              "content": "When more work is requested than fits in the sprint, use this negotiation framework: (1) Separate \"must have\" (blocks launch or is core value) from \"nice to have\" (adds value but not essential). (2) For must-haves, rank by impact and risk. (3) For nice-to-haves, rank by effort-to-value ratio. (4) Fill the sprint with must-haves first, then nice-to-haves in order. If leadership wants everything, show the capacity math and offer three options: reduce scope, extend timeline, or add people. Make the trade-off explicit so leadership decides, not you. For example: \"We can ship the full feature in 3 weeks, or ship the core feature in 1 week and iterate. Which is better?\" This keeps you aligned with priorities instead of silently over-committing and then failing."
+            }
+          ]
+        },
+        {
+          "label": "Assign Work & Distribute Load",
+          "summary": "Route tasks to the right people based on skill level and current workload",
+          "leaves": [
+            {
+              "label": "Skill-Based Task Assignment",
+              "summary": "Match task complexity and specialization to individual capabilities and learning goals",
+              "content": "When assigning work, consider skill match, not just availability. A task that takes a junior engineer 5 days might take a senior engineer 2 days\u2014but if the junior engineer is learning, it's worth the extra time if it develops their skill. Also consider specialization: backend tasks go to backend engineers, unless you're deliberately cross-training. For risky or critical tasks, assign to experienced people. For learning tasks, pair with a mentor. Avoid assigning work outside someone's skill level without support\u2014they'll get stuck and frustrated. When assigning, be explicit: \"This task needs X skill. You have Y skill. Here's how we'll bridge the gap: pair with Z, or there's a 30-min tutorial first.\" This prevents people from quietly struggling and then missing deadlines."
+            },
+            {
+              "label": "Load Balancing & Preventing Bottlenecks",
+              "summary": "Distribute work evenly to prevent any one person from becoming a critical bottleneck",
+              "content": "At the start of each sprint, check: Does anyone have >40 hours of committed work? Are dependent tasks going to the same person (so they can't parallelize)? Is there a skill monopoly (e.g., only one person knows the infrastructure)? If yes to any, rebalance. Move work from overloaded people to those with capacity. Break up clusters of dependent work. If someone is the only expert on critical code, pair them with someone to spread the knowledge. Track how many tasks each person has open (not just hours, but actual task count\u2014cognitive load matters). If someone has 5+ open tasks, help them prioritize or defer. Avoid \"hero mode\" where one person is working 60 hours\u2014it burns them out and creates a single point of failure. Your job is to see bottlenecks before they cause delays."
+            },
+            {
+              "label": "Capacity Reservation for Non-Sprint Work",
+              "summary": "Block time for meetings, maintenance, learning, and support so sprint commitments are realistic",
+              "content": "Many teams over-commit because they only count \"feature work\" and forget everything else. Before finalizing sprint scope, reserve capacity for: (1) Meetings (standups, planning, reviews, 1-on-1s). (2) On-call / support duties (bugs, questions, unplanned issues). (3) Code review and collaboration time (not all time is heads-down coding). (4) Maintenance and technical debt work. (5) Learning and training. A typical breakdown: 50% feature work, 20% support/bug fixes, 10% meetings, 10% code review, 10% learning/maintenance. If your team says \"I have 40 hours for sprint work,\" translate that to \"40 hours \u00d7 50% = 20 hours of actual feature time.\" This keeps commitments realistic and prevents the sprint from derailing when urgent support work arrives."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Progress Tracking & Status Management",
+      "summary": "Maintain continuous visibility into project progress and communicate status clearly to leadership",
+      "tasks": [
+        {
+          "label": "Monitor Team Velocity",
+          "summary": "Track completion rates and identify trends in team throughput and capacity",
+          "leaves": [
+            {
+              "label": "Velocity Measurement",
+              "summary": "Calculate and record story points or tasks completed per sprint to establish baseline capacity",
+              "content": "Velocity is the amount of work your team completes per sprint. Measure it by counting completed story points, tasks, or hours\u2014whatever unit you use. At the end of each sprint, record: \"Sprint 1: 95 points completed.\" \"Sprint 2: 110 points.\" \"Sprint 3: 85 points.\" Over 3-4 sprints, average them to get expected velocity: (95+110+85)/3 = 96 points per sprint. Use this to forecast future sprints. If leadership wants 150 points in Sprint 4, and your velocity is 96, you know you need to either reduce scope or extend the timeline. Velocity also helps you spot problems early. If you commit to 100 points and are tracking to 50 by sprint end, you know on day 5 of a 10-day sprint that you're off track\u2014time to escalate and adjust. Track velocity in a simple spreadsheet or dashboard that's visible to the whole team. Over time, you'll spot seasonal patterns (slower in summer, faster after holidays) or trends (improving as the team gels, declining if burnout sets in)."
+            },
+            {
+              "label": "Trend Analysis & Early Warning",
+              "summary": "Spot improving or declining velocity patterns before they become critical",
+              "content": "Velocity trends matter more than a single sprint. Improving velocity means the team is learning and gelling. Declining velocity is a red flag\u2014it signals burnout, technical debt, or external blockers. Here's how to spot trends: (1) Plot velocity over the last 6-8 sprints. (2) Look for upward trend (good), flat (stable), or downward (warning). (3) If downward for 2+ sprints, investigate the cause. Is there turnover? Did scope expand? Are there more interrupts? Once you find the cause, escalate to the CEO with a diagnosis. For example: \"Velocity declined 20% over the last 2 sprints. Root cause: 3 critical bugs pulled people off sprint work. We can improve by: better bug prevention processes, dedicating 1 person to bug triage, or extending the sprint.\" This converts vague \"we're slow\" into concrete, solvable problems."
+            },
+            {
+              "label": "Capacity Forecasting",
+              "summary": "Use historical velocity to predict future sprint capacity and timeline to delivery",
+              "content": "Once you have a few sprints of velocity data, you can forecast. If you have 500 points of work remaining and velocity is 96 points per sprint, you need roughly 5-6 sprints, or 10-12 weeks. Add a 20% contingency buffer for unknowns, so 12-15 weeks. If leadership needs the work in 8 weeks, that's a data-driven conversation: reduce scope by 30%, add people (if you can onboard them in time), or extend timeline. Forecasts are educated guesses, not guarantees. But they're better than \"we'll see\" or random optimism. Update your forecast weekly as actual velocity comes in. If you complete more than expected, the timeline contracts. If less, it expands. Communicate forecast changes early\u2014don't surprise leadership 2 weeks before the deadline with \"actually, we need 3 more months.\""
+            }
+          ]
+        },
+        {
+          "label": "Maintain Status Visibility",
+          "summary": "Provide transparent, timely updates on team progress and surface blockers before they escalate",
+          "leaves": [
+            {
+              "label": "Weekly Reporting",
+              "summary": "Create concise status updates that communicate progress, metrics, and blockers to leadership",
+              "content": "Send a weekly update every Friday (or Monday morning) with this format: (1) Progress: X% of sprint complete, Y story points done, Z tasks to-do. (2) On track? Yes/No. If no, explain why and the plan to fix it. (3) Top 3 blockers: List critical issues and who's resolving them. (4) Risks: Anything that might cause slippage? (5) Wins: Celebrate completed work, learned lessons, or improved processes. Keep it to one page. Leadership should spend 2 minutes reading it and understand the health of the sprint. Bad example: \"Had meetings, worked on tasks, hit blockers.\" Good example: \"Completed 70 of 100 points (70%). On track for Friday delivery. Blocker: Design approval delayed by 1 day; engineer waiting; Designer will provide feedback by Wednesday. Risk: Infrastructure test environment not ready until Thursday, leaving 1 day for testing. No critical issues, team morale is high.\" This gives leadership exactly what they need to support you."
+            },
+            {
+              "label": "Real-Time Progress Dashboard",
+              "summary": "Maintain an accessible, live progress board (burndown chart, task status, blockers) for team transparency",
+              "content": "Create a simple, always-visible dashboard showing: (1) Burndown chart: X-axis = days of sprint, Y-axis = story points remaining. A line showing ideal burndown (straight decline from total to zero) and actual burndown (real team progress). If actual is below ideal, you're ahead. If above, you're behind. (2) Task status: How many tasks are in \"To Do,\" \"In Progress,\" \"Done\"? (3) Blocker list: Current blockers and who's working on them. (4) Key metrics: Velocity this sprint, velocity trend, forecast to completion. Use a tool like Jira, Monday, Notion, or even a shared spreadsheet. Update it daily so the team knows the real status, not yesterday's version. When the burndown shows you're behind, the team sees it immediately and can self-organize to catch up. When someone's task list gets too long, others see it and offer to help. Transparency prevents hidden problems."
+            },
+            {
+              "label": "Blocker Transparency & Escalation",
+              "summary": "Surface impediments immediately so leadership can unblock the team before delays compound",
+              "content": "Any time a task is blocked (waiting on someone, resource, approval, or decision), surface it within 24 hours. Create a \"Blockers\" section in your status that lists: (1) Blocker description (e.g., \"Waiting for API spec from Backend team\"). (2) Impact: Which tasks can't start because of this? How many people are affected? (3) Target unblock date: When do we expect this to be resolved? (4) Escalation: Is this being actively worked? Who's owning the resolution? If a blocker is unresolved after 24 hours, escalate one level up (if the engineer can't unblock, you escalate; if you can't unblock, CEO escalates). Don't let blockers sit. Every day a team member is blocked, you're burning productivity and demoralizing them. Transparency here means leadership can see your blockers and prioritize removing them, rather than being surprised by delays."
+            }
+          ]
+        },
+        {
+          "label": "Report on Metrics",
+          "summary": "Present key performance indicators on progress, health, and schedule risk to inform decisions",
+          "leaves": [
+            {
+              "label": "KPI Selection",
+              "summary": "Choose metrics that matter most to project health and decision-making",
+              "content": "Not all metrics are useful. Focus on a few that tell the real story: (1) Velocity (story points per sprint): Are we moving? Is it stable or declining? (2) Schedule confidence: At current velocity, will we hit our deadline? What's the confidence level (high, medium, low)? (3) Blocker count and resolution time: How many blockers do we have? How long does it take to resolve them? Trending up means process is breaking. (4) Quality metrics: Test coverage, bug escape rate, code review feedback. High velocity is worthless if quality suffers. (5) Team health: Overtime hours, turnover, morale survey scores. Burnout kills velocity. (6) Scope creep: Are requirements stable, or do we add new work mid-sprint? Thrashing kills morale. Choose 3-5 metrics that tell whether the project is healthy. Ignore vanity metrics (lines of code, hours worked). Focus on what drives success: pace, quality, stability, and team health."
+            },
+            {
+              "label": "Metric Visualization",
+              "summary": "Present data in formats that leaders understand and can act on immediately",
+              "content": "A good metric visualization takes 5 seconds to understand. Use: (1) Burndown chart: X-axis = days, Y-axis = points remaining. Visual line shows whether you're on track. (2) Traffic light status: Red (at risk), Yellow (caution), Green (healthy). One color per sprint or metric. (3) Trend arrows: \u2191 (improving), \u2193 (declining), \u2192 (stable). (4) Numbers with context: \"85 points of 100 (85%)\" is better than just \"85 points.\" \"3 critical blockers unresolved >24h\" is more actionable than \"5 open blockers.\" Avoid walls of text or complex spreadsheets. Leadership is busy. Make the status obvious in one glance. If it takes more than 30 seconds to understand a metric, simplify it or remove it. Charts beat tables. Simple beats complex. Your job is to make data accessible, not impressive."
+            },
+            {
+              "label": "Trend Communication",
+              "summary": "Explain what data trends mean for project health and what actions they imply",
+              "content": "Raw metrics are useless without interpretation. When you report metrics, explain: (1) What does this number mean? (2) Is it good or bad? (3) Why is it happening? (4) What do we do about it? For example: \"Velocity declined from 110 to 85 points (23% drop) over 2 sprints. Cause: 3 critical bugs pulled resources off sprint work, and 2 team members were in training. Outlook: Both issues resolve this week, so velocity should rebound to 105+. Action: We're shifting 2 people back to sprint work Wednesday and may need to defer 15 points of lower-priority work to account for training time.\" This turns a number into a story and a plan. When trends are negative, don't hide them. Flag them early with a hypothesis and a fix. This builds trust\u2014you're managing the project, not just reporting numbers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Blocker Identification & Resolution",
+      "summary": "Spot obstacles early and resolve them rapidly to maintain team flow and prevent cascade failures",
+      "tasks": [
+        {
+          "label": "Detect Blockers Early",
+          "summary": "Identify impediments before they become critical and disrupt team progress",
+          "leaves": [
+            {
+              "label": "Listening Patterns in Team Interactions",
+              "summary": "In standups and 1-on-1s, listen for hesitation, uncertainty, and dependency signals that indicate problems",
+              "content": "Train yourself to hear blocker signals: (1) \"I'm waiting on...\" \u2014 immediate flag. Someone is blocked, not just planning ahead. (2) \"I'm not sure how to...\" \u2014 they need help or clarification, which could block them soon. (3) Silence or vagueness: \"Uh, still working on X\" (evasion) vs. \"Made progress on X, next is Y\" (clarity). Evasion often means they're stuck but embarrassed to say it. (4) Tone shifts: If someone goes from enthusiastic to flat, they may be frustrated or overwhelmed. (5) Time language: \"I'll try to finish by Friday\" (uncertain) vs. \"I'll finish by Friday\" (confident). Uncertainty + dependencies = blocker in the making. In standups, ask follow-up questions: \"What's blocking you?\" \"Do you have what you need?\" \"Who are you waiting on?\" In 1-on-1s, create space to share blockers: \"Are you stuck on anything?\" \"What's slowing you down?\" Make it safe to admit blockers without judgment. When someone says they're blocked, treat it as urgent\u2014acknowledge it, log it, and commit to unblocking within 24 hours."
+            },
+            {
+              "label": "Risk Scanning in Sprint Plans",
+              "summary": "Review sprint work weekly to identify external dependencies, approvals, and resource risks before they hit",
+              "content": "Every Monday (sprint start), scan the sprint plan for risk flags: (1) External dependencies: Does any task depend on someone outside the team (another team, vendor, designer)? If yes, have you confirmed they're available? Are there approvals needed? (2) Resource constraints: Do any tasks need special equipment, access, or expertise we don't have? (3) Learning curve: Are people doing something new (new language, framework, system)? Build in buffer time. (4) Approval chains: Do we need reviews, sign-offs, or decision from stakeholders? Schedule them early. (5) Known bottlenecks: Do any tasks go through a person who's often overloaded? (6) Historical slips: Did similar tasks slip in past sprints? Why? How can we prevent it? Create a simple risk matrix: (Dependencies? Y/N) \u00d7 (Approval needed? Y/N) \u00d7 (New skill? Y/N). High-risk tasks should be scheduled early and monitored closely. For each risk, identify the mitigation: start early, assign senior person, pair with expert, get approval in parallel, etc. This prevents surprises where a task can't start because someone forgot to book a resource on Friday."
+            },
+            {
+              "label": "Escalation Sensitivity & Response Time",
+              "summary": "When someone signals they're stuck, treat it as urgent and investigate within 24 hours",
+              "content": "Define escalation SLAs: if someone says they're blocked, you respond within 4 hours during work day, and resolve or escalate within 24 hours. The longer a blocker sits, the more cascading damage it does. One person blocked = other people idle or working on lower-priority tasks = momentum lost. Here's the response pattern: (1) Within 4 hours: Acknowledge the blocker, ask clarifying questions, identify the root cause. (2) Within 24 hours: Either resolve it (you unblock them), escalate it (you get someone else to unblock), or create a workaround (they can proceed with a different approach). (3) After 24 hours: If unresolved, escalate to CEO with full context. For example: Engineer says \"I'm blocked on the API design spec\u2014Backend team hasn't provided it.\" Your response: (1) Immediately: \"Got it, I'm escalating this right now.\" (2) Within 1 hour: Contact Backend team's orchestrator/lead, find out the blocker's blocker. (3) By 24 hours: Either you have the spec (blocker resolved), or you've rerouted the engineer to a different task, or you've escalated to CEO that Backend team is a bottleneck. Speed here is everything. Blocked people get demoralized. Blocked teams miss deadlines."
+            }
+          ]
+        },
+        {
+          "label": "Escalate & Unblock",
+          "summary": "Rapidly clear obstacles by deciding, escalating, or removing friction points",
+          "leaves": [
+            {
+              "label": "Know Your Decision Authority",
+              "summary": "Understand which blockers you can resolve alone vs. which need CEO or stakeholder approval",
+              "content": "As Orchestrator, you can unilaterally decide: (1) Task reassignment (move work between team members). (2) Sprint scope changes (defer lower-priority work). (3) Timeline adjustments for the current sprint (extend a deadline by 1-2 days if needed to unblock). (4) Process improvements (add a code review step, create an approval template). You should escalate to CEO for: (1) Timeline changes >2 days or affecting delivery date. (2) Resource changes (hiring, firing, reassigning between teams). (3) Architectural changes or tech debt that impacts long-term strategy. (4) Conflicts between Enders that you can't mediate (e.g., CEO vs. CTO disagreement on priorities). (5) Budget or tool changes. Know the line. If you're unsure, escalate. It's better to over-escalate than to unblock something that creates a bigger problem. For example: If a task is blocked on \"need a new tool,\" you might resolve it by finding an open-source alternative or using a workaround. But if the blocker is \"we need a tool budget of $50k,\" that's a CEO decision. Document your authority clearly so the team knows what they can ask you vs. what needs CEO approval."
+            },
+            {
+              "label": "Rapid Response: Daily Blocker Resolution",
+              "summary": "Create a 'blocker of the day' focus to resolve top impediments before standups start",
+              "content": "Each morning, before the team syncs, create a blocker list: What are the top 3 things blocking the team? Rank by impact (how many people affected) and urgency (how much time until it causes a delay). Spend 30 minutes trying to resolve the #1 blocker before standups. You're not trying to fully solve it, but to unblock them immediately. Examples: (1) Blocker: \"I need design feedback.\" Resolution: You pull the Designer into a quick 15-min sync to review, or you provide interim direction so engineer can proceed. (2) Blocker: \"This API isn't documented.\" Resolution: You find the original PR or reach out to the author for a 10-min pairing session. (3) Blocker: \"Test environment is down.\" Resolution: You work with Ops to restart it, or you provide a workaround (localhost, staging). The goal is to get the person unblocked today, not eventually. If you can't resolve it in 30 minutes, escalate up\u2014but escalate with a clear ask: \"Can you help me unblock X by 10 am?\" rather than just raising the issue."
+            },
+            {
+              "label": "Remove Friction, Not Just Reassign Work",
+              "summary": "Solve the root cause of blockers by eliminating bureaucracy and process friction",
+              "content": "Easy trap: Someone's blocked on approval, and you just reassign the task to someone else. Wrong. You've only hidden the blocker. Real resolution: eliminate the approval bottleneck. Here are common friction points and how to resolve them: (1) Slow approvals: Create an approval template, set SLA (e.g., \"design feedback within 24 hours\"), assign one person as approval owner. (2) Missing documentation: Write it. Or pair the blocked person with someone who knows. (3) Slow builds/deploys: Optimize the pipeline, parallelize jobs, cache dependencies. (4) Unclear requirements: Have a 1-hour design session with the team to align. (5) Siloed knowledge: Pair people, do code reviews as teaching moments, document decisions. When you resolve the blocker this way, it doesn't come back. When you just reassign it, it comes back next sprint. This requires more upfront time, but it pays dividends. Track which blockers repeat. If the same one shows up twice, it's a process problem, not a people problem\u2014fix the process."
+            }
+          ]
+        },
+        {
+          "label": "Prevent Blocker Recurrence",
+          "summary": "Learn from past blockers and implement systemic preventive measures",
+          "leaves": [
+            {
+              "label": "Root Cause Analysis: The 'Five Whys'",
+              "summary": "After each blocker, investigate the true cause rather than addressing the symptom",
+              "content": "When a blocker is resolved, take 15 minutes to understand why it happened. Use the Five Whys: (1) Symptom: \"Task was blocked because API spec wasn't ready.\" Why? (2) \"Backend team didn't prioritize it.\" Why? (3) \"Nobody told them it was critical.\" Why? (4) \"Dependency wasn't communicated in sprint planning.\" Why? (5) \"We didn't have a process to identify external dependencies.\" Root cause: Missing pre-sprint dependency check. Fix: Add \"dependency risk scan\" to sprint planning every Monday. Without this, you're just treating symptoms. You unblock them, they get blocked again in a different way. Root cause fixes prevent the blocker from ever reoccurring. Document the Five Whys and the fix in a comment or decision log. Next time someone hits the same blocker, you have a faster solution and a preventive measure already in place."
+            },
+            {
+              "label": "Systemic Solutions: Process & Checks",
+              "summary": "Add processes, checklists, or policies that prevent the same blocker from reoccurring",
+              "content": "Once you've identified the root cause, implement a systemic fix: (1) Checklists: \"Sprint planning checklist: [ ] All external dependencies identified [ ] Approvals scheduled [ ] Resource availability confirmed.\" (2) Process changes: \"All architecture changes must be reviewed by CTO before sprint starts.\" (3) Automated checks: Builds fail if test coverage drops. (4) Escalation rules: \"Any blocker unresolved >24h must be escalated to CEO.\" (5) Early starts: \"Critical-path dependencies start day 1, not day 5.\" (6) Pair programming: For high-risk or dependent tasks, pair to reduce knowledge silos. Document the new rule clearly so the team knows it exists. Add it to the onboarding checklist so new Enders learn it. Review these fixes quarterly\u2014do they actually prevent blockers? If a new blocker isn't prevented by existing rules, add a new one. Over time, you'll build a process that prevents most common blockers automatically."
+            },
+            {
+              "label": "Knowledge Sharing & Documentation",
+              "summary": "Document blocker lessons in shared memory so other Enders learn and avoid repeating mistakes",
+              "content": "When you solve a blocker, document it: (1) DECISION_LOG: Add an entry like \"[APPROVED] Blocker: Design approvals slow because no SLA. Decision: Set 24-hour approval SLA and assign Designer as owner. Result: Future design-dependent tasks unblock faster.\" (2) Ender memory: If the blocker was specific to one Ender's work (e.g., Backend team), add a note to their memory: \"Lesson: Always confirm API requirements with Frontend 3 days before sprint start.\" (3) Process docs: Update playbook with any new process, checklist, or rule. (4) Shared lessons: In weekly updates, highlight what you learned. For example: \"Blocker lesson: Approval bottlenecks compound. We fixed this by creating an approval SLA and assigning an owner. Future teams: consider doing this earlier.\" This investment in documentation pays off because: (1) New Enders don't repeat old mistakes. (2) Similar problems get resolved faster (you have a template). (3) The team learns collectively instead of individually. (4) Leadership sees you're not just fighting fires, but building a better system."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Conflict Resolution & Team Alignment",
+      "summary": "Mediate disputes fairly and ensure the team shares a common understanding of goals and success",
+      "tasks": [
+        {
+          "label": "Mediate Disputes Fairly",
+          "summary": "Resolve disagreements by hearing both perspectives and making principled decisions",
+          "leaves": [
+            {
+              "label": "Fair Hearing & Acknowledgment",
+              "summary": "Understand both sides' perspectives fully and acknowledge concerns before making a decision",
+              "content": "When two Enders disagree (e.g., Backend wants to refactor a system, Frontend wants to ship a feature), schedule 1-on-1s with each before deciding. Listen for: What's their actual concern? What do they fear? What do they care about (speed, quality, learning, stability)? Don't jump to a decision. Show each person you understand their viewpoint: \"I hear that you're concerned about technical debt, and you're worried that if we don't refactor now, it'll take 2x longer to build the next feature.\" This acknowledgment doesn't mean you agree\u2014it means you understand. Then ask: \"What would success look like for you?\" They might say: \"A 2-week refactor now saves 4 weeks later.\" Or \"Just 3 days to do the most critical pieces.\" Understanding what they want unlocks creative solutions. For example, instead of \"refactor vs. ship,\" maybe the answer is \"ship the MVP in 2 weeks, then do a 1-week refactor before the next feature.\" Both needs are met. Avoid taking sides based on personality or politics. Make decisions on merit and project health, not \"I like this person more.\""
+            },
+            {
+              "label": "Principled Decision: Goal-Aligned Logic",
+              "summary": "Make decisions based on project goals, not personal preference, and explain your reasoning clearly",
+              "content": "Once you've heard both sides, decide based on: (1) Project goals: What helps us ship the MVP? What unblocks the next phase? (2) Long-term health: Does this decision create technical debt or fix it? (3) Timeline: Do we have time for this, or does it risk the deadline? (4) Risk: What's the downside of each choice? Here's a decision framework: (1) Ask: \"If we do Option A, what happens? Option B?\" (2) Evaluate against your priorities (from CLAUDE.md: Alignment, Flow, Morale, Metrics\u2014in that order). (3) Decide the trade-off. Document it in DECISION_LOG: \"[APPROVED] Conflict: Backend wants refactor, Frontend wants to ship. Analysis: Refactor adds 2 weeks; shipping now prevents blockers for next 3 features. Decision: Ship MVP first, refactor in Phase 2. Reasoning: Flow (unblock features) trumps local tech debt. Mitigation: Document technical debt and prioritize it next.\" This gives everyone the reason, not just the decision. It also lets them know they were heard, even if they didn't win. When you explain reasoning, people accept difficult decisions more gracefully than when you just decree: \"We're shipping.\""
+            },
+            {
+              "label": "Closure & Forward Motion",
+              "summary": "Communicate the decision clearly and ensure the team moves forward without festering resentment",
+              "content": "After deciding, do this in order: (1) Communicate the decision to both sides privately first (not in a public forum). Give each one the courtesy of hearing it from you before the whole team. (2) Explain the reasoning briefly. Don't over-explain; they heard it in the 1-on-1. (3) Set expectations for what happens next: \"We're shipping the MVP. After launch, we'll prioritize the refactor. CTO, I need you to document the tech debt so we don't lose context.\" (4) Acknowledge the loser: \"I know this isn't what you wanted, but here's why I made this call.\" (5) Publicly commit to next steps: If you're deferring someone's concern (e.g., refactor to Phase 2), add it to DECISION_LOG and track it. Don't let it disappear\u2014you'll lose trust. Example: \"Designer and Backend disagreed on component API. Designer wanted simplicity for UX, Backend wanted flexibility for future. Decision: Simplify now (UX is more important to user satisfaction), but we'll add one extension point for Backend to use if needed. Designer: can you document the expected evolution? Backend: can you add a comment noting the design intent so future you knows why it's simple?\" This leaves both parties with something. Conflict is healthy\u2014it surfaces real tensions. Your job is to surface them, hear them, decide fairly, and move forward. If people trust you to do this, they'll raise conflicts early instead of festering resentment."
+            }
+          ]
+        },
+        {
+          "label": "Ensure Shared Understanding of Goals",
+          "summary": "Align the team on objectives, timelines, roles, and definitions of success to prevent miscommunication",
+          "leaves": [
+            {
+              "label": "Goal Clarity & Repeatability",
+              "summary": "Make sprint goals so clear that every Ender can recite them without confusion or debate",
+              "content": "At sprint start, the sprint goal should be one sentence or short paragraph that everyone memorizes. Bad: \"Phase 2 features.\" Good: \"Implement WebSocket-based real-time Ender status updates (< 2s latency) with test coverage >80%, so users see live changes without refreshing.\" Every Ender should be able to recite this. Use it as the decision filter: \"Does this work help us achieve the sprint goal?\" If not, it's out of scope. In sprint planning, ask: \"What's our goal?\" Go around the room. If people say different things, you haven't aligned. Keep redefining until everyone agrees. Once aligned, write it on the board, in the sprint document, in Slack, on the dashboard. Repeat it at the start of each standup. The goal prevents scope creep because you have a clear line. Engineer: \"Should I add caching?\" You: \"Does it help us hit the goal?\" Engineer: \"No, but it'll help later.\" You: \"Let's defer it.\" Clarity prevents wasted effort on nice-to-haves while must-haves are incomplete."
+            },
+            {
+              "label": "Definition Alignment on Ambiguous Terms",
+              "summary": "Resolve vague terms before work starts so teams don't build different understandings of 'done'",
+              "content": "Many conflicts stem from different definitions. Before sprint starts, align on: (1) \"Complete\" or \"Done\": Does it mean code written? Tested? Deployed? Documented? Reviewed? Get specific. Example: \"Done = code written, tests pass locally, PR reviewed by one other Ender, merged to main, deployed to staging.\" (2) \"Quality\": What's the acceptance bar? 80% test coverage? No critical bugs? Performance below X ms? (3) \"Fast\": Is 5 seconds acceptable? 1 second? Get numbers. (4) \"Scalable\": Support 100 users? 1 million? Concurrent or total? (5) \"Simple\" or \"Good design\": Criteria? (6) \"Urgent\" or \"Critical\": What makes something bump the queue? Create a shared glossary. When someone says \"this is complex,\" everyone knows it means \"more than 8 hours of work,\" not \"more than 1 day\" or \"hard problem.\" Document definitions in the sprint document or playbook. This prevents the engineer from shipping something they think is done while the designer and PM are waiting for more. Alignment saves rework and frustration."
+            },
+            {
+              "label": "Success Criteria: How We Know We're Done",
+              "summary": "Define measurable acceptance criteria for each sprint so everyone knows the target",
+              "content": "For the sprint, define success: (1) Quantitative: \"95 story points completed (was 100 planned).\" \"All tests pass.\" \"0 critical bugs in production.\" \"Deployed by Friday.\" (2) Qualitative: \"Code is reviewed and clean.\" \"Documentation is up to date.\" \"No known technical debt added.\" (3) Stakeholder happiness: \"Users say it's faster.\" \"Leadership thinks we're on track.\" (4) Team health: \"No one worked >40 hours.\" \"All Enders feel heard in decisions.\" Define 3-5 success criteria at sprint start. At sprint end, review: Did we hit them? If not, why? What do we do differently next sprint? Example success criteria for Phase 2 WebSocket sprint: (1) WebSocket updates working < 2s latency. (2) 80%+ test coverage. (3) Zero critical bugs post-launch. (4) Documentation updated. (5) Team felt the scope was reasonable (morale survey >3/5). If you hit 4 of 5, that's success. If you hit 2 of 5, something's wrong\u2014review what happened. Criteria make success objective, not subjective."
+            }
+          ]
+        },
+        {
+          "label": "Maintain Team Health & Morale",
+          "summary": "Monitor team well-being, address conflicts early, and foster a healthy, collaborative dynamic",
+          "leaves": [
+            {
+              "label": "Morale Signals & Early Intervention",
+              "summary": "Detect frustration, confusion, or disengagement in 1-on-1s and address privately before spreading",
+              "content": "In 1-on-1s (bi-weekly minimum), listen for: (1) Energy shifts: Are they energized or flat? Engaged or withdrawn? (2) Complaint tone: \"This is frustrating\" (normal) vs. \"I'm done with this\" (escalation). (3) Blame language: \"I failed\" (ownership) vs. \"They failed\" or \"the system is broken\" (blame-shifting, often a sign of frustration). (4) Work-life comments: \"Working late every day\" or \"never see my family.\" (5) Questions about the future: \"Is this going anywhere?\" (questioning engagement). If you hear warning signs, ask: \"How are you feeling about the sprint?\" \"Is something frustrating you?\" \"What would help?\" Don't ignore signs. A disengaged Ender will miss deadlines, produce poor work, and spread negativity. Address it privately and quickly. Example: Engineer seems withdrawn. You: \"I noticed you've been quieter in standups. Everything OK?\" Engineer: \"Yeah, I'm just tired. We're behind schedule again.\" You: \"I hear that. The schedule is tight, and I see you working hard. Let me look at your workload\u2014I might be over-committing you.\" This shows you care. Often, just being heard helps. But sometimes the issue is real (too much work, unclear requirements, toxic dynamic). Fix it. Reassign work, clarify expectations, mediate conflicts. Don't let morale issues fester."
+            },
+            {
+              "label": "Celebrate Wins Publicly",
+              "summary": "Acknowledge progress and effort openly to reinforce morale and team identity",
+              "content": "When someone completes a hard task, ships a feature, or unblocks the team, call it out: (1) In standups: \"Great job landing the WebSocket refactor by Tuesday\u2014unblocked Design.\" (2) In Slack: Public congratulations for completed milestones. (3) In weekly updates: \"Shout out to Backend for fixing the data sync issue\u2014we were blocked 24 hours, they fixed in 6.\" (4) In retrospectives: \"We shipped Phase 1 on time because QA caught issues early and fixed them fast. That discipline mattered.\" Celebrate effort, not just outcomes. \"I saw you working late to fix that blocker\" (effort) is good. But also celebrate problems solved: \"You found that data inconsistency that would have hurt users\" (impact). Public recognition makes people feel valued. It also sets culture: effort and problem-solving matter, not just luck. Avoid hollow praise (\"Good job!\") or comparing people (\"You're better than X\"). Be specific: \"You identified the bottleneck in the approval process and fixed it in a way that helps everyone going forward. That's exactly what we need from a PMO.\""
+            },
+            {
+              "label": "Fair Workload & Burnout Prevention",
+              "summary": "Monitor work distribution regularly and prevent unsustainable overload that kills both morale and velocity",
+              "content": "At least monthly, check: Is work fairly distributed? Is anyone consistently overloaded? Are people working >40 hours? Is anyone bored (underutilized)? If someone has 50+ hours of work, redistribute. If they're frustrated, ask why\u2014it might be skill mismatch, not quantity. If someone is bored, give them a stretch project or new responsibility. Monitor burnout signals: (1) Declining quality of work (rushing, errors). (2) Missed deadlines on previously reliable tasks. (3) Less engagement in meetings. (4) Complaints about workload or fatigue. (5) Withdrawal or irritability. If you see these, act immediately. Reduce their sprint commitment, pair them with someone, or give them a week of lower-pressure work. Burnout takes weeks to build and weeks to recover from. Prevention is far cheaper than recovery. Also, be transparent: \"I'm seeing signs you're overloaded. Here's what I'm going to do: move X task to Y, reduce sprint scope, and pair you with Z.\" This shows care and prevents resentment. Healthy teams stay high-velocity. Burnt-out teams slow down and produce poor work. Your job is to keep people sustainable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Risk Management & Escalation",
+      "summary": "Identify warning signs early, escalate appropriately to leadership, and adapt plans when reality diverges from forecast",
+      "tasks": [
+        {
+          "label": "Identify Red Flags",
+          "summary": "Spot warning signals that indicate project health problems before they become critical",
+          "leaves": [
+            {
+              "label": "Velocity Decline Analysis",
+              "summary": "Investigate when sprint completion rates drop week-over-week to identify root causes",
+              "content": "If velocity drops 10%+ sprint-over-sprint, flag it. If it drops 20%+ two sprints in a row, it's a red alert. Velocity decline signals one of: (1) Burnout or staff turnover: People are leaving or exhausted. (2) Scope creep: More work is being added mid-sprint. (3) Technical blockers: Infrastructure issues, dependency delays, undiscovered complexity. (4) Skill gaps: Team is learning new tech and moving slower. (5) Process breakdown: Unplanned interrupts, poor sprint planning, communication issues. When you see the decline, investigate within 24 hours. In a retro or 1-on-1, ask: \"What slowed us down this sprint?\" Listen for patterns. If it's burnout, reduce scope. If it's scope creep, tighten sprint boundaries. If it's technical, add buffer time or resources. If it's skill gaps, pair people or provide training. Don't ignore velocity decline hoping it'll rebound. It rarely does without intervention. Declining velocity often precedes team meltdowns. Catch it early and fix the root cause."
+            },
+            {
+              "label": "Scope Thrash Detection",
+              "summary": "Flag when sprint scope keeps changing mid-sprint as a sign of process failure",
+              "content": "Scope thrash = sprint scope changing more than once mid-sprint. This signals: (1) Poor sprint planning (unclear requirements, missed dependencies). (2) Lack of priority discipline (leadership keeps adding urgent requests). (3) Communication breakdown (work was added but PM didn't communicate). (4) Process gaps (no gating for mid-sprint changes). Scope thrash is demoralizing: people finish work, learn it's out of scope or deprioritized, feel wasted. It also kills velocity because the team can't focus. Red flag example: \"Sprint starts with 100 points. By day 3, we add 30 more points (another feature priority) and remove 15 (a feature was deemed less important). By day 8, scope changes again.\" This is chaos, not sprint planning. When you see scope thrash, stop it immediately: (1) Freeze sprint scope: No new work added except critical bugs. (2) Find the root cause: Is leadership indecisive? Is PM not communicating? Is planning too loose? (3) Establish a gating process: All mid-sprint adds require Orchestrator + CEO sign-off. This prevents reactive thrashing. (4) Plan better next sprint: If the thrash came from poor planning, spend extra time clarifying requirements upfront. Thrashing happens occasionally; it's endemic when it happens every sprint. When endemic, escalate to CEO\u2014there's a process failure."
+            },
+            {
+              "label": "Performance Pattern Recognition",
+              "summary": "Spot when the same Ender consistently misses deadlines or underperforms relative to baseline",
+              "content": "If one person is consistently behind (missing deadlines, producing lower quality work than peers), it's a red flag. Don't assume they're lazy. Investigate: (1) Skill mismatch: Are they assigned work outside their capability? (2) Personal issues: Are they dealing with external stress (health, family, finances)? (3) Unclear expectations: Do they understand the requirements or acceptance criteria? (4) Toxic dynamic: Is someone blocking them or creating a bad environment? (5) Burnout: Are they overloaded despite appearing engaged? (6) Motivation: Do they care about the work or the project? Talk to them privately: \"I'm noticing your recent deliverables have taken longer than expected. What's going on? Do you need support?\" Listen without judgment. Often they'll tell you. Then help: adjust assignments, pair them with a mentor, clarify expectations, reduce scope. If the issue is personal, offer flexibility (work from home more, adjust schedule). If it's skill, provide training. If it's a toxic dynamic, mediate. Don't let a performance gap fester. Early intervention helps them succeed. Ignoring it breeds resentment and can spiral into team conflict."
+            }
+          ]
+        },
+        {
+          "label": "Escalate to Leadership",
+          "summary": "Know when to resolve locally vs. when to escalate to CEO for decision or intervention",
+          "leaves": [
+            {
+              "label": "Escalation Rules & Criteria",
+              "summary": "Apply clear rules for when issues require CEO-level attention vs. team-level resolution",
+              "content": "Escalate to CEO when: (1) Velocity is declining for 2+ sprints without known cause. (2) Blockers persist unresolved >48 hours. (3) Scope is thrashing (changes >1x per sprint). (4) Someone is consistently underperforming despite your intervention. (5) There's a conflict between Enders that you can't mediate (e.g., CEO's direction conflicts with Engineer's recommendation). (6) Project timeline is at risk (you won't hit a hard deadline). (7) Team is fragmenting (conflict spreading, morale declining across multiple people). (8) You've tried a solution 2x and it hasn't worked. Resolve locally when: (1) One person is blocked; you can unblock within 24 hours. (2) Scope change is small and doesn't impact deadline. (3) Minor process issue that one team member can fix. (4) One Ender is struggling and responds to coaching. Don't over-escalate (it paralyzes decision-making) or under-escalate (problems compound). Ask yourself: \"Can I fix this with my authority and resources? If yes, do it. If no, escalate.\" When in doubt, escalate. It's better to over-communicate than to hide problems."
+            },
+            {
+              "label": "Escalation Format & Framing",
+              "summary": "When escalating, provide problem statement, root cause hypothesis, and recommended options",
+              "content": "Don't just raise a problem. Escalate with a clear format: (1) Problem statement: \"Velocity declined 25% this sprint (100 \u2192 75 points).\" (2) Root cause hypothesis: \"Two root causes: (a) 3 critical bugs pulled people from sprint work. (b) new team member ramp is slower than expected.\" (3) Impact: \"At current velocity, we'll miss the Phase 2 deadline by 2 weeks.\" (4) Your options: (a) Reduce Phase 2 scope by 20%, extend timeline, hire/pair more people. (b) Add dedicated bug triage to prevent future interrupts. (c) Accelerate new hire onboarding with pair programming. (5) Your recommendation: \"I recommend (a) + (b). Reduce scope by 20% (deprioritize the non-critical reporting feature). Add one person to bug triage 50% time. This keeps us close to timeline and prevents recurring blockers.\" This format gives CEO all the info and options without forcing a specific decision. It also shows you've thought it through, not just panicked. CEO appreciates that. If you just say \"things are slow,\" they don't know what to do. If you say \"velocity is 25% down, here's why, here's what we can do, here's my recommendation,\" they can decide quickly."
+            },
+            {
+              "label": "Speed & Timeliness of Escalation",
+              "summary": "Flag problems immediately when detected, not at weekly reviews when delays compound",
+              "content": "Don't wait for Friday's status update to mention that velocity is declining or a critical blocker exists. Escalate within 24 hours of detecting a red flag. Timing matters: (1) Day 1 of blocker: You identify, work on unblocking. (2) Day 2 of blocker: If unresolved, escalate to CEO. (3) Don't wait until day 7 to mention it. By then, three other people are blocked too. Same with velocity decline. If you see it on day 3 of sprint and trends suggest you'll miss scope, escalate day 4 (still time to adjust). Don't wait until day 8 when adjustment is too late. Early escalation gives leadership time to act. Late escalation forces reactive, poor decisions. Example: It's Wednesday. Burndown shows you're behind pace. You could wait until Friday's weekly report to mention it. But that's 2 days of wasted time. Better: Wednesday evening, you send CEO a note: \"On pace to miss sprint scope by 15 points. Cause: [X]. Options: [A, B, C]. Recommend [B]. Can you decide by 9 AM so we replan Thursday?\" CEO decides, you replan, sprint recovers. Speed saves time. Escalate early."
+            }
+          ]
+        },
+        {
+          "label": "Adapt Plans for Reality",
+          "summary": "Adjust sprint scope, timelines, and priorities when actual progress diverges from forecast",
+          "leaves": [
+            {
+              "label": "Burndown Reality Check & Mid-Sprint Replanning",
+              "summary": "Review sprint progress halfway through and replan immediately if you'll miss scope",
+              "content": "Don't wait until the end of the sprint to realize you won't finish. At the halfway point (day 5 of 10), check: (1) How much work is done? (2) How much remains? (3) At current pace, will you finish? (4) If not, by how much will you miss? If you're tracking to miss by >15%, replan. Don't hope you'll catch up. You won't. This is math, not motivation. In a Tuesday mid-sprint sync, review: \"We've completed 45 of 100 points (should be ~50). At this pace, we'll finish ~90 points by Friday. We're 10 points short. Options: (a) Defer 10 points of low-priority work. (b) Extend the sprint 1 day. (c) Pull in outside help. (d) Accept the miss.\" Decide by lunch Tuesday so the team has the rest of the week to adjust. If you defer work, communicate clearly: \"We're deferring X because Y has changed. X moves to next sprint. It's not dropped or forgotten; it's just moved.\" This prevents the feeling of thrashing or poor planning. It also teaches leadership that scope has limits. If they see you adjusting mid-sprint without catastrophe, they trust you to manage trade-offs."
+            },
+            {
+              "label": "Scope Negotiation: Defer Work Early, Not Late",
+              "summary": "Cut low-priority scope proactively before the deadline, not at the last minute",
+              "content": "As soon as you see you're at risk of missing scope, start the deferral conversation. Don't wait until Friday when it's too late. Early deferral means: (1) Stakeholders have time to adjust expectations. (2) Team isn't scrambling at the last minute. (3) Quality doesn't suffer from rushing. Here's the negotiation: (1) Identify all \"nice-to-have\" work. Rank by effort-to-value. (2) Start cutting from the bottom (lowest value, highest effort). \"Can we defer the performance dashboard to Phase 3? It doesn't block anything and adds 8 points of work.\" (3) Keep cutting until you're safe. (4) Communicate to leadership: \"To hit Friday, we're deferring [X] features to next sprint. These don't block anything and are lower-priority. Here's what ships on time: [core features].\" Often, stakeholders would rather have a solid MVP on time than a late, feature-rich mess. By giving them the choice early, you demonstrate responsible planning. If you wait until Friday to say \"we're short 20 points,\" it feels like a surprise and a failure. If you proactively cut scope Tuesday, it feels like smart project management."
+            },
+            {
+              "label": "Timeline Communication: Transparency About Slips",
+              "summary": "Immediately communicate when a deadline is at risk, don't hide the slip until it's too late",
+              "content": "If you forecasted Phase 2 delivery in 6 weeks and you now see it'll take 8, tell leadership within 24 hours of realizing it. Don't hide it. Don't hope velocity will improve. Don't wait for the deadline. As soon as you see the trend, tell them. Format: \"Based on current velocity and remaining scope, Phase 2 will ship on [new date], not [original date]. Slip is [X weeks]. Root cause: [technical discovery, scope expansion, skill ramp, etc.]. Mitigation: [add people, reduce scope, adjust timeline, improve process].\" Example: \"We forecast 6 weeks. At Sprint 3, we see velocity is 80 instead of 100 expected. Remaining work is 450 points. At 80 points per sprint, that's 5.6 sprints = 11 weeks, not 6. Slip is 5 weeks. Root cause: initial scope was underestimated; new team member ramp slower than expected. Options: (a) Reduce Phase 2 scope by 30% to ship in 6 weeks. (b) Extend to week 11. (c) Add 1 person and extend to week 8. Recommendation: (c).\" Leadership can then decide. They might say \"OK, extend to week 11,\" or \"No, reduce scope,\" or \"Add resources.\" But they'll make a DECISION, not be surprised at the deadline. Surprises kill trust. Transparency keeps trust."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

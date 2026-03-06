@@ -1,0 +1,233 @@
+{
+  "domain": "Git Operations",
+  "skillsets": [
+    {
+      "label": "Commit & Staging",
+      "summary": "Master atomic commits and clear commit messages that explain the reasoning behind changes.",
+      "tasks": [
+        {
+          "label": "Atomic Commit Creation",
+          "summary": "Break work into logical, independently-testable changes per commit.",
+          "leaves": [
+            {
+              "label": "Staging Specific Files",
+              "summary": "Use 'git add <file>' to intentionally stage changes, avoiding accidental commits of secrets or large binaries.",
+              "content": "When staging changes, always add specific files rather than using 'git add -A' or 'git add .'. This prevents accidentally committing .env files, credentials.json, or sensitive configurations. Use 'git status' to see all unstaged changes, then thoughtfully select files with 'git add path/to/file.js path/to/file.ts'. This technique catches potential security issues before they reach the repository. Example: Instead of 'git add -A', use 'git add src/components/Login.tsx src/hooks/useAuth.ts'. If you need to add multiple files matching a pattern, use 'git add src/**/*.tsx' with careful verification via 'git diff --staged' before committing. The 'git add -p' (interactive patch) option is even more granular, allowing you to stage individual hunks within a file."
+            },
+            {
+              "label": "Identifying Logical Boundaries",
+              "summary": "Determine where to split work into separate commits based on independent functionality and testability.",
+              "content": "A commit represents one logical change that can be understood and tested independently. Ask: 'Can I revert just this change without breaking something else?' and 'Does this change address a single purpose?' If a change touches multiple concerns (e.g., refactoring AND adding a feature), split into separate commits. Example: Refactoring a component's props structure is one commit; updating the parent components that use it is another. Similarly, adding a feature (commit 1) and writing its tests (commit 2) can be separate if tests are isolated. Use 'git diff' to review staged changes and consider breaking large changes into multiple commits with 'git add -p' (interactive patching) for fine-grained control. A good rule: each commit should be a story you can tell in one or two sentences without using the word 'and'."
+            }
+          ]
+        },
+        {
+          "label": "Commit Message Writing",
+          "summary": "Compose messages that explain why a change was made, not just what changed.",
+          "leaves": [
+            {
+              "label": "Conventional Commit Format",
+              "summary": "Use conventional commit prefixes (feat, fix, refactor, docs, test, chore) to categorize changes clearly.",
+              "content": "Conventional Commits provide a structured format that tools can parse for changelog generation and semantic versioning. Prefix your subject line with the commit type: 'feat:' for new features, 'fix:' for bug fixes, 'refactor:' for code reorganization without behavior change, 'docs:' for documentation, 'test:' for test additions/modifications, 'chore:' for maintenance. Example: 'fix: Prevent chat service from losing messages on connection drop' or 'refactor: Extract message formatting into separate utility'. This pattern creates a searchable history and enables automated changelog generation. When work is AI-assisted, add a Co-Authored-By trailer: 'Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>'. Teams using conventional commits can automate semantic versioning: feat \u2192 minor version bump, fix \u2192 patch version bump."
+            },
+            {
+              "label": "Body & Context Explanation",
+              "summary": "Include a detailed body explaining the change's context, motivation, and any trade-offs considered.",
+              "content": "The body section (separated from subject by a blank line) is where you explain the 'why'. Include: the problem being solved, the approach chosen, and why it was selected over alternatives. Mention any breaking changes, deprecations, or impacts to other systems. Example: 'Implement exponential backoff for WebSocket reconnection attempts. Previously, reconnection was attempted every 500ms indefinitely, causing connection storms. New approach uses backoff intervals 500ms, 1s, 2s, 4s, max 30s. Tested with 100+ reconnection cycles without issues. Performance impact: reduces failed connection attempts by 87%.' This context is invaluable for code reviewers and future maintainers. Keep lines wrapped at 72 characters for readability in git logs. A good commit body answers: What is the problem? Why does this solution work? What alternatives were considered?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Branch Strategy",
+      "summary": "Create, name, and manage feature branches following consistent conventions for team collaboration.",
+      "tasks": [
+        {
+          "label": "Feature Branch Workflow",
+          "summary": "Create and organize work on dedicated branches before integrating to main.",
+          "leaves": [
+            {
+              "label": "Branch Creation & Naming",
+              "summary": "Create feature branches with descriptive names following convention 'feature/<description>' or 'bugfix/<description>'.",
+              "content": "Create branches from a clean main/master using 'git checkout -b feature/description-of-work'. Use descriptive names that explain the work: 'feature/websocket-real-time-updates', 'bugfix/chat-message-persistence', 'refactor/extract-auth-logic'. Avoid generic names like 'feature/fix' or branch names with numbers only. The naming convention helps with branch lists and makes it clear what each branch contains. Example: 'git checkout -b feature/ender-status-websocket' creates a new branch tracking the desired functionality. For bug fixes from issues, include the issue number: 'bugfix/issue-42-chat-loss'. Immediately push with -u flag to establish upstream tracking: 'git push -u origin feature/websocket-real-time-updates'. This establishes a tracking relationship so future 'git push' and 'git pull' know which remote branch to use."
+            },
+            {
+              "label": "Branch Switching & Cleanup",
+              "summary": "Switch between branches safely and delete branches after merging to keep repository clean.",
+              "content": "Use 'git checkout feature/name' to switch branches, or 'git checkout -' to toggle back to previous branch. Before switching, ensure all changes are committed or stashed: 'git stash' to temporarily save uncommitted work. After a PR is merged, delete the feature branch: 'git branch -d feature/name' locally and 'git push origin --delete feature/name' on remote. GitHub automatically offers branch deletion after PR merge. Keeping branches cleaned up prevents confusion and reduces clutter in 'git branch' output. Example: 'git branch -d feature/auth-refactor' verifies the branch was fully merged before deletion (fails if not). Use 'git branch -D' (capital D) only if you're certain about discarding unmerged work. A clean branch list makes it clear which work is active and which is archived."
+            }
+          ]
+        },
+        {
+          "label": "Main/Master Branch Protection",
+          "summary": "Enforce safety rules on main/master to prevent accidental force-pushes or direct commits.",
+          "leaves": [
+            {
+              "label": "Never Force-Push to Main",
+              "summary": "Always get explicit approval before force-pushing to main/master, as it rewrites shared history.",
+              "content": "Force-pushing (git push --force) to main/master is dangerous because it rewrites shared history, potentially losing commits other developers have based their work on. Before force-pushing to main, get explicit approval: 'I need to force-push to main to clean up history. Approved?' Only then should you use 'git push --force origin main'. Even safer: create a new branch, rebase/squash there, and open a new PR rather than force-pushing main directly. If you accidentally force-pushed, recovery is possible but complicated. Most teams disable force-push on main via GitHub branch protection settings. If you have permission and truly need to rewrite main history, use the least destructive approach: rebase onto a stable point, then push normally. Document the reason clearly in commit messages. This safeguard prevents catastrophic history loss in shared repositories."
+            },
+            {
+              "label": "Creating New Commits vs Amending",
+              "summary": "Create new commits by default; only amend when explicitly asked and commits haven't been pushed.",
+              "content": "After code review requests changes, create a new commit rather than amending the previous one (unless explicitly asked 'please amend'). Amending rewrites history and can cause confusion if the commit is already pushed. Example: A reviewer asks for better error handling. Instead of 'git commit --amend', run 'git add src/error.ts && git commit -m \"fix: Improve error handling in agent service\"'. A new, focused commit is clearer than history-rewriting. CRITICAL: Never amend and force-push without explicit approval. This creates confusion for other developers and can lose work. Exception: If you haven't pushed yet and you realize the previous commit message has a typo, amending locally before first push is fine. Pattern: 'git add . && git commit --amend --no-edit' rewrites the last unpushed commit message without changing the body. Once pushed, create new commits for changes, allowing the review history to be visible."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Pull Request Operations",
+      "summary": "Create, review, and merge pull requests using gh CLI and best practices.",
+      "tasks": [
+        {
+          "label": "PR Creation & Management",
+          "summary": "Open PRs with clear titles, bodies, and links to related work using gh CLI.",
+          "leaves": [
+            {
+              "label": "Creating PRs with gh CLI",
+              "summary": "Use 'gh pr create' to open a pull request with title, body, and metadata from the command line.",
+              "content": "After pushing your feature branch, create a PR using 'gh pr create --title \"Feature: description\" --body \"$(cat <<'EOF'\\n## Summary\\nDetailed description...\\nEOF\\n)\"'. This command opens the PR without leaving the terminal. The body should include: a clear summary of changes, test plan for reviewers, and any relevant links. Example: 'gh pr create --title \"Add WebSocket support\" --body \"$(cat <<'EOF'\\n## Summary\\n- Implements event-driven updates for Ender status\\n- Replaces polling with push-based architecture\\n\\n## Test Plan\\n- [ ] Spawn an Ender and verify real-time status updates\\n- [ ] Check console for connection logs\\n\\nFixes #42\\nEOF\\n)\"'. The gh tool automatically targets main if on a feature branch. Use 'gh pr view' to inspect the created PR. Use 'gh pr list' to see all open PRs. This workflow keeps you in the terminal and creates well-documented PRs."
+            },
+            {
+              "label": "PR Title & Description Best Practices",
+              "summary": "Write a concise title and comprehensive body explaining what changed and why.",
+              "content": "PR titles should be clear and match commit message convention: 'feat: Add real-time WebSocket updates' or 'fix: Prevent message loss on disconnect'. The body is your chance to tell the story: what problem does this solve? What's the approach? What are the trade-offs? Include a 'Test Plan' section with checkboxes for reviewers: '- [ ] Open chat and verify messages update in real-time' and '- [ ] Disconnect network and confirm graceful reconnect'. Link related issues with 'Fixes #123' (auto-closes issue) or 'Related #456'. Include screenshots or logs if visual changes or debugging output is relevant. Keep the body under 500 words; link to detailed docs if needed. Example structure: Summary \u2192 Changes \u2192 Testing \u2192 Related Issues. A well-written PR body speeds up review because reviewers understand context immediately."
+            }
+          ]
+        },
+        {
+          "label": "PR Review & Merging",
+          "summary": "Review code effectively and merge using appropriate merge strategies.",
+          "leaves": [
+            {
+              "label": "Code Review Process",
+              "summary": "Solicit reviews, respond to feedback, and iterate until approval.",
+              "content": "After creating a PR, request reviews from relevant roles: 'gh pr edit --add-reviewer @cto-username'. GitHub shows PR status and blocks merge until approvals are given (if required). When feedback arrives, read it carefully: address misunderstandings in comments, make code changes, then push new commits (don't amend; new commits show the iteration). Re-request review: use the PR UI 'Request review' button. Respond to every comment, even if just 'Done' or linking to the relevant commit. Be respectful of reviewer concerns\u2014even if you disagree, understand their perspective and discuss. Example flow: Create PR \u2192 Request review \u2192 Reviewer comments \u2192 You address feedback with new commits \u2192 Reviewer approves \u2192 Merge. If the review is blocked on a decision, use 'gh pr comment' to ask for clarification. A responsive review process accelerates merging and maintains team momentum."
+            },
+            {
+              "label": "Merge Strategies & Options",
+              "summary": "Choose between merge commit, squash, or rebase based on project conventions and commit history preferences.",
+              "content": "GitHub offers three merge strategies. 'Create a merge commit' (default) preserves all commits and creates a merge commit, useful for detailed history. 'Squash and merge' combines all PR commits into one, creating a cleaner main history\u2014good for PRs with many intermediate commits. 'Rebase and merge' applies commits linearly without a merge commit, useful for projects preferring clean linear history. Most projects choose squash for feature PRs and merge for release branches. Example: A PR with 5 intermediate commits (draft, fix typo, address review, fix linter, final) benefits from squash. A PR with 1-2 logical commits benefits from merge or rebase. Check your project's policy in CONTRIBUTING.md or branch protection rules. After merge, GitHub auto-deletes the branch (if configured). Squash is recommended for most feature work because it creates one clean commit representing the feature without intermediate steps."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Conflict Resolution",
+      "summary": "Identify, understand, and resolve merge conflicts using rebase-first strategies.",
+      "tasks": [
+        {
+          "label": "Conflict Detection & Prevention",
+          "summary": "Identify conflicts early and choose between merge and rebase strategies.",
+          "leaves": [
+            {
+              "label": "When Conflicts Appear",
+              "summary": "Conflicts occur when the same code lines are modified in different branches; identify them with 'git status'.",
+              "content": "Conflicts arise when main and your feature branch both modify the same lines. Git cannot automatically determine which version is correct. When you 'git rebase origin/main', git shows 'CONFLICT (content): Merge conflict in src/auth.ts'. Use 'git status' to list conflicted files. Each file contains conflict markers: '<<<<<<< HEAD' (current branch), '=======' (separator), '>>>>>>> branch-name' (incoming branch). Example: Auth code modified both in main (new validation) and your branch (refactored function). Open the file and manually choose which version to keep or combine both. After resolving all conflicts and testing, run 'git add resolved-files' and 'git rebase --continue'. Prevent conflicts by: keeping branches short-lived, pulling main frequently, and avoiding editing the same lines as main. Early detection and quick resolution minimize pain."
+            },
+            {
+              "label": "Merge vs Rebase Decision",
+              "summary": "Use rebase for cleaner linear history on feature branches; use merge for long-lived branches.",
+              "content": "Rebase rewrites your commits on top of main, creating a linear history ('git rebase origin/main'). This approach is cleaner for short-lived feature branches because it avoids merge commits and keeps history readable. Merge creates a merge commit that ties together two histories, preserving the branch point in history. Use merge for long-lived branches (e.g., develop, staging) where you want to preserve branching information. Standard workflow: Feature branch \u2192 rebase onto main \u2192 force-push feature (if not yet reviewed) \u2192 open PR \u2192 reviewer approves \u2192 squash merge to main. Alternative (safer for team): Feature branch \u2192 commit \u2192 PR without rebase \u2192 reviewer approves \u2192 squash merge. Rebase is powerful but rewrites history; only rebase branches you own (not pushed or only pushed to your fork). The choice depends on whether you value linear history (rebase) or explicit merge points (merge)."
+            }
+          ]
+        },
+        {
+          "label": "Conflict Resolution Process",
+          "summary": "Systematically resolve conflicts and complete the merge or rebase operation.",
+          "leaves": [
+            {
+              "label": "Resolving Conflict Markers",
+              "summary": "Edit conflicted files to remove markers and decide which code to keep.",
+              "content": "For each conflicted file: open in your editor, find markers ('<<<<<<< HEAD' ... '======='... '>>>>>>> branch-name'), read both versions, decide. Options: (1) Keep only HEAD version, delete markers and incoming section; (2) Keep incoming version, delete markers and HEAD section; (3) Combine both, removing markers but keeping useful parts from each. Example: Conflict in 'src/service.ts' where HEAD has caching logic and incoming has new parameter. Combine: keep both, resolve the parameter conflict. After editing, remove all '<', '=', and '>' marker lines. Use 'git diff --name-only --diff-filter=U' to see remaining unresolved conflicts. Once all files look good and compile, verify with your IDE and tests. Then 'git add resolved-file.ts && git add another-file.ts'. Then 'git status' shows no conflicts. Finally: if rebasing, 'git rebase --continue'; if merging, 'git commit' creates the merge commit."
+            },
+            {
+              "label": "Testing After Resolution",
+              "summary": "Verify functionality and run tests after resolving conflicts to ensure no logic breaks.",
+              "content": "After conflict resolution and rebase/merge completion, test locally before pushing. Run your project's test suite: 'cd backend && pytest -v' or 'npm test'. Build if applicable: 'npm run build'. Manually test the feature: interact with the UI, check console logs, verify behavior. Conflicts in logic code (e.g., function signatures, imports) can break tests; conflicts in comments usually don't matter. If a conflict involved removing an import that the incoming code needs, tests will fail clearly. Example: You added a new hook in a component, main refactored the component. Conflict resolved by keeping both, but imports might be wrong. Run tests to catch. If tests fail, review the conflict resolution: did you combine correctly? Did you miss an import statement? Debug and re-test. Only push after confirming functionality is intact. This validation prevents breaking main with merged conflicts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "History Management",
+      "summary": "Manage and clean git history using interactive rebase, cherry-pick, and bisect.",
+      "tasks": [
+        {
+          "label": "Interactive Rebase & Commit Organization",
+          "summary": "Reorganize commits, combine related changes, and clean commit history.",
+          "leaves": [
+            {
+              "label": "Interactive Rebase Workflow",
+              "summary": "Use 'git rebase -i HEAD~N' to interactively edit, reorder, or squash recent commits.",
+              "content": "'git rebase -i HEAD~3' opens an interactive editor showing the last 3 commits. Each commit is listed with a command: 'pick' (keep as-is), 'reword' (edit message), 'squash' (combine with previous), 'fixup' (combine, discard message), 'drop' (remove). Example: You committed three times, but only the final commit is logically correct. Use rebase -i to squash the first two into one meaningful commit. Change 'pick' to 'squash' for commits 2 and 3, save, then edit the combined message. Use 'reword' to fix a typo in an old commit message without squashing. Reorder lines to change commit sequence (careful: moving commits can cause conflicts). After saving and closing the editor, git replays commits with your specified changes. If a conflict occurs during replay, resolve and 'git rebase --continue'. Only use on commits not yet pushed (or only pushed to your fork)."
+            },
+            {
+              "label": "Squashing Commits",
+              "summary": "Combine multiple related commits into a single, clean commit.",
+              "content": "Squashing is useful when a PR has several commits (draft, review fix, linting) that should be one logical commit. Use 'git rebase -i HEAD~4' to squash last 4 commits. In the editor, keep the first commit as 'pick', change others to 'squash' (or 's'). Example: Commits are 'Add auth hook', 'Fix typo', 'Add tests', 'Address review'. Change to: 'pick' (1st), 'squash' (2nd), 'squash' (3rd), 'squash' (4th). Save. Git opens an editor combining all 4 messages. Edit to one clean message: 'feat: Add authentication hook with tests and review fixes'. Squashing creates a clean final commit that's easier to understand than 4 intermediate steps. Alternatively: GitHub's 'Squash and merge' option on PRs does this automatically (recommended for team projects). Interactive rebase is for local cleanup before pushing or for public repos where you control the commits."
+            }
+          ]
+        },
+        {
+          "label": "Advanced History Tools",
+          "summary": "Use cherry-pick for selective commits and bisect for bug hunting.",
+          "leaves": [
+            {
+              "label": "Cherry-Pick for Selective Commits",
+              "summary": "Apply a specific commit from one branch to another without merging the entire branch.",
+              "content": "'git cherry-pick <commit-hash>' applies a specific commit to your current branch. Useful when you need only one bug fix from another branch without merging all changes. Example: Main branch has a critical security fix (commit abc123) that your feature branch also needs. Use 'git cherry-pick abc123' to apply just that commit. Git shows the commit hash in 'git log'; copy it and cherry-pick. If the cherry-picked commit conflicts with your branch, resolve conflicts like a rebase ('git add' resolved files, 'git cherry-pick --continue'). Use 'git cherry-pick --abort' to cancel. Cherry-pick creates a new commit (different hash) on your branch, not a reference to the original. This is safe for sharing branches. Example workflow: Feature branch (2 weeks old) needs today's main security fix \u2192 cherry-pick the security fix \u2192 continue feature work with the fix included. Avoid overusing; cherry-pick is for exceptions, not regular workflow."
+            },
+            {
+              "label": "Binary Search with Bisect",
+              "summary": "Use 'git bisect' to identify the exact commit that introduced a bug.",
+              "content": "'git bisect' performs binary search through commit history to pinpoint a breaking commit. Start: 'git bisect start'. Mark a known bad commit (where bug exists): 'git bisect bad HEAD' or 'git bisect bad v1.0'. Mark a known good commit (before the bug): 'git bisect good v0.9'. Git checks out a commit halfway between, you test if it's good or bad: 'git bisect good' or 'git bisect bad'. Git repeats, narrowing the range until the exact breaking commit is identified. Example: Chat feature broke sometime in the last 50 commits. Bisect identifies the exact commit in ~6 steps (log2(50) \u2248 6) vs manual testing of 50. Once found, 'git show <bad-commit>' reveals the culprit code, and you fix or revert. End with 'git bisect reset' to return to original branch. This is invaluable for production bugs where you need to know 'when did this break?' Use automated bisect with a test command: 'git bisect run ./test.sh' runs tests and passes/fails bisect automatically."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Workflow Configuration",
+      "summary": "Configure git hooks and workflows to enforce standards and prevent errors.",
+      "tasks": [
+        {
+          "label": "Git Hooks Setup",
+          "summary": "Implement pre-commit, pre-push, and commit-msg hooks for automated validation.",
+          "leaves": [
+            {
+              "label": "Hook Installation & Configuration",
+              "summary": "Install and configure git hooks in '.git/hooks/' to run scripts before commits or pushes.",
+              "content": "Git hooks are scripts that run automatically before/after git events. Hooks live in '.git/hooks/'. Common hooks: 'pre-commit' (before commit), 'pre-push' (before push), 'commit-msg' (after commit message entry). To install: create an executable script at '.git/hooks/pre-commit'. Example pre-commit hook that prevents commits with 'console.log': 'if git diff --cached | grep -q \"console.log\"; then echo \"Remove console.log before committing\"; exit 1; fi'. The exit code 0 allows commit, non-zero aborts. For multi-developer teams, use a tool like Husky (Node projects): 'npm install husky && npx husky install' sets up hooks in '.husky/' (checked into repo). This ensures all developers run the same hooks. Example: 'npx husky add .husky/pre-commit \"npm run lint\"' creates a hook that runs linting before each commit. Hooks are optional locally (can be bypassed with --no-verify), but helpful for catching issues early."
+            },
+            {
+              "label": "Pre-Commit Hooks for Quality",
+              "summary": "Run linting, formatting, and tests before committing to catch issues early.",
+              "content": "Pre-commit hooks validate code quality before creating a commit. Common checks: linting (eslint), formatting (prettier), type checking (tsc), test coverage. Example pre-commit hook (bash): '#!/bin/bash\\nnpm run lint || exit 1\\nnpm run format || exit 1'. If linting fails (exit 1), the commit is aborted; developer must fix issues and retry. Tools like Husky + lint-staged streamline this: 'npx husky add .husky/pre-commit \"lint-staged\"' and configure in package.json to lint only staged files. Example package.json: '\"lint-staged\": {\"*.ts\": [\"eslint --fix\", \"prettier --write\"]}'. This approach is faster than linting the entire codebase. Pre-commit hooks catch typos, unused imports, and style issues immediately. If a hook blocks a commit, the developer learns the standards early. Developers can bypass with 'git commit --no-verify' in emergencies, but should rarely need to."
+            }
+          ]
+        },
+        {
+          "label": "Team Workflow Standards",
+          "summary": "Document and enforce commit conventions, branch patterns, and safety rules.",
+          "leaves": [
+            {
+              "label": "Conventional Commits Adoption",
+              "summary": "Establish and enforce conventional commit format across the team.",
+              "content": "Conventional Commits (https://www.conventionalcommits.org/) provide a structured format: 'type: description' with optional body and footer. Types: 'feat' (new feature), 'fix' (bug fix), 'refactor' (code reorganization), 'docs' (documentation), 'test' (test additions), 'chore' (maintenance). Example messages: 'feat: Add real-time status updates', 'fix: Prevent chat message loss', 'docs: Update API documentation'. Benefits: automated changelog generation (tools parse commit types), clear history, enabling semantic versioning. Enforce with a commit-msg hook (see above) or GitHub branch protection (require PR format). Document in CONTRIBUTING.md: 'All commits must follow conventional commits format.' Example: '# Git Workflow in CONTRIBUTING.md\\n## Commits\\nUse conventional commits: `type: brief description`. Types: feat, fix, refactor, docs, test, chore.'. All developers follow this from day one, ensuring consistency."
+            },
+            {
+              "label": "Force-Push Policy & Safety Guards",
+              "summary": "Define when force-pushing is allowed and when it's forbidden to protect shared branches.",
+              "content": "Establish a clear policy: 'Never force-push to main/master or long-lived branches (develop, staging) without explicit approval.' Document in CONTRIBUTING.md: 'Force-push requires approval from [Project Lead]. This prevents rewriting shared history.'. Optionally, use GitHub branch protection to disable force-push on main entirely (Settings \u2192 Branches \u2192 Branch Protection Rules). Allow force-push on feature branches (only your own work) but not on shared branches. Example policy: 'You may force-push to feature branches you own (feature/*). You may NOT force-push to main, develop, or release branches without explicit approval from the project maintainer.' This protects the integrity of shared branches while allowing cleanup on personal branches. When approval is needed, document the reason: 'Force-pushing to main to revert broken merge [hash] and apply hotfix [new-hash].' Approval should come from a senior developer or maintainer."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "domain": "Finance & Operations",
+  "skillsets": [
+    {
+      "label": "Financial Planning & Forecasting",
+      "summary": "Develop budgets, forecast cash flow, and plan financial runway to ensure company sustainability.",
+      "tasks": [
+        {
+          "label": "Budget Development",
+          "summary": "Create and maintain departmental and company-wide budgets aligned with strategic objectives.",
+          "leaves": [
+            {
+              "label": "Build Zero-Based Budgets by Function",
+              "summary": "Create budgets from scratch for each department, validating every expense category.",
+              "content": "Start with zero, not last year's numbers. For each function (engineering, marketing, ops), document expected headcount, tools, contractors, and capital. Example: If engineering plans to hire 2 engineers at $150k salary + 25% benefits = $375k. Include contractor burn ($10k/mo for specialized work), AWS costs ($5k/mo), tools ($2k/mo). Total: $50k + training + equipment. Get buy-in from function leads. Requires them to justify every line item rather than incrementally adjusting prior budgets. This catches unnecessary recurring costs and forces strategic allocation. Update quarterly or when headcount changes."
+            },
+            {
+              "label": "Track Spend Against Budget with Variance Analysis",
+              "summary": "Monitor actual spending vs. budget and investigate significant deviations to stay on plan.",
+              "content": "Each month, pull actuals from accounting/expense system. Compare to budget by category. Flag variances > 10% or $5k (whichever is lower). Example: If marketing budget is $20k but actual is $24k, ask why. Is it a one-time event or a trend? Document the reason (e.g., 'higher ad spend for product launch' vs. 'vendor price increase'). Create variance report each month showing: Budget | Actual | Variance | Explanation | Action. Share with leadership. Use trends to predict year-end overrun and adjust remaining quarters. This prevents surprises at year-end and enables mid-course corrections."
+            }
+          ]
+        },
+        {
+          "label": "Cash Flow Forecasting",
+          "summary": "Project cash inflows and outflows to maintain sufficient runway and identify constraints.",
+          "leaves": [
+            {
+              "label": "Calculate Monthly Burn Rate & 3-Month Runway",
+              "summary": "Track cash outflow velocity and forecast available cash given current spending.",
+              "content": "Burn rate = (Cash at start of period - Cash at end of period) / number of months. Example: If you had $100k in Jan, $85k in Feb, $70k in March, your 3-month burn = $30k / 3 = $10k/month. At $10k/month, if you have $70k left, runway = 7 months. Red flag: runway < 6 months. Flag to CEO immediately if you're approaching that threshold. Update this metric monthly. Account for known future expenses: payroll cycles, contractor settlements, tax payments, tool renewals. If runway is tight, flag before crisis (e.g., at 8 months, propose spending freeze)."
+            },
+            {
+              "label": "Build Cash Flow Scenarios (Best/Base/Worst Case)",
+              "summary": "Model multiple spending and revenue scenarios to understand risk range and decision points.",
+              "content": "Create three scenarios: Base case (current plan), Best case (higher revenue / lower spend), Worst case (revenue miss / cost overrun). Example: Base case: $500k revenue, $40k/mo burn, 12 months runway. Best case: $700k revenue, $35k/mo burn, 20 months runway. Worst case: $300k revenue, $45k/mo burn, 6 months runway. Use worst case to identify decision triggers: 'If revenue < $400k or burn > $45k, we cut non-essential contractors.' This pre-decision framework prevents panicked decision-making. Update quarterly or when market changes. Share with CEO so they can adjust strategy proactively."
+            }
+          ]
+        },
+        {
+          "label": "Growth Metrics Tracking",
+          "summary": "Monitor financial targets and key performance indicators against plan.",
+          "leaves": [
+            {
+              "label": "Define & Monitor Monthly Financial KPIs",
+              "summary": "Select metrics that reflect financial health and track them consistently.",
+              "content": "Choose 3-5 key metrics: Revenue (vs. target), Burn rate (vs. forecast), Runway (months), Unit economics (if applicable), Cash reserve. Example dashboard: 'YTD Revenue: $120k (target $150k = -20%), Monthly Burn: $12k (forecast $10k = +20%), Runway: 5.8 months (flag if < 6). Contract value: $50k (on track).' Report monthly. Include trend (last 3 months). Highlight misses. Example: 'Revenue is behind because we lost Deal X due to scope creep. We're revising forecast from $180k to $150k annually.' This gives leadership visibility without overwhelming them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Compliance & Risk Management",
+      "summary": "Ensure regulatory adherence, manage legal and financial risks, and maintain complete documentation.",
+      "tasks": [
+        {
+          "label": "Regulatory Compliance Framework",
+          "summary": "Know applicable regulations, maintain documentation, and ensure adherence across operations.",
+          "leaves": [
+            {
+              "label": "Map Applicable Regulations & Documentation Requirements",
+              "summary": "Identify relevant laws and maintain evidence of compliance.",
+              "content": "List all regulations that apply: Tax law (federal, state, local), labor law (payroll, contractor classification, benefits), industry-specific (GDPR if EU customers, SOC2 if handling secure data), contract law (vendor agreements, IP), and any client-specific compliance (HIPAA, CMMC, AS9100). Example: For a B2B SaaS company serving federal contractors: 'Federal income tax filing, state payroll tax, contractor 1099 compliance, CMMC 2.0 Level 1-2, export control screening (EAR), DFARS flowdowns.' For each regulation, document: What is required, who is responsible, when it's due, what evidence is kept. Store evidence centrally (folder: /compliance). Update quarterly or when regulations change."
+            },
+            {
+              "label": "Document Financial & Legal Decisions with Audit Trail",
+              "summary": "Keep written record of how decisions were made and who approved them.",
+              "content": "When making financial decisions, document: Decision (e.g., 'Approved vendor contract with Acme Corp'), Date, Who made it (e.g., CEO, CFO), Reasoning (e.g., 'Best cost and reliability among 3 vendors'), Evidence (contract file link, competitive analysis). Example: 'Decision: Classify contractor Sarah as 1099 (not W-2). Reason: Works < 20 hrs/week, provides own tools, works for multiple clients. Evidence: Contract, work logs.' This protects the company if audited. Maintain audit log in spreadsheet or document. Annual review: walk through each decision, verify it's still compliant."
+            }
+          ]
+        },
+        {
+          "label": "Risk Assessment & Escalation",
+          "summary": "Identify red flags and escalate critical risks to leadership for decision.",
+          "leaves": [
+            {
+              "label": "Monitor Red Flag Thresholds & Escalate Early",
+              "summary": "Define risk triggers and alert CEO when thresholds are breached.",
+              "content": "Define red flags upfront (per your decision style): Runway < 6 months, Revenue < 80% of target, Burn > 120% of forecast, Compliance issue discovered, Vendor contract unfavorable. When any threshold is breached, immediately (within 24h) alert CEO with: What's the issue? How serious? What options? Example: 'ALERT: Runway now 4.8 months (down from 6). Causes: Q1 revenue $20k below target, payroll increased 10%. Options: (1) Cut non-essential contractors (-$5k/mo, -1mo runway), (2) Accelerate revenue (sales push), (3) Both. Recommend both.' This forces early decision-making rather than crisis mode."
+            },
+            {
+              "label": "Assess Vendor & Contract Risk",
+              "summary": "Review agreements for unfavorable terms that could impact cash or operations.",
+              "content": "Before signing any contract (vendor, client, contractor), review for: Auto-renewal (flag yearly auto-renewals\u2014can create unbudgeted costs), Termination clauses (can we exit if we need to?), Price escalation (does cost increase over time? by how much?), Liability caps (are we exposed to unlimited damages?), Predatory terms (unusually one-sided). Example: 'Vendor contract: $10k/yr subscription with auto-renewal, 90-day termination notice. If we don't cancel 90 days before renewal, we're locked another year. Risk: Can sneak up and lock us into cost we don't need.' Flag to CEO if: (1) Cost is large (>5% of annual budget), (2) Terms are unfavorable, (3) Lock-in period is long (>2yr). Renegotiate before signing if possible."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Operational Efficiency",
+      "summary": "Reduce costs, automate manual processes, and optimize vendor relationships for maximum value.",
+      "tasks": [
+        {
+          "label": "Cost Optimization & Vendor Management",
+          "summary": "Audit spending, negotiate better terms, and eliminate waste.",
+          "leaves": [
+            {
+              "label": "Conduct Quarterly Vendor Audit & Renegotiation",
+              "summary": "Review all active vendors/subscriptions and renegotiate terms or cancel unused services.",
+              "content": "Quarterly, list all vendors (software, hardware, services, contractors). For each: Purpose, Cost/month, Last renewal, Alternatives. Example spreadsheet: 'AWS: $3k/mo, used 60% capacity (room to reduce), Alternatives: DigitalOcean ($800/mo). Slack: $500/yr, no alternative, used heavily. Vendor X: $5k/yr, only 1 engineer uses it, consider consolidating to similar tool.' Audit questions: (1) Do we still need this? (2) Is there a cheaper alternative? (3) Can we renegotiate price (volume discount, annual prepay)? (4) Can we consolidate (replace 3 tools with 1)? Example: If you find 3 analytics tools when 1 would suffice, consolidate. Save $2k/yr. Act: Renegotiate top 5-10 vendors annually. Example: 'Email Vendor X: We have 3 years tenure, considering switching to Vendor Y (30% cheaper). Counter-offer?' Typical result: 10-20% cost reduction."
+            },
+            {
+              "label": "Identify & Eliminate Unused or Redundant Spend",
+              "summary": "Find and cancel subscriptions, tools, or services that aren't generating value.",
+              "content": "Monthly, audit expenses by asking: (1) Who is using this tool? (2) Are they actively using it? (3) Would we miss it if we cancelled? Example: Discovered $2k/yr project management tool only 1 person using, switched to free tier. Found $1.5k/yr design tool that Design team says they don't use (legacy license). Found $500/mo AWS instance running a failed experiment from 6 months ago, still spinning. Action: Review credit card statements, SaaS dashboards (Expensify, Capterra), or just ask teams. Unapproved or shadow IT is common. Set policy: Every dollar of recurring spend needs documented owner and approval. This catches drift and saves 3-5% of SaaS spend typically."
+            }
+          ]
+        },
+        {
+          "label": "Process Automation & Operational Workflow",
+          "summary": "Automate manual, error-prone financial processes to improve accuracy and free up time.",
+          "leaves": [
+            {
+              "label": "Automate Expense Tracking & Reconciliation",
+              "summary": "Use tools and scripts to eliminate manual entry and reconciliation errors.",
+              "content": "Manual reconciliation is error-prone. Example: Team submits expenses via email, you manually enter into spreadsheet, match against credit card, hunt for receipts, flag discrepancies. Takes 8-10 hrs/month. Solution: Use expense tool (Expensify, Ramp, Brex for corporate card). Employees snap receipts via app. System auto-categorizes, matches to corporate card, exports to accounting software (QuickBooks, Xero). You review once/week (2 hrs total). 80% time saved, zero manual entry errors. Payroll: Use payroll service (Guidepoint, Rippling) instead of manual calculation. They handle tax compliance, direct deposit, filings. Cost: $100-300/mo for 10-20 people. Worth it vs. manual risk. Automation examples: Zapier to auto-sync Stripe payments to accounting, auto-report expense categories monthly, auto-flag policy violations (e.g., 'meal expense >$75')."
+            },
+            {
+              "label": "Create Templated Financial Reporting Pipeline",
+              "summary": "Build repeatable process to generate monthly reports without manual compilation.",
+              "content": "Manual report creation (pulling numbers from 5 systems, formatting tables, writing explanations) is time-consuming and error-prone. Build pipeline: (1) Auto-export actuals from accounting software (QuickBooks, Xero API). (2) Auto-fetch budget from spreadsheet or system. (3) Run script: Compare actuals to budget, flag variances, calculate burn rate, project runway. (4) Generate report template with results auto-filled. (5) You add narrative (variances, decisions, forecast updates). Example: Zapier + Google Sheets + Apps Script: 'On 1st of month, Zapier pulls transactions from QuickBooks, populates 'Actuals' tab. Apps Script runs, calculates variances, populates 'Analysis' tab. You open pre-filled report, add notes, share.' Time: 1-2 hrs to build initially, 30 mins/mo to run. Without automation: 6-8 hrs/mo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Financial Reporting & Analysis",
+      "summary": "Produce clear, actionable financial reports and communicate results to leadership and stakeholders.",
+      "tasks": [
+        {
+          "label": "Monthly Financial Reporting",
+          "summary": "Create timely P&L statements, burn rate reports, and key metrics dashboards.",
+          "leaves": [
+            {
+              "label": "Generate Monthly P&L & Cash Flow Report",
+              "summary": "Produce clear income statement and cash position summary for leadership review.",
+              "content": "Monthly P&L format: Revenue | COGS | Gross profit | Operating expenses (broken by category) | Net profit. Include variance to budget. Example: 'Month: March. Revenue: $40k (vs. budget $45k, -11%). COGS: $5k. Gross profit: $35k. OpEx: $30k (payroll $18k, tools $4k, contractors $5k, other $3k). Net: +$5k. YTD Net: $12k (vs. budget $15k, -20%). Cash position: $85k (down from $97k Feb). Burn rate: $12k/mo.' Also track: Cash balance, cash flow (inflows vs. outflows), runway. Format for readability: Use tables, charts, color-code variances. Share with CEO, board, leadership by 5th of following month (industry standard). Include 1-2 sentence narrative: 'Revenue slightly below plan due to delayed Deal X. Burn flat vs. forecast. Runway stable at 7+ months.' This gives leadership confidence in financial health."
+            },
+            {
+              "label": "Track & Report Key Financial Metrics Dashboard",
+              "summary": "Maintain live or weekly updated metrics showing financial health at a glance.",
+              "content": "Create dashboard (spreadsheet, Tableau, or simple shared doc) with key metrics updated weekly: (1) Cash balance (vs. target), (2) Monthly recurring revenue (MRR) if applicable, (3) Burn rate, (4) Runway (months), (5) Revenue vs. plan YTD, (6) Top 5 expenses. Example: 'Cash: $85k (OK > min $50k). MRR: $15k. Burn: $12k/mo. Runway: 7.1 months (OK > 6 month red flag). YTD Revenue: $120k (target $150k, 80%). Top expenses: Payroll $50k (68%), AWS $3k (4%), Tools $2k (3%). Status: Yellow (revenue behind, runway tightening).' Use color: Green (healthy), Yellow (monitor), Red (flag). Leadership can check it anytime instead of waiting for monthly report. Update discipline: Every Monday morning, your first task is to update key metrics from prior week's actuals."
+            }
+          ]
+        },
+        {
+          "label": "Actuals vs. Budget Deep Dive",
+          "summary": "Analyze spending deviations, identify root causes, and recommend corrective actions.",
+          "leaves": [
+            {
+              "label": "Investigate Variances & Root Cause Analysis",
+              "summary": "When spending deviates significantly from budget, diagnose why and recommend fixes.",
+              "content": "Process: (1) Identify variance (e.g., marketing spend $24k vs. budget $20k, +20%). (2) Ask 'why?' Is it: One-time cost? (e.g., conference sponsorship) Permanent change? (e.g., new vendor more expensive) Timing issue? (e.g., payment due later) (3) Get context from owner. Example: 'Marketing is over because we ran extra paid ads for product launch (+$4k one-time). Also, Vendor X raised prices 8% (+$800 recurring).' (4) Quantify impact on full year. Example: '$4k one-time doesn't change YTD much. But $800/mo recurring = $9.6k annually, need to budget for that.' (5) Recommend action: 'Accept one-time cost (product launch justified). Renegotiate Vendor X or find alternative.' Document in variance report. This prevents variances from snowballing and shows leadership you're actively managing the budget."
+            },
+            {
+              "label": "Project Year-End Results & Forecast Adjustments",
+              "summary": "Extrapolate trends to forecast full-year outcome and adjust budget/plan if needed.",
+              "content": "Monthly, calculate: If YTD trend continues, what's our full-year result? Example: Q1 revenue is $120k. If we grow 5% monthly, full-year estimate is ~$145k-150k (vs. $150k target\u2014we're on track but tight). If Q1 costs are $35k/mo and trend doesn't improve, full-year OpEx ~$420k (vs. $400k budget, we're +$20k over). Action: (1) If ahead, adjust to be more conservative (maybe cut discretionary spend, build reserves). (2) If behind, propose levers (cut costs, accelerate revenue, extend runway). Example: 'Q1 data suggests we'll miss revenue target by $15k but also overspend by $20k. Recommend: Cut $5k contractor spend (pause one project), focus sales on 2 high-value deals (could add $20k each), reset expectations with CEO.' Forecast update at half-year and as conditions change, not just at year-end."
+            }
+          ]
+        },
+        {
+          "label": "Clear Communication & Translation",
+          "summary": "Explain financial results and implications to non-finance stakeholders in accessible language.",
+          "leaves": [
+            {
+              "label": "Translate Financial Data for Non-Finance Audiences",
+              "summary": "Present numbers in context and language that helps different roles understand impact.",
+              "content": "Finance people think in P&L and cash flow. Engineers think in features shipped. Sales thinks in deals closed. Your job: help each audience understand what the numbers mean. Examples: For engineers: 'We budgeted $50k for tools and infra this quarter. We're at $48k, 96% of budget. If we add the new design tool (+$800/mo), we go $800 over for year. Can we consolidate tools or defer the tool until next quarter?' For sales: 'We're tracking $40k revenue for Q2 vs. plan $45k. If we land the 2 pending deals ($10k each), we hit plan. Focus on closing those 2 by EOQ.' For CEO: 'Runway is 7 months. Burn is flat. Revenue is 80% of target. If trend continues, we have 9-month window to improve revenue or cut costs. Recommendation: Sales focus on pipeline; ops tightens spend.' Avoid jargon. Use analogies. Example: 'Gross margin is like: you sell a widget for $100, it costs $30 to make, so you keep $70\u2014that's your gross margin. Everything else (sales, ops) comes from that $70.'"
+            },
+            {
+              "label": "Flag Issues Early & Communicate Impact Clearly",
+              "summary": "When problems emerge, alert leadership immediately with impact and options.",
+              "content": "Don't wait for monthly report. If you spot an issue, alert immediately. Example: 'ALERT: Discovered vendor invoice overcharge. We've been billed $15k instead of $10k for 3 months. Impact: $15k cash hit. Options: (1) Contact vendor to correct and get refund (likely), (2) Continue as-is, absorb cost (bad). Recommendation: Contact vendor today, request refund, negotiate going forward. ETA for resolution: 1 week.' Another example: 'Flag: Our largest customer just hinted they may reduce spend by 50% due to budget cuts. Revenue impact: -$20k/quarter (-26% of revenue). This would change our runway from 7 to 5.5 months. Recommendation: CEO should call customer to understand and explore alternatives.' Early alerts give leadership time to adjust strategy. Late discovery forces panic. Your bias: over-communicate. Better to flag and be wrong than to hide a problem."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Cash Management & Payments",
+      "summary": "Manage payroll, contractor payments, and cash operations to maintain liquidity and compliance.",
+      "tasks": [
+        {
+          "label": "Payroll & Contractor Payment Management",
+          "summary": "Process timely, accurate payroll and contractor payments while maintaining records.",
+          "leaves": [
+            {
+              "label": "Execute Timely & Compliant Payroll Processing",
+              "summary": "Ensure employees are paid on schedule with correct deductions and tax filings.",
+              "content": "Payroll must be accurate and on-time. Process: (1) Confirm roster (names, rates, hours/salary, deductions). (2) Run payroll via service (Guidepoint, Rippling, ADP) or manual calculation if very small. (3) Review output (gross pay, taxes, net pay, deductions). (4) Approve and process payment (typically 1-2 days before payment date). (5) Confirm employees received funds (check payroll status in app). (6) File tax filings (federal, state, local) on schedule. Example timeline: Bi-weekly payroll, processed every other Wednesday, paid Friday. Tax filings: Federal 941 quarterly, state payroll tax monthly. Year-end: W-2s due Jan 31. If using payroll service, they handle much of this. You verify accuracy and deadline. Failure case: Miss payroll \u2192 trust broken, potential legal issue. Over-communicate: Tell employees payroll is being processed Wed, paid Fri (set expectations). Maintain records: timesheets, pay stubs, tax filings stored for 7 years. Audit payroll quarterly: Check that rates match contract, hours are accurate, calculations are correct."
+            },
+            {
+              "label": "Manage Contractor & Vendor Payments On Schedule",
+              "summary": "Pay contractors and vendors by agreed terms to maintain relationships and avoid penalties.",
+              "content": "Contractors and vendors expect payment on agreed terms (Net 30, Net 60, upon delivery). Process: (1) Confirm contract terms (payment schedule, amount, method\u2014ACH, check, wire). (2) Receive invoice and validate (matches contract, reflects work done). (3) Approve for payment (confirm budget, no errors). (4) Schedule payment to arrive on due date (submit ACH 2-3 days early to account for processing). (5) Confirm payment received (contractor confirms funds arrived). Example: Contractor invoice $5k due by 15th of month. You receive by 10th, approve by 12th, submit ACH by 13th (payment clears 15th). Late payment damages relationships and may trigger contract penalties (e.g., 1% per month interest). Maintain: master vendor list (names, payment methods, terms), payment log (what was paid, when, to whom), receipts/invoices. Red flag: If you're consistently paying late (cash flow issue), flag to CEO. Opportunity: Negotiate terms (ask for Net 60 instead of Net 30 if cash is tight, or Net 15 for early-pay discount). Automate: Set calendar reminders for large/recurring payments. Use accounting software to batch-process payables."
+            }
+          ]
+        },
+        {
+          "label": "Cash Position & Liquidity Management",
+          "summary": "Monitor available cash, forecast needs, and maintain sufficient reserves.",
+          "leaves": [
+            {
+              "label": "Monitor Daily/Weekly Cash Balance & Forecast Near-Term Needs",
+              "summary": "Track current cash and upcoming obligations to ensure liquidity.",
+              "content": "Check cash balance daily (or at least 3x/week). Know: (1) Current balance in operating account. (2) Pending expenses (payroll due Friday, vendor payment due next Tuesday). (3) Expected inflows (customer payment, investment, loan). Example tracker: 'Today: $85k in account. Upcoming week: Payroll $18k (Fri), Vendor A $5k (Wed), Vendor B $3k (Mon). Expected: Customer payment $20k (due tomorrow, but not guaranteed). Net week projection: $85 - $26 + $20 = $79k (assuming customer pays).' Flags: If you're below minimum cash (e.g., $50k) after payroll, alert CEO. If an expected large payment is late, escalate customer (cash flow impact). Policy: Maintain 30-45 days of operating expenses in cash reserve. Example: If monthly burn is $40k, maintain $40-60k in reserve. Less than that = risky. More than that = opportunity to invest or reduce burn. Monitor weekly in bad times (tight runway), monthly in good times (healthy cash)."
+            },
+            {
+              "label": "Forecast & Plan for Major Cash Events",
+              "summary": "Anticipate large cash needs (taxes, investments, capital purchases) and plan ahead.",
+              "content": "Major cash events can surprise you. Plan ahead: (1) Tax payments: Federal income tax due quarterly (April 15, June 15, Sept 15, Dec 15). Estimate needed based on profit forecast. State & local taxes may differ. Example: If you forecast $50k profit, federal tax ~$10k-12k. Budget and reserve it so it doesn't surprise you. (2) Payroll taxes: Typically withheld automatically if using payroll service, but verify quarterly filings don't exceed cash on hand. (3) Capital purchases: New office equipment, software licenses, servers. If you need to buy a $20k server, plan for cash in advance or use payment plan. (4) Investment or loan payments: If you have outside funding, understand draw schedule and repayment terms. (5) Year-end bonuses or reviews: If you pay bonuses, budget and reserve Dec through earlier months. Example: If you plan $10k bonuses for December, save $500-1000/month throughout year. Without planning, December is a cash crunch. Action: Build 12-month cash forecast. On row 1: monthly cash balance projection. On rows 2-5: known inflows/outflows (payroll, taxes, major purchases). On final row: projected cash balance each month. Update quarterly as conditions change. Share with CEO. Use it to make decisions (e.g., 'We can't afford the $20k server in July, but we can in Sept after Q2 revenue comes in')."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

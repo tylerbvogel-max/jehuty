@@ -1,0 +1,245 @@
+{
+  "domain": "Deployment",
+  "skillsets": [
+    {
+      "label": "Build Pipeline",
+      "summary": "Prepare and compile application artifacts for execution.",
+      "tasks": [
+        {
+          "label": "Frontend Build",
+          "summary": "Compile React/TypeScript code using Vite into distributable assets.",
+          "leaves": [
+            {
+              "label": "Execute Vite Build Process",
+              "content": "Run `cd frontend && npm run build` from the project root to compile the React application. This command transpiles TypeScript, bundles components, and optimizes assets for production. The output directory is `frontend/dist/`, which the backend serves statically. During development, use this command after making UI changes to ensure the running backend serves the latest code. The build process typically takes 5-15 seconds. Monitor the console output for errors like missing dependencies or type mismatches. If the build fails, check that all npm dependencies are installed with `npm install` first. Always run this before testing UI changes in the browser, as the backend does not auto-rebuild frontend code\u2014it serves pre-built static files from the dist folder.",
+              "summary": "Compile frontend code to distributable dist/ directory using Vite."
+            },
+            {
+              "label": "Verify Build Output and Artifacts",
+              "content": "After building, confirm that `frontend/dist/` contains at minimum: `index.html`, `assets/` directory with JavaScript bundles, and CSS files. Use `ls -la frontend/dist/` to inspect. Check that the `index.html` file references correct asset paths (should use relative paths like `./assets/...`, not absolute). If assets are missing or paths are broken, the browser will show 404 errors. Verify file sizes are reasonable (main bundle typically 100-500 KB gzipped). If the dist folder is empty or missing, the build failed silently\u2014check npm output for errors. On success, the backend's `/` route will serve `index.html` and subsequent requests to `/assets/*` will return bundled JavaScript and CSS.",
+              "summary": "Confirm dist/ directory contains all compiled HTML, JS, and CSS artifacts."
+            },
+            {
+              "label": "Handle Stale Build Cache",
+              "content": "If UI changes aren't visible after refresh despite running `npm run build`, clear the cache and rebuild: `cd frontend && rm -rf node_modules dist && npm install && npm run build`. This removes all cached dependencies and compiled assets, forcing a clean compilation. Stale builds typically occur when Vite's cache is corrupted or when module resolution is incorrect. During development, some browsers aggressively cache index.html\u2014use browser dev tools (Ctrl+Shift+Delete or Cmd+Shift+Delete) to clear cache, or open in a private/incognito window. If the issue persists after a clean build, check that the backend is actually serving from `frontend/dist/` by inspecting the response headers (should include correct Content-Type for HTML/JS/CSS). Only after confirming the build output is fresh and the backend is serving it correctly should you investigate other causes.",
+              "summary": "Clear node_modules and dist cache, then rebuild to resolve stale assets."
+            }
+          ]
+        },
+        {
+          "label": "Backend Startup",
+          "summary": "Activate virtual environment and launch uvicorn API server.",
+          "leaves": [
+            {
+              "label": "Activate Python Virtual Environment",
+              "content": "Before running any backend commands, activate the virtual environment with `cd backend && source venv/bin/activate` (Linux/Mac) or `cd backend && venv\\Scripts\\activate` (Windows). This isolates the project's Python dependencies from system packages. You'll know it's active when the shell prompt shows `(venv)` at the start. If venv doesn't exist, create it with `python3 -m venv venv`, then activate. Run `pip install -r requirements.txt` to install dependencies into this environment. All subsequent python/pip/uvicorn commands must run with venv active. If you forget to activate and commands fail with \"command not found\" or import errors, the venv is likely inactive\u2014activate it and retry. Never run pip install or uvicorn without an active venv, as this pollutes system Python.",
+              "summary": "Activate isolated Python environment before backend operations."
+            },
+            {
+              "label": "Start uvicorn with Development Reload",
+              "content": "With venv activated, launch the backend with `uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`. The `--reload` flag watches Python files for changes and automatically restarts the server, ideal for development. The `--host 0.0.0.0` makes the API accessible from other machines on the network; use `127.0.0.1` if only local access is needed. The server binds to port 8000 by default; change with `--port <number>` if 8000 is in use. You should see output like \"Application startup complete\" and \"Uvicorn running on http://0.0.0.0:8000\". The server is ready to accept requests once you see this message. Stop with Ctrl+C. If the process exits immediately with an error, check that port 8000 isn't already in use (see Troubleshooting). With `--reload` active, changes to Python files trigger restarts automatically\u2014watch the console for \"Shutting down\" / \"Application startup\" messages.",
+              "summary": "Launch uvicorn with auto-reload for development on port 8000."
+            },
+            {
+              "label": "Configure Port and Host Binding",
+              "content": "By default, uvicorn listens on `0.0.0.0:8000`, making the API accessible from any network interface. Change the binding with `--host <ip>` and `--port <number>`. Use `--host 127.0.0.1` to restrict access to localhost only (secure for development). Use `--port 8001` if 8000 is occupied (verify with `lsof -i :8000` or `netstat -an | grep 8000`). When binding to non-standard ports, update frontend API calls: the React code must know where the backend is. If the frontend is on the same machine, use `http://localhost:8000`; if on another machine, use the backend's IP address (e.g., `http://192.168.1.100:8000`). Test connectivity with `curl http://<host>:<port>/health`. If you change ports after starting, update the frontend's API base URL and rebuild the frontend.",
+              "summary": "Set host binding and port via uvicorn CLI flags."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Service Management",
+      "summary": "Control application lifecycle through process management.",
+      "tasks": [
+        {
+          "label": "Starting Services",
+          "summary": "Initialize and activate backend and frontend services.",
+          "leaves": [
+            {
+              "label": "Start Backend API Service",
+              "content": "Start the backend by entering the backend directory, activating the virtual environment, and running uvicorn. The full sequence is: `cd backend && source venv/bin/activate && uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`. This sequence should be executed in a terminal window dedicated to the backend. After a few seconds, you should see \"Application startup complete\" in the console. The backend is then ready to serve API requests at `http://localhost:8000`. The `/health` endpoint is immediately available for testing. If this startup sequence fails, check that Python 3.11+ is installed (`python3 --version`) and that dependencies are installed (`pip list | grep fastapi`). Keep this terminal open while working; if it exits, the API is down.",
+              "summary": "Activate venv and launch uvicorn API server in dedicated terminal."
+            },
+            {
+              "label": "Start Frontend Development Server or Build",
+              "content": "For development with hot-reloading, run `cd frontend && npm start` to launch the Vite dev server on `http://localhost:3000`. This server watches for changes and auto-refreshes the browser. For production-like testing, build once with `npm run build`, then the backend serves the static files at `http://localhost:8000`. Never rely on the frontend folder structure itself\u2014always build before testing in a browser, as the backend only serves from `frontend/dist/`. If using `npm start`, ensure npm dependencies are installed first with `npm install`. The dev server requires Node.js 16+; check with `node --version`. Keep the npm process running in a separate terminal window. If you need to test against a specific backend host, update the API_URL in the code or environment variables before starting.",
+              "summary": "Run npm start for dev mode or build dist/ for production serving."
+            },
+            {
+              "label": "Coordinate Multi-Service Startup",
+              "content": "A fully functional Jehuty setup requires both backend and frontend running. The recommended workflow is: (1) Terminal 1: Start backend with `cd backend && source venv/bin/activate && uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`. (2) Terminal 2: Start frontend with `cd frontend && npm start`. Wait for both to report \"ready\" or \"startup complete\" before testing. The backend must start first or the frontend won't know where to reach the API. Verify both are running: curl `http://localhost:8000/health` should return JSON, and opening `http://localhost:3000` should load the UI. If either service isn't responding, check that the other service hasn't failed silently\u2014look at the terminal output. Use separate windows or a terminal multiplexer (tmux, screen) to keep both processes visible. Document these startup steps in a shell script if running frequently.",
+              "summary": "Start backend and frontend in separate terminals, verifying both are ready."
+            }
+          ]
+        },
+        {
+          "label": "Stopping and Restarting Services",
+          "summary": "Gracefully shut down and restart services after code changes.",
+          "leaves": [
+            {
+              "label": "Gracefully Stop Services",
+              "content": "To stop the backend, press Ctrl+C in the terminal running uvicorn. You should see \"Shutting down\" and the process should exit cleanly within 2-5 seconds. For the frontend dev server, press Ctrl+C in its terminal. These graceful stops ensure that any pending requests are completed and resources are cleaned up. Never force-kill a process unless it's stuck (see Troubleshooting). After stopping, verify the port is released: `lsof -i :8000` should return nothing for the backend. If you see a process still holding the port after Ctrl+C, the shutdown was incomplete\u2014use force-kill as a last resort. For persistent processes running in the background (if you daemonized them), use the system's service manager: `systemctl stop jehuty-backend` or equivalent. Always stop services before modifying configuration files or deploying new code.",
+              "summary": "Press Ctrl+C to gracefully terminate backend and frontend processes."
+            },
+            {
+              "label": "Force Kill Stale Processes",
+              "content": "If a service doesn't respond to Ctrl+C or is unresponsive, identify the process with `pgrep -f 'uvicorn app.main'` (backend) or `pgrep -f 'node'` (frontend). This returns the PID (process ID). Kill it with `kill -9 <PID>`. For backend on port 8000, use `fuser -k 8000/tcp` (Linux) or `lsof -ti :8000 | xargs kill -9` (Mac). After killing, wait a few seconds for the port to fully release, then verify with `lsof -i :8000` or `netstat -an | grep 8000`. Do not use `pkill` without being specific, as it can inadvertently kill other processes. Avoid `pkill -f uvicorn` followed by immediate restart\u2014separate the commands into independent operations, as pkill's process tree can interfere with its own children. Only force-kill as a last resort; prefer graceful shutdown.",
+              "summary": "Use kill -9 or fuser to force-terminate unresponsive processes."
+            },
+            {
+              "label": "Restart Services via API Endpoint",
+              "content": "Instead of manual terminal commands, restart the backend remotely with `curl -X POST http://localhost:8000/admin/restart`. This endpoint (if implemented) gracefully shuts down and restarts the uvicorn process without terminating the parent shell. This is safer than pkill and avoids the risk of killing sibling processes. The restart typically takes 2-5 seconds; during this window, the API is unavailable. Monitor the output or the `/health` endpoint to confirm the restart succeeded. For the frontend, there's no equivalent API endpoint\u2014restart by stopping `npm start` and running it again, or use the Dashboard UI's restart button if available. Always verify both services are running after a restart with health checks. Document which endpoints support restart to avoid confusion.",
+              "summary": "Use POST /admin/restart endpoint for safe remote service restart."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Health & Monitoring",
+      "summary": "Verify service health and track operational metrics.",
+      "tasks": [
+        {
+          "label": "Health Verification",
+          "summary": "Confirm services are running and accepting requests.",
+          "leaves": [
+            {
+              "label": "Check Backend Health Endpoint",
+              "content": "Query `curl http://localhost:8000/health` to verify the backend is running and responsive. A successful response looks like `{\"status\": \"ok\", \"service\": \"jehuty\"}` with HTTP status 200. If you get \"Connection refused\", the backend isn't running\u2014check that uvicorn is active in a terminal. If you get a different response, the service may be misconfigured. Use `curl -v http://localhost:8000/health` for verbose output including headers and response codes. Test this endpoint regularly, especially after restarts or deployments. This is the fastest way to confirm basic backend functionality without needing to interact with the full API. Integrate this health check into monitoring scripts or CI/CD pipelines. If the endpoint doesn't exist, add it to the backend (typically a simple GET route that returns a JSON response).",
+              "summary": "Query /health endpoint to confirm backend availability."
+            },
+            {
+              "label": "Verify Process Existence and Resource Usage",
+              "content": "Confirm services are running as processes with `pgrep -a uvicorn` (backend) and `pgrep -a node` (frontend). The output shows the PID and command line. For more detail, use `ps aux | grep uvicorn` to see CPU/memory usage and full command. In htop or top, search for the process by name and inspect resource consumption. A healthy uvicorn process uses 30-150 MB of RAM and minimal CPU when idle. If CPU usage is consistently high or memory keeps growing, there may be a memory leak or infinite loop\u2014check logs for errors. Use `lsof -p <PID>` to inspect open file descriptors; a process with thousands of open files may be leaking file handles. For frontend, Node processes typically use 50-200 MB. If either process is absent, it crashed or was manually killed\u2014check the logs and restart it.",
+              "summary": "Use pgrep and ps to confirm processes are running and healthy."
+            },
+            {
+              "label": "Test Critical API Routes",
+              "content": "Beyond /health, test key endpoints to ensure the full API is functional. For example: `curl http://localhost:8000/api/enders` should return a list of Ender sessions, `curl http://localhost:8000/api/conversations` should return messages. A 200 response with valid JSON indicates the route works. A 500 response or error message suggests a problem in the backend logic, database, or dependencies. Test after deployments to catch regressions early. Use `curl -X POST http://localhost:8000/api/enders -H 'Content-Type: application/json' -d '{\"name\": \"test\"}'` to test POST endpoints. For routes requiring authentication, include appropriate headers. If a test fails, check the backend console output for stack traces or error messages. Maintain a list of critical routes and test them as part of a deployment checklist.",
+              "summary": "Query key API routes to confirm full backend functionality."
+            }
+          ]
+        },
+        {
+          "label": "Service Monitoring",
+          "summary": "Track performance and diagnose operational issues.",
+          "leaves": [
+            {
+              "label": "Analyze Performance Logs",
+              "content": "Monitor `/tmp/jehuty_response_times.log` (or your configured log location) to track API response times and identify bottlenecks. This log typically includes timestamps, endpoint, duration, and status code. Use `tail -f /tmp/jehuty_response_times.log` to watch in real-time. Look for outliers: responses taking 5-10 seconds or longer indicate slow queries or database locks. Aggregate logs with `awk '{print $3}' /tmp/jehuty_response_times.log | sort | uniq -c` to find the slowest endpoints. High response times often point to: (1) slow database queries, (2) external API calls, (3) CPU saturation. Correlate with process resource usage to distinguish between CPU and I/O bottlenecks. For production-like performance testing, use tools like Apache Bench or wrk to simulate load and measure sustained throughput. Document baseline response times (e.g., /health should respond in <10ms) and alert if they degrade.",
+              "summary": "Review performance log to identify slow endpoints and bottlenecks."
+            },
+            {
+              "label": "Monitor Error Logs and Exceptions",
+              "content": "Watch the backend console or log file for ERROR, WARNING, and exception messages. In development, the uvicorn console prints all output directly. Errors typically include a traceback showing the file, line, and function where the error occurred. Common errors: (1) \"ModuleNotFoundError\" \u2014 missing dependency, (2) \"ConnectionError\" \u2014 database unreachable, (3) \"ValueError\" \u2014 invalid input. When an error appears, note the timestamp and try to reproduce it. If the error is in a specific route, query that route again and confirm the error repeats or is intermittent. Log aggregation tools (like ELK or Splunk) can help centralize logs if running multiple instances. For production, set up alerting on ERROR-level messages so you're notified immediately of issues. Always fix errors that appear in logs; they indicate broken functionality that will affect users.",
+              "summary": "Check logs for ERROR, WARNING, and exception messages."
+            },
+            {
+              "label": "Monitor WebSocket Connections",
+              "content": "If real-time updates use WebSockets, monitor active connections with netstat or ss. For example, `ss -an | grep 8000` shows all connections to port 8000. WebSocket connections appear as ESTABLISHED with a long-lived TCP connection. Count active connections: `ss -an | grep 8000 | grep ESTABLISHED | wc -l`. A sudden spike may indicate a client is opening many connections (potential bug). A gradual increase without decrease may indicate connections aren't being properly closed on disconnect (memory leak). Use browser dev tools (Network tab) to inspect WebSocket frames for errors. If WebSocket latency is high, the backend may be overwhelmed; check CPU/memory usage. Document expected connection counts during normal operation (e.g., 2-5 for a single-user app) and investigate deviations. Close abandoned connections explicitly in the code to prevent resource leaks.",
+              "summary": "Track active WebSocket connections and watch for leaks or errors."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Configuration & Environment",
+      "summary": "Manage environment variables and service configuration.",
+      "tasks": [
+        {
+          "label": "Environment Setup",
+          "summary": "Configure runtime variables and initialize application settings.",
+          "leaves": [
+            {
+              "label": "Create and Configure .env File",
+              "content": "Create a `.env` file in the backend directory (or root, depending on your setup) with key-value pairs like `DATABASE_URL=sqlite:///./jehuty.db` and `API_PORT=8000`. Copy the template `.env.example` if provided: `cp .env.example .env`, then edit as needed. The `.env` file is environment-specific and should NOT be committed to git\u2014add it to `.gitignore`. Each developer and each environment (dev, staging, prod) has its own `.env` with appropriate values. For local development, use minimal configuration; for production, use secure values (strong secrets, correct database URLs, etc.). The backend loads `.env` on startup using a library like `python-dotenv`. Verify the correct `.env` is loaded by checking the application's startup logs or a debug endpoint. If the application doesn't read your changes, restart the backend\u2014environment variables are typically loaded once at startup.",
+              "summary": "Create .env file with key-value configuration and don't commit it."
+            },
+            {
+              "label": "Set Development vs. Production Configuration",
+              "content": "Use environment variables to switch between development and production modes. For example, set `ENV=development` or `ENV=production`, then code reads this to change behavior: development uses `--reload` in uvicorn, verbose logging, and sometimes mock data; production uses optimized settings, security headers, and real database. Database URLs differ: development might use `sqlite:///jehuty.db` (local file), while production uses a remote PostgreSQL instance. API keys and secrets should be strong in production (use a secrets manager) and can be simple placeholders in development. Logging levels differ: development logs DEBUG and above, production logs WARNING and above. Disable debugging features in production (`DEBUG=False`). Use environment variables sparingly and document all required variables in `.env.example` so new developers know what to set. For Jehuty (a single-user app), you may not need separate configs\u2014one `.env` for your local development may suffice.",
+              "summary": "Use ENV variable to switch configs between development and production."
+            },
+            {
+              "label": "Install and Verify Dependencies",
+              "content": "After creating or updating `.env`, ensure all required packages are installed. For backend: `cd backend && source venv/bin/activate && pip install -r requirements.txt`. For frontend: `cd frontend && npm install`. These commands read the dependency manifest (requirements.txt or package.json) and install all packages into the virtual environment or node_modules. If a dependency fails to install, check: (1) Internet connectivity, (2) Python/Node version compatibility, (3) Missing system libraries (e.g., gcc for C extensions). After installing, verify imports work: `python -c 'import fastapi'` (backend) or `npm list fastapi` (frontend). If a required package is missing from the manifest, add it manually: `pip install <package>` then update requirements.txt with `pip freeze > requirements.txt`. Commit dependency changes so other developers get the same versions. Periodically audit dependencies for security vulnerabilities: `pip audit` (backend) or `npm audit` (frontend).",
+              "summary": "Install dependencies from requirements.txt and package.json."
+            }
+          ]
+        },
+        {
+          "label": "Service Parameters",
+          "summary": "Configure backend and frontend runtime parameters.",
+          "leaves": [
+            {
+              "label": "Configure uvicorn Backend Parameters",
+              "content": "Customize backend behavior via uvicorn command-line flags. Key flags: `--host` (bind address, default 0.0.0.0), `--port` (port number, default 8000), `--reload` (auto-restart on code changes, for development), `--workers` (number of worker processes for production, default 1), `--log-level` (DEBUG, INFO, WARNING, ERROR). For development, use `--reload --log-level DEBUG`. For production, use `--workers 4 --log-level WARNING` (adjust workers based on CPU cores). Use `--ssl-keyfile` and `--ssl-certfile` to enable HTTPS. Set `--proxy-headers` to trust proxy headers if behind a reverse proxy. Document these settings in a startup script or Docker entrypoint so they're reproducible. Test each parameter change: restart the backend and verify behavior. For long-term deployments, consider using Gunicorn (production WSGI server) instead of uvicorn, which is optimized for development.",
+              "summary": "Set host, port, log-level, workers, and reload flags for uvicorn."
+            },
+            {
+              "label": "Configure Frontend Build and Dev Server",
+              "content": "Frontend configuration lives in `vite.config.ts` (or `webpack.config.js` if using webpack). Key Vite settings: `base` (URL prefix for assets, important if served from a subdirectory), `server.port` (dev server port, default 5173), `server.proxy` (API proxying to avoid CORS issues). Example proxy config: `server: { proxy: { '/api': { target: 'http://localhost:8000', changeOrigin: true } } }` allows the frontend to call `http://localhost:3000/api/...` which is forwarded to the backend. For production builds, optimize with minification, code splitting, and source map generation. Use `npm run build` to build and `npm run preview` to preview the production build locally. Verify the production build works before deployment: `npm run build && npm run preview`. For custom build outputs (e.g., serving from a subdirectory), update the `base` in Vite config and rebuild. Document all frontend config changes and test them in both dev and production builds.",
+              "summary": "Set base URL, proxy, port, and build options in vite.config.ts."
+            },
+            {
+              "label": "Configure Database Connection",
+              "content": "Database connection is typically configured via environment variable `DATABASE_URL`. For SQLite: `DATABASE_URL=sqlite:///./jehuty.db` (relative path, created in current directory). For PostgreSQL: `DATABASE_URL=postgresql://user:password@host:5432/dbname`. The backend reads this at startup and creates a connection pool. Verify the database is accessible: `python -c \"from app.database import engine; engine.connect()\"` (adjust for your code). If connection fails, check: (1) Database server is running, (2) Credentials are correct, (3) Network is reachable. For SQLite, ensure the directory is writable. For remote databases, test connectivity with `psql` (PostgreSQL) or `sqlite3` (SQLite). Store sensitive credentials (username/password) in `.env`, never in code. For production, use a strong password and network security (firewall rules, VPN). Document the expected schema; ensure migrations are run: `alembic upgrade head` (if using Alembic). Test read/write operations after connecting to confirm the database is functional.",
+              "summary": "Set DATABASE_URL in .env and verify connection at startup."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Troubleshooting & Recovery",
+      "summary": "Diagnose and resolve deployment-related problems.",
+      "tasks": [
+        {
+          "label": "Port and Process Issues",
+          "summary": "Resolve port conflicts and manage stale processes.",
+          "leaves": [
+            {
+              "label": "Diagnose and Resolve Port Conflicts",
+              "content": "If starting the backend fails with \"Address already in use\", port 8000 (or your configured port) is occupied. Identify the process: `lsof -i :8000` (Mac/Linux) or `netstat -ano | findstr :8000` (Windows). The output shows the process ID (PID) and command. Determine if the process is your old backend that didn't shut down cleanly, or an unrelated service. If it's your backend, kill it with `kill -9 <PID>`. If it's an unrelated service, either: (1) Stop that service if you don't need it, (2) Run your backend on a different port with `--port 8001`. Wait 5-10 seconds for the port to fully release (TIME_WAIT state), then retry. Use `lsof -i :8000` again to verify the port is free before restarting. To prevent this issue, gracefully stop the backend with Ctrl+C and avoid force-killing. For production, consider running multiple instances on different ports behind a load balancer.",
+              "summary": "Use lsof or netstat to find and kill process holding port 8000."
+            },
+            {
+              "label": "Clean Up Stale Processes",
+              "content": "Stale processes occur when the backend doesn't shut down cleanly (e.g., power loss, force-kill, or crash). Find them with `pgrep -a uvicorn` or `pgrep -a python`. If you see multiple uvicorn processes, they're stale\u2014kill all but the one you're about to start: `pkill -f 'uvicorn app.main'` (be specific to avoid killing other Python processes). After killing, verify they're gone: `pgrep -a uvicorn` should return nothing. Only then start a fresh backend. To prevent stales, shut down gracefully with Ctrl+C. If stale processes keep accumulating, investigate why the backend doesn't exit cleanly: check for background threads, async tasks, or signal handlers that ignore termination. For long-running deployments, use systemd or a process manager (supervisord, systemctl) to auto-restart crashed services and clean up stales.",
+              "summary": "Use pkill or kill to remove stale background process instances."
+            },
+            {
+              "label": "Handle Exit Code 144 and Restart Failures",
+              "content": "Exit code 144 (or \"pkill killed its own process tree\") occurs when using `pkill` in a shell script followed by immediate restart. The kill command's process tree accidentally terminates the parent shell or subsequent commands. Solution: Separate kill and start into independent commands, avoid `pkill` in scripts, and use explicit `kill -9 <PID>` or the API `/admin/restart` endpoint instead. Example: Don't do `pkill -f uvicorn && uvicorn ...`; instead, do these in separate commands: `kill -9 $(pgrep -f uvicorn)` then wait a moment, then `uvicorn ...`. Or better, use the API: `curl -X POST http://localhost:8000/admin/restart`. If you encounter exit code 144, it means a critical service exited unexpectedly\u2014check the parent process logs and consider switching to a dedicated process manager.",
+              "summary": "Avoid pkill in scripts; use kill -9 or /admin/restart endpoint instead."
+            }
+          ]
+        },
+        {
+          "label": "Build and Runtime Errors",
+          "summary": "Identify and fix compilation and execution failures.",
+          "leaves": [
+            {
+              "label": "Detect and Fix Stale Frontend Builds",
+              "content": "Symptom: Code changes aren't visible after `npm run build` and browser refresh. The backend serves the old frontend from `frontend/dist/`. Cause: The dist/ folder is out of sync with source files. Fix: (1) `cd frontend && rm -rf dist` to delete stale output. (2) `npm run build` to recompile from fresh source. (3) Wait for the build to complete (look for \"build complete\" message). (4) Refresh the browser, checking Network tab to confirm new assets are fetched (not cached). If the UI still shows old code, clear browser cache: Ctrl+Shift+Delete (Chrome) or Cmd+Shift+Delete (Safari), then refresh. For CI/CD pipelines, ensure build always runs before deployment: `npm ci && npm run build` (npm ci is safer than npm install in automated environments). Document the fact that the backend serves static dist/\u2014new developers often assume the backend auto-rebuilds frontend.",
+              "summary": "Delete dist/ and rebuild frontend if UI changes don't appear."
+            },
+            {
+              "label": "Debug Build Errors and Dependency Issues",
+              "content": "If `npm run build` fails with error messages, check for: (1) Missing dependencies \u2014 run `npm install` then retry. (2) TypeScript errors \u2014 check `npm run type-check` for type issues. (3) Syntax errors \u2014 check for invalid JavaScript or JSX. (4) Missing imports \u2014 verify all imports reference correct paths and exported names. Run `npm run build` again to see full error output; stack traces point to the failing file and line. For backend: if `uvicorn` fails to start, check Python version (`python3 --version` should be 3.11+), verify venv is activated, and ensure all packages are installed (`pip list | grep fastapi`). Run `python -c 'import app.main'` to check for import errors. If a specific module is missing, install it: `pip install <module>` and update requirements.txt. Add missing dependencies to source control so other developers have them. For both frontend and backend, commit dependency files (package.json, requirements.txt) so builds are reproducible.",
+              "summary": "Run npm install or pip install, check for syntax/type errors, rebuild."
+            },
+            {
+              "label": "Troubleshoot Runtime Exceptions and Crashes",
+              "content": "When the backend crashes or the frontend goes blank, check: (1) Console output \u2014 uvicorn prints exceptions to the terminal. (2) Browser dev tools Console tab \u2014 JavaScript errors prevent the UI from rendering. (3) Network tab \u2014 failed API calls (500 errors) indicate backend problems. For backend exceptions, the console shows a stack trace with the file and line number. Common causes: (1) Database connection error \u2014 check DATABASE_URL and that the database server is running. (2) Missing environment variable \u2014 check .env is loaded and has all required keys. (3) Invalid request data \u2014 check the request payload matches the API schema. (4) Unhandled exception in user code \u2014 fix the bug and restart. For frontend errors, check Console and Network tabs. A blank screen often means a failed API call or missing data. Add defensive error handling: check if API responses are valid before using them. For production debugging, enable verbose logging: set `--log-level DEBUG` on backend, use `console.log` in frontend, and capture logs for analysis.",
+              "summary": "Check console output, browser dev tools, and stack traces for root cause."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

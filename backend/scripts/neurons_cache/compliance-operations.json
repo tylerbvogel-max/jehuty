@@ -1,0 +1,249 @@
+{
+  "domain": "Operations Compliance",
+  "skillsets": [
+    {
+      "label": "Production Readiness & Setup",
+      "summary": "Verify all prerequisites and work environment before starting any production operation.",
+      "tasks": [
+        {
+          "label": "Work Instruction and Equipment Verification",
+          "summary": "Ensure correct documentation and equipment setup before operations begin.",
+          "leaves": [
+            {
+              "label": "Obtain Current Work Instructions at Workstation",
+              "summary": "Verify current revision work instructions are available and match your work order.",
+              "content": "Before touching any raw material or equipment, verify that you have the CURRENT REVISION of the work instructions physically present at the workstation. Cross-check the revision number against the part number and operation sequence in your work order or routing card. Never assume yesterday's instructions are still valid\u2014always check for ECNs (engineering change notices) or routing updates. If the latest revision is not available, stop and notify Manufacturing Planning immediately. Document which revision you used by signing the routing card with the revision date. This prevents costly rework when undocumented procedure changes have been issued."
+            },
+            {
+              "label": "Verify Machine/Equipment Setup and Calibration",
+              "summary": "Check machine setup, calibration status, and perform first-article verification.",
+              "content": "Inspect the machine or equipment you're about to use for correct setup: verify the program revision (if CNC), confirm tool offsets are entered correctly, check fixture mounting and security, and inspect the machine environment (cleanliness, thermal stabilization if required). For measured characteristics, confirm that all calibrated tooling used for setup has valid calibration stickers with due dates in the future. If any equipment is out of calibration or shows signs of damage, tag it out of service immediately and alert your supervisor. Test run on scrap or a first article to verify setup before processing production material."
+            }
+          ]
+        },
+        {
+          "label": "Material Verification and Lot Control",
+          "summary": "Confirm material identity and establish complete traceability documentation.",
+          "leaves": [
+            {
+              "label": "Verify Raw Material Specification and Condition",
+              "summary": "Inspect material type, lot number, dimensions, and condition against work order.",
+              "content": "Physically inspect the raw material against your work order specification: match the material type (alloy, grade, thickness), verify the heat lot or batch number on the material itself or on the receiving paperwork, check that dimensions fall within drawing tolerances, and inspect for visible defects (cracks, corrosion, contamination, previous damage). Do NOT assume material is correct based on storage location alone. If material does not match the work order or shows damage, immediately segregate it with a red tag and notify your supervisor and the storekeeper. Attach the material certification to your routing card so traceability is documented from receipt through final delivery."
+            },
+            {
+              "label": "Establish Material Traceability from Raw to Finished Product",
+              "summary": "Assign lot/serial ID and document the chain of processing through each operation.",
+              "content": "Assign a lot number or serial number to the material being processed per procedure. Link this identification to your work order number and the raw material heat lot on your routing card or traveler document. As the material flows through each operation, the same lot/serial ID stays with it so that if a defect is discovered later, you can trace back through every process parameter and operator involved. Create a 'traceability chain' entry: note the operator, date, machine, and key parameters at each operation. When inspection occurs, the inspector signs off with their ID. This creates an auditable record that proves what happened to the material if customer questions arise or if a defect investigation is needed."
+            }
+          ]
+        },
+        {
+          "label": "Operator and Tooling Readiness",
+          "summary": "Ensure personnel and tools are qualified for the operation.",
+          "leaves": [
+            {
+              "label": "Confirm Operator Qualification Status",
+              "summary": "Verify training records show current qualification for the specific operation or process.",
+              "content": "Before beginning work, verify that your training records show qualification for this specific operation. If this is a 'special process' (welding, soldering, heat treat, NDT, composites processing), you must have active certification visible in the training records\u2014NAS 410 for NDT, AWS D1.1 for welding, IPC-A-610 for soldering, etc. General operators need blueprint reading and general manufacturing skills; special process operators need formal certification. If your certification is expired or missing, do not start work\u2014request retraining. Document which operator performed the work by signing the routing card at the operation step. This proves that a qualified person did the work and is critical if a defect surfaces and questions arise about whether personnel were qualified."
+            },
+            {
+              "label": "Verify Tooling Qualifications and Calibration",
+              "summary": "Check fixture correctness, tool condition, and calibration status before use.",
+              "content": "Inspect all tooling and fixtures you'll use: ensure the fixture is the correct one for this part number and operation, confirm all moving parts work smoothly, verify that any precision surfaces are clean and undamaged. For cutting tools, confirm they are the correct size per the work instruction and inspect for wear or chipping\u2014dull or damaged tools produce poor surface finish and dimensional errors. For all measurement or setup tools, verify that calibration stickers show a date in the future (not expired). If any tool is damaged, dull, or out of calibration, place it in the tool crib for rework/recalibration and select a replacement. Document the tooling used on the routing card so traceability is complete if a tool defect caused a scrap part."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "In-Process Compliance & Control",
+      "summary": "Execute production while maintaining compliance documentation, monitoring, and controls.",
+      "tasks": [
+        {
+          "label": "Process Parameter Monitoring",
+          "summary": "Track critical parameters and perform inspections at specified intervals.",
+          "leaves": [
+            {
+              "label": "Monitor Process Parameters Within Specified Limits",
+              "summary": "Continuously observe that speeds, temperatures, pressures, and times stay within limits.",
+              "content": "As you execute the operation, continuously observe that all critical parameters stay within the specified range: cutting speeds and feeds (don't override the program; run at work instruction values), coolant flow and temperature, part temperature, pressure settings, time or cycles. If your operation involves Statistical Process Control (SPC), collect the required samples at the specified frequency and record them on the SPC chart or data form. If you observe a parameter drifting toward a limit, adjust it immediately\u2014do not wait for an out-of-limit condition to occur. If a parameter goes out of limits, STOP immediately, mark the parts processed since the last good condition, and notify your supervisor and QA. Never attempt to 'run out' a bad condition."
+            },
+            {
+              "label": "Perform In-Process Inspections at Specified Frequencies",
+              "summary": "Stop at scheduled inspection points and document results before continuing production.",
+              "content": "Your control plan or work instruction specifies when inspections must occur\u2014typically first article, then periodic sampling. At each inspection point, stop production, retrieve the part(s) to inspect, and either measure them yourself (if trained as an inspector) or hand off to QA. Document the inspection results\u2014date, inspector ID, measurements taken, and accept/reject decision\u2014on your routing card or inspection traveler. If results are ACCEPT, resume production. If REJECT, mark all parts back to the last accepted inspection, segregate them with a red tag, and stop\u2014do not continue processing parts that are likely nonconforming. This disciplined approach catches defects early when rework is possible, rather than discovering problems after 50 parts are bad."
+            }
+          ]
+        },
+        {
+          "label": "FOD and Tool Control During Execution",
+          "summary": "Prevent foreign object debris and maintain tool accountability throughout production.",
+          "leaves": [
+            {
+              "label": "Implement FOD Prevention Measures During Execution",
+              "summary": "Keep workspace clean, account for all tools and consumables, and perform final FOD checks.",
+              "content": "Keep your workstation clean throughout the operation: sweep or wipe away chips and debris frequently, use a FOD container at your bench for all metal shavings and scrap pieces, and account for all consumables used. Cover any open holes or cavities in the part with tape or plugs while you're not actively working in them\u2014this prevents nuts, bolts, or small tools from falling into hidden areas. Secure personal items: no loose pens in shirt pockets, no jewelry dangling, no loose coins or keys. At the end of your operation, perform a final FOD walkdown of the part\u2014shake test for loose fasteners, visual inspection of cavities, and borescope check if the design calls for it. Document any FOD issues found and resolved. If you discover FOD that you didn't create, report it immediately with photos and a full description of where it was and how it was discovered\u2014this data feeds the FOD incident investigation system."
+            },
+            {
+              "label": "Execute Tool Control Inventory and Accountability",
+              "summary": "Count tools at start and end of shift; immediately report and account for any losses.",
+              "content": "At the start of your shift, take a full inventory of all tools assigned to you or available at your workstation. You can use a shadow board, a foam kit, or a written checklist. Before you start production, count and verify: every slot is filled, every tool is present, nothing is missing or damaged. As you work, if you damage a tool, immediately mark it for the tool crib and select a replacement. At the end of your shift, repeat the inventory\u2014count every tool back in. If something is missing, you must search thoroughly and document what happened. Do NOT leave your station with unaccounted tools. If a tool is missing and cannot be found, prepare a tool loss report with the part number, description, and last known location\u2014this goes to your supervisor and the tool crib coordinator. Missing tools are a serious FOD risk if they ended up in a part or were shipped with a product."
+            }
+          ]
+        },
+        {
+          "label": "Deviation and Nonconformance Response",
+          "summary": "Respond immediately when process deviations or defects are discovered.",
+          "leaves": [
+            {
+              "label": "Document and Escalate Process Deviations Immediately",
+              "summary": "When you notice a defect or deviation, immediately stop, segregate parts, and notify QA.",
+              "content": "If at any point during production you observe something unusual or incorrect\u2014a parameter out of range, an unexpected part dimension, a quality concern, visible damage, or equipment malfunction\u2014STOP work immediately. Do NOT continue processing. Here's what you do: (1) Segregate the affected part(s) with a red tag and write 'HOLD FOR INSPECTION' on the tag. (2) Document what you observed on the routing card or in a deviation log: what was wrong, when you noticed it, which parts are affected. (3) Notify your supervisor verbally and in writing. (4) Notify QA\u2014they will initiate a formal investigation to determine if all parts since the last good condition are affected, or if it's isolated. (5) Mark on the routing card: 'STOP at Operation XX\u2014see attached deviation log.' This creates a paper trail that proves you exercised quality discipline and discovered the issue, rather than it being found by a customer. Never try to 'hide' a deviation or fix it informally\u2014formal documentation and investigation are required."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Material Preservation & Handling",
+      "summary": "Protect product integrity through all production and shipment stages.",
+      "tasks": [
+        {
+          "label": "Material-Type Specific Preservation",
+          "summary": "Apply correct protective handling based on material composition.",
+          "leaves": [
+            {
+              "label": "Implement Material-Specific Preservation Measures",
+              "summary": "Apply material-specific protective handling based on corrosion, contamination, and moisture risks.",
+              "content": "Different materials require different protection strategies: Aluminum alloys corrode quickly if moisture touches bare metal, so use protective film, kraft paper, or VCI (Volatile Corrosion Inhibitor) paper during and after machining, and store in low-humidity areas. Titanium is contaminated by iron particles (will cause brittle failure), so use dedicated tooling, wipe away iron fines immediately, and never use chlorinated solvents. Bare steel rusts if exposed to humidity, so wrap in oil-impregnated paper or VCI paper and maintain low humidity during storage. Composites absorb moisture (degrading strength) and can delaminate with impact, so store in sealed bags with desiccant packets and use padded storage. Electronics are damaged by electrostatic discharge, so use conductive wrist straps at ESD-protected workstations and place parts in anti-static bags during handling. Adhesives and sealants have shelf-life limits, so follow FIFO usage, store at correct temperature (many require freezer storage), and track out-time. Document what preservation method you used on the routing card so the next person knows how to handle the part."
+            },
+            {
+              "label": "Control Shelf Life, Out-Time, and Consumable Expiration",
+              "summary": "Use FIFO, verify expiration dates, and respect out-time limits for all consumables.",
+              "content": "Many aerospace materials and consumables have expiration dates or out-time limits that MUST be respected: Adhesives typically expire 6-12 months from manufacture and must be stored frozen until use. Once thawed and opened, they have an 'out-time'\u2014usually 8-16 hours at room temperature before they become unusable. Before opening a fresh container, check the date on the label; if expired, segregate it for disposal. Sealants have similar expiration and out-time limits. Prepreg (pre-impregnated composite material) expires 6 months from manufacture and loses resin content if stored above temperature; it must be used FIFO. At the start of your shift, rotate stock using FIFO: put older material in the front of the shelf, newer material in the back. Before using any consumable, verify the date is in the future. If you open a material and don't use all of it, note the time opened and reclose it according to procedure. If you approach the out-time limit before finishing a batch, stop and use fresh material rather than risk marginal cures. Document the date opened and date used on the batch so traceability is clear."
+            }
+          ]
+        },
+        {
+          "label": "Packaging and Shipment Compliance",
+          "summary": "Prepare products for delivery according to all contractual and regulatory requirements.",
+          "leaves": [
+            {
+              "label": "Prepare Shipping Packaging per Requirements",
+              "summary": "Pack per customer requirements with appropriate cushioning, barriers, and markings.",
+              "content": "Before packaging for shipment, verify the customer's packaging requirements in the contract or purchase order\u2014they take absolute precedence over any default procedure. Inspect the part one final time for defects or damage; if questionable, hold it for QA inspection. Use the correct packaging material for the expected transit environment: if the shipment will experience rough handling or long distances, use generous cushioning (foam, bubble wrap, or padded edge protectors). Use barrier material appropriate to the material type (VCI paper for steel, silica gel packets for moisture-sensitive items, ESD bags for electronics). Place the part securely in the box so it cannot shift or impact during transit. Apply all required markings to the OUTSIDE of the box: customer part number and serial number, 'FRAGILE' or 'HANDLE WITH CARE' labels if applicable, 'UP' arrows for orientation-sensitive parts, and any ITAR or export control markings. Do NOT mark ITAR data directly on commercial packaging\u2014use inner labels only. If the contract specifies 'heat shrink' instead of boxes, or 'returnable dunnage' instead of foam, follow that requirement exactly. Seal the box securely and apply the shipping label. Document the final packaging method and seal date on the shipment record."
+            },
+            {
+              "label": "Apply ITAR and UID Markings When Required",
+              "summary": "Apply ITAR notices and DoD UID markings per contract requirements to all outer packaging.",
+              "content": "If the contract is subject to International Traffic in Arms Regulations (ITAR), all outer packaging must be marked with the ITAR notice: 'ITAR Controlled\u2014Item subject to ITAR EAR99' or the specific ITAR category. The marking goes on the OUTSIDE of the shipping box in a visible location. If the customer is not a U.S. person or the shipment is international, ITAR controls are particularly strict\u2014consult with Audit Compliance if you have any doubt. For DoD contracts requiring Unique Item Identification (UID), apply the UID marking per MIL-STD-130\u2014typically a barcode or data matrix code with serialization\u2014to the part and also to the shipping box. The UID allows traceability throughout the product's service life. If UID is required but the part is too small or sensitive to mark directly, the marking goes on the container instead. Never apply UID or ITAR markings without explicit authorization\u2014consult Manufacturing Planning or Audit Compliance. Ensure all markings are durable and will survive the shipping environment (not smudged by water, not peeled off by rough handling). Document which UID/ITAR markings were applied to support traceability."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Nonconformance Management",
+      "summary": "Handle product discrepancies and determine proper disposition according to contractual and regulatory requirements.",
+      "tasks": [
+        {
+          "label": "Nonconformance Identification and Segregation",
+          "summary": "Detect discrepancies and immediately isolate defective product.",
+          "leaves": [
+            {
+              "label": "Recognize Nonconforming Conditions",
+              "summary": "Recognize any deviation from drawing or specification as a potential nonconformance.",
+              "content": "A nonconformance is any product characteristic that does NOT meet drawing or specification requirements. Examples include: dimension out of tolerance (measured as 1.003\" when drawing says 1.000\u00b1.005\"), surface finish too rough, color/coating not matching spec, missing or incorrect operation, damage not authorized by drawing, material wrong or unverified, or process not followed as documented. As an operator, you may discover nonconformance during in-process inspection, assembly, testing, or final inspection. If you suspect something is wrong, STOP and initiate an investigation. Don't guess whether it's 'close enough'\u2014let QA measure and decide. Common triggers: visual inspection reveals a dent or scratch that wasn't authorized, a dimension you measure is clearly out of spec, a part feels wrong (rough surface when it should be smooth), or an operation step was accidentally skipped. When in doubt, segregate and ask QA."
+            },
+            {
+              "label": "Segregate and Document Nonconforming Product Immediately",
+              "summary": "Immediately segregate the part, attach a red tag, notify QA, and initiate an NCR.",
+              "content": "The moment you identify a potential nonconformance: (1) Remove the part from the production line and place it in a clearly marked 'HOLD' or 'SCRAP' area (usually a red bin or designated table). (2) Attach a RED TAG to the part with your name, date, operation number, part number, and a brief description of what's wrong. (3) Do NOT attempt to hide the defect or move it elsewhere to finish processing. (4) Notify your supervisor and QA immediately\u2014verbally and in writing. (5) QA will initiate a Nonconformance Report (NCR) with a unique NCR number. Attach this NCR number to the red tag and document it on the routing card. (6) Keep the part in the hold area\u2014do not ship, scrap, or rework it until an NCR disposition is approved. The NCR will document: which characteristic is nonconforming, how much product is affected, whether it's isolated or systemic, and recommended disposition (scrap, rework, use-as-is, or repair). By segregating immediately and creating an NCR, you create a formal record that proves the defect was caught and managed properly\u2014critical if the product was shipped before discovery."
+            }
+          ]
+        },
+        {
+          "label": "Disposition and Material Review Board Process",
+          "summary": "Determine the proper path forward for nonconforming product.",
+          "leaves": [
+            {
+              "label": "Evaluate and Execute Disposition Options",
+              "summary": "Support QA and engineering in selecting scrap, rework, repair, use-as-is, or return to supplier.",
+              "content": "Once an NCR is initiated, QA and Manufacturing Planning determine which of five dispositions applies: (1) SCRAP\u2014The part is destroyed and not usable. This is the safest option if safety is at risk or if rework is impossible. Scrap requires QA sign-off. (2) REWORK\u2014The part can be brought to full conformance using an approved rework procedure. Example: a dimension is undersized, but material can be added back, OR a surface is scratched but can be sanded and re-finished. Manufacturing Planning develops a rework plan, QA verifies it works, and the part re-enters production. (3) REPAIR\u2014The part is brought to usable condition but NOT fully to drawing spec. Example: a surface has a dent but is ground smooth and sealed with epoxy. Repair ALWAYS requires Engineering justification and Customer approval because the customer must accept a sub-spec part. (4) USE-AS-IS\u2014The part is accepted as-is without correction. This applies when the nonconformance is minor or when analysis proves it doesn't affect function. Use-as-is requires Engineering analysis and Customer approval. (5) RETURN TO SUPPLIER\u2014The nonconformance is in incoming material. Purchasing works with the supplier on corrective action. Your role: document the nonconformance clearly, provide manufacturing data, and support the engineering analysis. Don't try to 'fix' a nonconformance on your own\u2014let QA and engineering decide."
+            },
+            {
+              "label": "Execute Material Review Board (MRB) Process for Complex Dispositions",
+              "summary": "Participate in MRB by providing operator insight; implement the approved disposition decision.",
+              "content": "When a nonconformance requires use-as-is or repair disposition, a Material Review Board (MRB) meeting is held with required participants: Engineering representative (required), QA representative (required), Manufacturing Planning representative, and Customer representative (required if the contract specifies customer approval of nonconforming product). As an operator, you may be asked to attend the MRB to describe how the nonconformance occurred and answer questions about the process. You're not making the decision, but your technical input helps. The MRB evaluates: Is the nonconformance truly isolated, or does it indicate a systemic process issue? Does accepting the part create a safety risk? What's the cost of scrap vs. rework vs. use-as-is? The MRB then votes and documents the decision in the NCR: either everyone agrees on a disposition, or if disagreement exists, the highest authority makes the final call. The MRB decision is final and legally binding if the customer approves. Once approved, the nonconforming part is either reworked per the approved plan, shipped as approved, or scrapped. Update the routing card and your work history with the MRB decision so traceability is complete."
+            }
+          ]
+        },
+        {
+          "label": "Customer Notification and Compliance",
+          "summary": "Notify customers when contractually or legally required.",
+          "leaves": [
+            {
+              "label": "Support Customer Notification Decisions and Execution",
+              "summary": "Support QA and Contracts in determining and executing customer notification when required.",
+              "content": "Customer notification is REQUIRED in these situations: (1) Nonconforming product has already been SHIPPED to the customer (discovery is after shipment)\u2014they must be informed immediately so they can take protective action. (2) The contract contains a DFARS flow-down (e.g., DFARS 252.246-7007 on counterfeit parts) that mandates disclosure of nonconformance. (3) The nonconforming characteristic is SAFETY-CRITICAL\u2014e.g., a fastener hole position is off, a weld has a defect, or a structural adhesive joint is weak. Safety nonconformances ALWAYS get customer notification. (4) Use-as-is or repair disposition is approved but the nonconforming characteristic is on a customer-controlled or regulated characteristic\u2014customer approval is already part of the MRB, so notification is built in. (5) A recurring nonconformance pattern emerges (same defect on 3+ parts)\u2014customer may need to know for their supply chain planning. Your role: You don't make the notification decision, but you support it by providing clear, factual documentation of what went wrong, when it was discovered, how many parts are affected, and what action was taken. QA and Contracts will handle the actual notification message and timing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Regulatory & Calibration Management",
+      "summary": "Maintain regulatory compliance, measurement system integrity, and training documentation.",
+      "tasks": [
+        {
+          "label": "Calibration and Measurement Control",
+          "summary": "Ensure all measurement tools and equipment are within tolerance and calibrated.",
+          "leaves": [
+            {
+              "label": "Track Calibration Status and Intervals",
+              "summary": "Verify valid calibration stickers before using any measurement or setup tool.",
+              "content": "Every measuring tool and piece of equipment used to verify product conformance must be calibrated at specified intervals against a traceable standard. Before using any tool for measurement or setup, check that it has a valid calibration sticker or label visible and that the DUE DATE is IN THE FUTURE (not expired). Typical calibration intervals are: Micrometers\u20146 months; Calipers\u20146 months; Hardness testers\u201412 months; CMM\u201412 months; Torque wrenches\u20146 months; Pressure gauges\u201412 months; Thermocouples\u2014per AMS 2750 spec (typically 12-24 months); Surface plates\u201412 months. If you pick up a tool and the calibration sticker shows an expired date, place the tool in the OUT-OF-CALIBRATION bin immediately and select a calibrated replacement. Out-of-calibration tools cannot be used for production or inspection\u2014this is non-negotiable. The tool crib coordinator maintains a master calibration schedule and manages sending tools to the calibration vendor. If a tool is nearing expiration (due date within 2 weeks), alert the tool crib so they can plan for recalibration without causing delays."
+            },
+            {
+              "label": "Respond to Out-of-Calibration Findings",
+              "summary": "Report out-of-calibration findings; support re-measurement of affected parts.",
+              "content": "If equipment or a tool is discovered to be out of calibration AFTER it was used for production or inspection, immediate investigation is required: (1) QA determines the 'lookback period'\u2014all measurements taken with that tool since its last known good calibration. (2) All parts measured with the out-of-calibration tool since that point are flagged for review: were they within spec? Were measurement decisions affected? (3) If parts were ACCEPTED using an out-of-cal tool, they must be re-measured with a calibrated tool to verify acceptability. If a part that was REJECTED is now re-measured and found acceptable with a calibrated tool, it may be reworked and re-inspected. (4) If the out-of-calibration situation caused parts to ship in an unverified state, customer notification may be required. (5) The tool is recalibrated and returned to service only after it's been verified to be within tolerance. (6) Root cause investigation: WHY was the tool not calibrated on time? Was the calibration interval too long? Was the maintenance schedule missed? As an operator, your role is to immediately report if you discover a tool is out of calibration and to support the lookback review by providing inspection records and measurement data."
+            }
+          ]
+        },
+        {
+          "label": "Training Documentation and Qualification Records",
+          "summary": "Maintain evidence of operator and personnel qualifications.",
+          "leaves": [
+            {
+              "label": "Document Personnel Qualifications and Training Records",
+              "summary": "Maintain current training records; document special process certifications with expiration dates.",
+              "content": "Every person working on production must have documented training and qualification records maintained by HR or Training. Your qualification record must show: (1) Initial qualification date\u2014when you first proved you could perform this operation (tested by supervisor or trainer). (2) Operator name and employee ID. (3) Specific operations or processes you're qualified for\u2014e.g., 'CNC Turning Op #5', 'Hand Assembly', 'Welding (AWS D1.1 certified)', 'Soldering (IPC-A-610 certified)'. (4) For special processes, the certification and expiration date. (5) Periodic re-qualification evidence\u2014for special processes, re-cert occurs every 1-3 years depending on the specification. Before you perform ANY special process work, verify that your certification is current (not expired). If you're expired, you cannot work until re-certified. Your supervisor is responsible for tracking and renewing certifications, but YOU are responsible for reporting if your cert is about to expire so the renewal can be scheduled. Document your qualifications clearly on work instructions or the routing card when you sign off an operation\u2014this proves a qualified person did the work."
+            },
+            {
+              "label": "Track Annual Compliance Training (FOD, ITAR, Quality Awareness)",
+              "summary": "Complete annual FOD, ITAR, and quality awareness training; maintain current training records.",
+              "content": "In addition to operation-specific training, you must complete annual refresher training in three compliance areas: (1) FOD AWARENESS\u2014Annually, all production personnel receive training on Foreign Object Debris/Damage prevention, tooling control, and shop floor cleanliness. Training typically covers case studies of FOD incidents, the consequences (aircraft groundings, recalls, safety risks), and your personal responsibility to prevent FOD. Sign the training roster and keep a copy in your personnel file. (2) ITAR AWARENESS\u2014Annually, all personnel who handle ITAR-controlled materials or data must receive training on export control. Training covers: what constitutes 'technical data', ITAR classification levels, who can access controlled information, restrictions on foreign nationals, secure file handling, and mandatory self-disclosure if a violation is suspected. This is legally required compliance training\u2014failure to complete it can result in individual liability. Sign the training record. (3) QUALITY SYSTEMS AWARENESS\u2014Annually or when procedures change, training covers your quality role: how to read and follow work instructions, NCR procedures, your authority to stop work if you find a defect, traceability requirements, and customer complaint handling. Attend the training, pass any assessment, and sign the record. Keep your training records in a secure location so you can demonstrate current compliance if audited."
+            }
+          ]
+        },
+        {
+          "label": "ITAR and Access Control",
+          "summary": "Control access to technical data and ITAR-controlled materials.",
+          "leaves": [
+            {
+              "label": "Control ITAR Material, Technical Data, and Marking",
+              "summary": "Mark ITAR data, secure materials, prohibit photography, witness destruction of scrap, restrict visitor access.",
+              "content": "ITAR (International Traffic in Arms Regulations) restricts the export and disclosure of certain technical data and articles. Your responsibilities on the shop floor: (1) ITAR MARKING\u2014All drawings, work instructions, and data containing ITAR-controlled information must be clearly marked with an ITAR notice. If a document is marked, handle it as controlled data\u2014do NOT photograph it, do NOT discuss details with unauthorized persons, and do NOT remove it from the facility. (2) PHYSICAL SECURITY\u2014ITAR-controlled material on the shop floor should be in a designated area if feasible, or at minimum in clear view during work. Do NOT leave ITAR material unattended on a bench where visitors could see it. (3) PHOTOGRAPH RESTRICTION\u2014Do NOT take photographs or videos of ITAR product without explicit written authorization. (4) SCRAP AND WASTE\u2014ITAR material scrap, rejected parts, and failed prototypes must be DESTROYED in a controlled manner. Cut or melt down the material so it cannot be reassembled, and have the destruction WITNESSED by a supervisor or QA person. Document the destruction with date, material description, and witness signature. Do NOT throw ITAR scrap in the general dumpster. (5) VISITOR RESTRICTIONS\u2014If a foreign national or a contractor not cleared for ITAR is visiting, ensure they don't see or handle ITAR product. Your supervisor will coordinate access, but it's your responsibility to be aware of who is in your area and what they can/cannot see."
+            },
+            {
+              "label": "Manage Foreign National Access and Authorization",
+              "summary": "Verify authorization before sharing ITAR data, restrict foreign national access, report suspected violations.",
+              "content": "Foreign nationals (non-U.S. persons) are generally prohibited from accessing ITAR-controlled technical data or material. Exceptions exist if the company has an approved Technology Control Plan (TCP) or the work is not ITAR-classified, but these are rare and highly restricted. Your role: (1) KNOW WHO CAN ACCESS\u2014Your company's ITAR officer maintains a list of authorized personnel by security clearance or passport status. If you're unsure whether someone is authorized to see a specific drawing or component, ASK before showing it. (2) NO INFORMAL DISCUSSION\u2014Even if a visitor or contractor is physically present, do NOT discuss technical details, process parameters, quality issues, or design decisions with them. Casual conversation about 'how we make this' can constitute unauthorized disclosure. (3) DOCUMENT INTERACTIONS\u2014If a foreign national was present during ITAR-controlled work, document who was there, what they saw, and when. This supports compliance if audited. (4) REPORTING\u2014If you suspect that ITAR material or data was disclosed to an unauthorized person, report it immediately to your supervisor and Audit Compliance. Self-disclosure is mandatory and actually reduces penalties\u2014it's better to report a mistake than to have it discovered in an audit. (5) TRAINING\u2014You will receive annual ITAR awareness training covering these rules. If you're unsure about a specific situation, ask before proceeding\u2014erring on the side of caution is the right approach."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

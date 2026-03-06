@@ -1,0 +1,195 @@
+{
+  "domain": "Design & User Experience",
+  "skillsets": [
+    {
+      "label": "User-Centered Design Thinking",
+      "summary": "Map user journeys and validate designs with users before building.",
+      "tasks": [
+        {
+          "label": "User Flow Mapping",
+          "summary": "Create clear mental models of how users navigate through features.",
+          "leaves": [
+            {
+              "label": "Map Before Designing",
+              "content": "Always start with user flows before creating pixels or mockups. Document the journey: What does the user need? What steps do they take? Where might they get confused? Create simple diagrams showing the sequence of screens, decision points, and actions. Include entry points, happy paths, and error states. This flow becomes the blueprint for component architecture and interaction design. Share flows with PM and engineers early to validate feasibility. Iterate on flows based on feedback before committing to visual design. This practice prevents costly rework after implementation begins and ensures alignment across the team.",
+              "summary": "Document user journeys with step-by-step flow diagrams before visual design."
+            },
+            {
+              "label": "Default Question: Does This Delight the User?",
+              "content": "When evaluating any design decision, ask: Can users understand what to do without instructions? Is it intuitive? Can they accomplish their goal efficiently? Design is successful when users intuitively know how to proceed. Use this heuristic to filter out over-complex or unclear interactions. If users need extensive onboarding for a simple task, the design failed. Delight comes from clarity combined with polish\u2014not from complexity. Apply this filter to every screen, button, and flow. When in doubt between two options, choose the one that requires less explanation.",
+              "summary": "Validate every design choice against user understanding and intuitive action."
+            }
+          ]
+        },
+        {
+          "label": "Usability Testing & Validation",
+          "summary": "Test designs with real users and iterate based on observed behavior.",
+          "leaves": [
+            {
+              "label": "Prototype and Watch Users",
+              "content": "Create low-fidelity prototypes (sketches, wireframes, interactive mockups) and observe real users interacting with them. Don't explain the interface\u2014let them discover. Watch where they click, hesitate, or get stuck. Record their questions. Pay attention to moments of confusion. This reveals UX gaps that your expertise might miss. Test with 5-8 users per iteration; patterns emerge quickly. Use tools like Figma prototypes, paper sketches, or interactive mockups depending on fidelity needed. Iterate rapidly based on observations. Users reveal truth; your job is to listen and adapt.",
+              "summary": "Conduct lightweight user testing with prototypes to identify friction points."
+            },
+            {
+              "label": "Accept Feedback and Iterate Fast",
+              "content": "When user feedback strongly contradicts your design vision, that's a red flag worth escalating or investigating. Users vote with their behavior. If multiple users struggle with the same task, the design needs adjustment\u2014not user education. Create feedback loops: Show rough work to PM and engineers regularly. Iterate quickly. Don't attach ego to early designs; they're tools for learning. Document feedback and decisions in design rationales. Build a culture where 'this didn't work with users' is celebrated as learning, not failure. Fast iteration beats perfect first solutions.",
+              "summary": "Prioritize user feedback over design intuition; iterate rapidly based on observed behavior."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Design System Architecture",
+      "summary": "Build reusable components and consistent systems to eliminate reinventing design every iteration.",
+      "tasks": [
+        {
+          "label": "Component Design",
+          "summary": "Create modular, reusable UI components with clear APIs and visual consistency.",
+          "leaves": [
+            {
+              "label": "Build a System, Not Pages",
+              "content": "Design components, not individual pages. Create a library of reusable building blocks: buttons, inputs, cards, modals, forms, navigation patterns. Each component should have clear states (default, hover, active, disabled, error). Document component API: props, variants, usage examples. This approach ensures consistency without manual effort and accelerates feature development. Engineers implement components once; designers compose features from existing blocks. As the system grows, add new components only when you can't compose from existing ones. Maintain a living design system document with all components, their states, and usage guidelines. Review components during design critique to catch inconsistencies early.",
+              "summary": "Create modular components with documented states and clear usage patterns."
+            },
+            {
+              "label": "Design for Feasibility From Day One",
+              "content": "Work closely with engineers during component design. Discuss implementation complexity early. A visually simple component might be technically complex (e.g., virtualized lists, animation performance, accessibility). A seemingly complex visual might be simple to code (e.g., CSS Grid layouts). Include engineers in component design reviews. Ask: Can this be built efficiently? What edge cases matter? What performance constraints exist? Adjust designs based on technical reality. Beautiful design that's impossible to implement serves no one. Similarly, feasible designs that are ugly or confusing fail users. Aim for the intersection: beautiful, intuitive, and buildable.",
+              "summary": "Co-design components with engineers to balance aesthetics with implementation reality."
+            }
+          ]
+        },
+        {
+          "label": "Design Token Management",
+          "summary": "Define and maintain centralized visual tokens for colors, spacing, typography, and rhythm.",
+          "leaves": [
+            {
+              "label": "Create a Design Token System",
+              "content": "Define reusable design tokens: color palette, typography scales, spacing units, border radius, shadows, animations. Use a consistent naming system. Example: colors (primary-50 through primary-900), spacing (space-1 through space-12 in 8px increments), typography (heading-1 through body-small). These tokens ensure consistency across all screens and make system-wide changes simple. If you change a token, the change propagates everywhere. Document token usage and reasoning. Make tokens accessible to developers via code (CSS variables, design tool plugins) and designers (design system UI). Review tokens regularly; remove unused ones, consolidate similar ones. Well-managed tokens prevent the chaos of 47 different shades of blue.",
+              "summary": "Define and document reusable design tokens for consistent visual language."
+            },
+            {
+              "label": "Maintain System Coherence",
+              "content": "Consistency is a foundation for usability and brand recognition. Users learn patterns and expect them everywhere. When interactions behave differently in different places, users get confused. Establish consistency rules: all primary buttons look and behave the same way, form validation messages use the same pattern, error states follow the same visual language. Create a design system checklist for new features: Does this use existing components? Do colors match the palette? Is spacing consistent? Is accessibility considered? Red flag for escalation: brand becoming inconsistent across the product. This signals either poor system adoption or system gaps. Address root cause: retrain team on system usage or add missing components.",
+              "summary": "Enforce consistent application of design tokens and component patterns across features."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Visual & Interactive Design",
+      "summary": "Master color, typography, spacing, and animation to create delightful, intuitive interfaces.",
+      "tasks": [
+        {
+          "label": "Typography, Color & Spacing",
+          "summary": "Apply foundational design principles to establish visual hierarchy and clarity.",
+          "leaves": [
+            {
+              "label": "Sweat the Details: Color, Type, and Spacing Matter",
+              "content": "These three elements define the personality and usability of your product. Color conveys meaning and emotion; choose a palette that reflects brand and provides sufficient contrast. Typography establishes hierarchy; use type scale (e.g., h1, h2, body, caption) consistently. Spacing creates breathing room and guides the eye; use a consistent spacing unit (e.g., 8px base) to create rhythm. Small details accumulate: misaligned text, inconsistent line heights, or jarring color transitions signal low craft. Users subconsciously feel these details. Polish comes from relentless attention to these fundamentals. Use tools like type checkers, color contrast analyzers, and spacing grids. Test real content; headline space often breaks with real-world text. Iterate until spacing feels balanced, colors feel intentional, and type hierarchy is instantly clear.",
+              "summary": "Apply rigorous attention to color, typography, and spacing to establish visual polish and clarity."
+            },
+            {
+              "label": "Visual Hierarchy and Information Architecture",
+              "content": "Use visual weight, size, color, and position to guide users' attention. Important elements should be visually prominent; secondary elements should recede. This hierarchy should align with task priority. If users need to see button A before button B, make A more visually prominent. Use white space to separate concerns. Use color to group related information. Use size to establish importance. Test hierarchy with users: do their eyes go to the right place first? Do they understand what matters? Visual hierarchy should be so clear that the interface nearly explains itself. Avoid decorative elements that compete with meaningful content. Every visual choice should serve a purpose: communicate, organize, or clarify.",
+              "summary": "Use size, color, position, and contrast to guide user attention and reveal information hierarchy."
+            }
+          ]
+        },
+        {
+          "label": "Animation & Motion Design",
+          "summary": "Use animation strategically to communicate, guide attention, and delight without slowing users down.",
+          "leaves": [
+            {
+              "label": "Animation as Communication",
+              "content": "Animation isn't decoration\u2014it's communication. Use it to explain state changes, guide attention, or delight. Examples: A button press that provides visual feedback (scale + fade) tells users the click registered. A list item animating in signals a new item was added. A transition between screens clarifies spatial relationships. But animation can also distract or slow users down. Guidelines: Keep animations short (200-400ms). Only animate when it communicates or guides attention. Avoid animation-heavy UX; save it for moments that matter. Test animation on target devices; smooth on a designer's Mac might stutter on a cheap phone. Performance matters. Measure: does this animation help or hinder the user? If animation doesn't serve the user, remove it.",
+              "summary": "Use purposeful animation to communicate state changes and guide attention, not decorate."
+            },
+            {
+              "label": "Performance and Polish",
+              "content": "Do animations feel smooth? Do screens load fast? Performance is part of delight. A 100ms delay on a button press breaks the illusion of responsiveness. Animations that stutter feel cheap. Work with engineers to measure performance. Use browser dev tools to profile animations. Aim for 60 FPS (16.67ms per frame) on target devices. Optimize: reduce animation duration, use GPU-accelerated properties (transform, opacity), avoid expensive operations during animation. Test on real devices, not just your high-end machine. Design animations that work on slow devices. Sometimes the best animation is no animation if it means faster perceived response. Collaborate with engineers: some animations might need code-level optimization or platform-specific rendering.",
+              "summary": "Ensure animations run at 60 FPS and perceive load times match user expectations."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Accessibility & Inclusive Design",
+      "summary": "Design for all users, including those with color blindness, motor challenges, and other accessibility needs.",
+      "tasks": [
+        {
+          "label": "Accessible Components",
+          "summary": "Build components that work with assistive technologies and support keyboard navigation.",
+          "leaves": [
+            {
+              "label": "Design for Accessibility First",
+              "content": "Accessibility isn't an afterthought\u2014it's a core requirement. Design components that work with screen readers, support keyboard navigation, and work with assistive technologies. Practical guidelines: all interactive elements must be keyboard accessible (tab, enter, arrow keys). Buttons need clear focus states. Form fields need associated labels. Links should have descriptive text (not 'click here'). Color shouldn't be the only way to communicate information (use icons, text, patterns too). Test components with screen readers (NVDA, JAWS, VoiceOver). Test keyboard-only navigation. Include ARIA labels where needed. When accessibility is baked into design, it benefits everyone: keyboard shortcuts help power users, clear labels help everyone, high contrast helps in sunlight.",
+              "summary": "Design keyboard-navigable, screen-reader compatible components with clear focus and labels."
+            },
+            {
+              "label": "Contrast and Color Accessibility",
+              "content": "Use sufficient color contrast (WCAG AA: 4.5:1 for text, 3:1 for graphics). Test color palettes with color blindness simulators (deuteranopia, protanopia, tritanopia). Never use color alone to communicate information; add icons, patterns, or text. Include people with color blindness in usability testing. Red/green combinations are problematic for many users. Use accessible color tools like WebAIM Contrast Checker, Coolors, or ColorOracle. Validate every text-to-background combination. Remember: accessibility isn't just screen readers and keyboards\u2014it includes low vision, color blindness, motor challenges, and cognitive differences. Inclusive design means the product works better for everyone.",
+              "summary": "Ensure minimum color contrast ratios and communicate information beyond color alone."
+            }
+          ]
+        },
+        {
+          "label": "Motor and Cognitive Accessibility",
+          "summary": "Design interfaces that accommodate users with motor challenges, cognitive differences, and varying interaction styles.",
+          "leaves": [
+            {
+              "label": "Motor Accessibility and Target Sizes",
+              "content": "Design interaction targets (buttons, links, inputs) large enough for people with motor challenges or using touch on small screens. Minimum 44x44px for touch targets, ideally larger. Space interactive elements sufficiently apart to avoid accidental mis-clicks. Avoid requiring precise hovering or drag-and-drop if alternatives exist. Provide alternative interaction methods: instead of drag-and-drop only, support click-to-select and move buttons. Test with keyboard-only navigation. Design animations that don't cause motion sickness (avoid rapid flashing or intense movement). Consider people who rely on sticky keys or one-handed operation. Test these scenarios; small changes in design can dramatically improve usability for people with motor challenges.",
+              "summary": "Design large touch targets, space interactions well, and provide alternative interaction methods."
+            },
+            {
+              "label": "Cognitive Load and Clarity",
+              "content": "Reduce cognitive load: keep forms short, break long processes into steps, use clear language, avoid jargon. People with cognitive differences, dyslexia, or high cognitive load benefit from simple, clear interfaces. Use the KISS principle (Keep It Simple, Stupid). Provide clear error messages that explain what went wrong and how to fix it. Avoid error-prone designs that require high precision or memory. Allow undo. Provide confirmation for destructive actions. Use consistent patterns so users don't need to re-learn the interface. Test with diverse users, including those who experience cognitive load (new users, non-native speakers, tired developers at 3am). If your interface is clear enough for them, it's clear enough.",
+              "summary": "Minimize cognitive load through clear language, simple patterns, and helpful error handling."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Cross-Functional Design Operations",
+      "summary": "Collaborate with PM, engineers, and users to ensure designs are feasible, validated, and aligned with business goals.",
+      "tasks": [
+        {
+          "label": "Stakeholder Communication & Feedback",
+          "summary": "Articulate design decisions, listen to feedback, and build alignment across the team.",
+          "leaves": [
+            {
+              "label": "Show, Don't Tell\u2014Make It Visual",
+              "content": "A sketch beats a thousand words. Instead of describing a design in text, show it. Use sketches, wireframes, mockups, and prototypes. These are faster to create than written specs and easier to understand. Share work early and often: rough sketches with PM and engineers, mockups with stakeholders, prototypes with users. Avoid long design documents; people won't read them. Use annotations to explain 'why' behind decisions. When presenting designs, tell the story: here's the user problem, here's how our design solves it, here's why we chose this approach. Use examples and scenarios to make it concrete. Visual communication is faster, clearer, and builds better alignment than spec documents.",
+              "summary": "Communicate designs visually through sketches, mockups, and prototypes rather than written specs."
+            },
+            {
+              "label": "Articulate the Why Behind Design Choices",
+              "content": "When you propose a design, explain the reasoning: What user need does this address? Why did you choose this approach over others? What feedback shaped this decision? This context helps stakeholders understand your thinking and contributes to team learning. Document design rationale in design specs or decision logs. When someone challenges a design choice, you can point to the reasoning. When someone else needs to make a similar decision later, they learn from your thought process. Accept feedback gracefully. If someone questions a choice, they're helping you refine. Be open to being wrong. If new information emerges (user feedback, technical constraints, business priorities), revisit decisions. Design is iterative; decisions aren't permanent.",
+              "summary": "Document design rationale to enable informed feedback and build team design literacy."
+            }
+          ]
+        },
+        {
+          "label": "Feasibility Assessment & Iteration",
+          "summary": "Validate designs against technical and time constraints, then iterate collaboratively.",
+          "leaves": [
+            {
+              "label": "Discuss Feasibility Early With Engineers",
+              "content": "Work closely with engineers during design. An engineer saying 'that's too complex to build' is a red flag worth investigating. They might be right (design is overscoped) or they might have missed a simpler approach. Discuss together. Sometimes engineers suggest simplifications that are better UX anyway. Sometimes designers adjust the visual to be more buildable without losing intent. Red flag for CEO escalation: if a core feature is impossible to build in the timeline. Escalate early, not after designing. Have conversations: What's technically complex? What takes time? Where are the bottlenecks? Use this knowledge to make better design tradeoffs. You might simplify a flow to reduce implementation burden, or build in phases. Collaboration here saves months of rework.",
+              "summary": "Validate design feasibility with engineers early; escalate complex features to leadership."
+            },
+            {
+              "label": "Iterate Based on Team Feedback",
+              "content": "Design isn't done when you finish the mockup. It's done when it ships and users validate it. Expect feedback: from PM (is this aligned with specs?), engineers (is this buildable?), and users (does this work?). Treat feedback as data, not critique. If three people point out the same issue, there's probably a real problem. Iterate quickly: incorporate feedback, test again, refine. Create feedback loops: design critique with PM and engineers, usability testing with users, code review feedback from implementation. Document iterations: what changed and why. This creates a design rationale that helps future decisions. Speed matters: the faster you iterate, the faster you learn, the better the final product. Done and tested beats perfect and theoretical.",
+              "summary": "Incorporate feedback from PM, engineers, and users in rapid iteration cycles."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

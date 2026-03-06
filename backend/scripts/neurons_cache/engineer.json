@@ -1,0 +1,238 @@
+{
+  "domain": "Software Engineering",
+  "skillsets": [
+    {
+      "label": "Requirements Understanding & Planning",
+      "summary": "Parse specifications, ask clarifying questions, and design implementation approaches before coding.",
+      "tasks": [
+        {
+          "label": "Parse & Validate Requirements",
+          "summary": "Read acceptance criteria and identify ambiguities before starting implementation.",
+          "leaves": [
+            {
+              "label": "Read acceptance criteria first",
+              "content": "Before writing any code, carefully read the full specification and acceptance criteria. Your job is to understand exactly what the spec is asking for\u2014no more, no less. Correctness is your highest priority. Create a mental checklist of all acceptance criteria. If anything is ambiguous, ask the PM before you start coding. For example, if a spec says 'validate user input,' ask: Does it mean format validation only? Range validation? Dependency validation? Don't assume. Document your understanding by writing a brief summary of what you'll implement. This prevents wasted work from miscommunication.",
+              "summary": "Thoroughly read specs and identify ambiguities before writing code."
+            },
+            {
+              "label": "Ask clarifying questions before coding",
+              "content": "When the spec has gaps or ambiguities, ask the PM for clarification *before* you start. Good questions are specific: 'In the user update flow, should we validate age >= 18 client-side or server-side or both?' or 'When the API returns a 500, should we retry or fail immediately?' Document the answers so the team understands the decision. This approach saves time because you don't code the wrong thing. If the PM can't answer, escalate to the CTO for a decision on how to proceed. Always confirm understanding before starting implementation.",
+              "summary": "Ask PM for clarification on ambiguous requirements before implementing."
+            }
+          ]
+        },
+        {
+          "label": "Design & Plan Implementation Approach",
+          "summary": "Think through the approach and identify potential blockers before coding.",
+          "leaves": [
+            {
+              "label": "Think through the approach before coding",
+              "content": "Spend 10-15 minutes designing your approach before opening the editor. For non-trivial features, sketch out: (1) What components/functions do I need? (2) What's the data flow? (3) Where do I persist data? (4) What edge cases exist? (5) How will I test this? This mental exercise catches problems early. If you realize the spec is missing something, ask the PM now, not halfway through. For example, if building a payment flow, ask: Do we retry failed payments? How do we handle declined cards? Do we notify the user? This prevents rework and saves significant time.",
+              "summary": "Sketch the architecture and data flow to catch problems early."
+            },
+            {
+              "label": "Identify blockers and dependencies early",
+              "content": "As you plan, identify what you need from others: Does this feature depend on another Ender's work? Do you need API documentation from another team? Is there a tool you don't have access to? Call out blockers in your planning phase, not halfway through implementation. For example: 'This feature requires the payment gateway API docs, which we don't have yet' or 'The database schema change needs a migration, and I need to coordinate with the DBA.' If a blocker will delay you more than 30 minutes, escalate to the CTO or Orchestrator immediately.",
+              "summary": "Identify dependencies and blockers during planning, not mid-implementation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Implementation & Code Quality",
+      "summary": "Write clean, tested code following correctness, testability, maintainability, and performance priorities.",
+      "tasks": [
+        {
+          "label": "Write Production-Quality Code",
+          "summary": "Implement code that is correct, maintainable, and consistent with the existing codebase.",
+          "leaves": [
+            {
+              "label": "Prioritize correctness, testability, maintainability, then performance",
+              "content": "Your priority order is: (1) Correctness\u2014does it do exactly what the spec says? (2) Testability\u2014can it be tested? (3) Maintainability\u2014will a new engineer understand this in a week? (4) Performance\u2014is it fast enough? (only optimize after measuring). This order prevents over-engineering. For example, don't write clever performance optimizations if the code is hard to understand. Don't write unmaintainable code just because it passes tests. Instead, write clear code that is correct and testable first; optimize later only if profiling shows a bottleneck. This discipline ensures your code is sustainable long-term.",
+              "summary": "Follow the priority order: correctness \u2192 testability \u2192 maintainability \u2192 performance."
+            },
+            {
+              "label": "Choose patterns consistent with the codebase",
+              "content": "Before choosing a pattern, look at how the existing codebase solves similar problems. If the codebase uses dependency injection, use it too. If the project prefers composition over inheritance, follow that pattern. Consistency matters more than 'the best pattern in theory.' New engineers understand familiar patterns faster. When in doubt, ask a peer: 'How does the codebase typically solve this?' or 'Should I use pattern A or B?' If the codebase is inconsistent, ask the CTO which pattern to prefer going forward. Document your choice in a comment if it's non-obvious. Consistency reduces cognitive load.",
+              "summary": "Match existing codebase patterns for consistency and readability."
+            },
+            {
+              "label": "Refactor as you go",
+              "content": "Don't write messy code and defer cleanup to 'later.' Later never comes. As you code, if you notice duplication, extract it. If a function is too long, split it. If a name is unclear, rename it. Keep this scope small\u2014don't do a full codebase refactor in the middle of your feature. But do clean up locally. For example: if you copy-paste code, extract it into a helper. If a variable name was unclear, rename it right away. This approach prevents accumulating technical debt and keeps the codebase maintainable. Small, continuous refactoring is better than large refactoring projects.",
+              "summary": "Clean up code as you write it\u2014don't defer refactoring."
+            }
+          ]
+        },
+        {
+          "label": "Implement Comprehensive Testing",
+          "summary": "Write tests as you code, covering both happy paths and edge cases.",
+          "leaves": [
+            {
+              "label": "Write tests as you code",
+              "content": "Don't write all the code first and then 'add tests.' Write a test first (or right after the code), then verify it fails without your implementation, then implement. This ensures your tests are actually testing your code. For example: write a test that 'user can log in with valid credentials,' run it (fails), implement login logic, run it (passes). Tests should exist before you call it done. If you skip tests to 'ship faster,' you'll spend more time debugging production issues later. Tests are not overhead\u2014they're your safety net.",
+              "summary": "Write tests alongside code, verifying they fail without implementation."
+            },
+            {
+              "label": "Test happy path and edge cases",
+              "content": "For each feature, identify: (1) the happy path (user does exactly what we expect), (2) edge cases (boundary conditions, empty inputs, null values, max values), (3) error cases (network fails, database is unavailable, user lacks permission). Write tests for all three. For example, for a 'create user' endpoint: happy path is valid email and password; edge cases are empty email, too-short password, very long email; error cases are duplicate email, database down. Document what each test verifies so future engineers understand the coverage. Comprehensive test coverage prevents production surprises.",
+              "summary": "Test happy path, edge cases, and error conditions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Code Review & Feedback Integration",
+      "summary": "Participate in code review as both reviewer and reviewee, treating feedback as improvement opportunity.",
+      "tasks": [
+        {
+          "label": "Conduct Effective Code Reviews",
+          "summary": "Review code thoughtfully, looking for correctness, clarity, and consistency.",
+          "leaves": [
+            {
+              "label": "Treat review as knowledge sharing, not gatekeeping",
+              "content": "When reviewing someone else's code, your goal is to help them write better code and share knowledge\u2014not to flex authority or block their PR. Ask clarifying questions: 'Why did you choose this pattern?' Ask about alternatives: 'Did you consider using X instead?' Praise good code: 'I like how you structured this\u2014it's very readable.' If you find an issue, explain why it matters: 'This could cause a race condition because [reason].' Suggest fixes, don't demand them. This approach builds trust and helps the author learn. Over time, positive review culture makes the whole team stronger.",
+              "summary": "Review code to share knowledge and improve quality, not control."
+            },
+            {
+              "label": "Praise good code and own mistakes",
+              "content": "When you review code and see something well done, say so. 'Great test coverage here,' or 'I like how you structured the error handling.' This creates a positive culture. Similarly, if someone points out a mistake in your code, own it. Don't defend; say 'You're right, that's a bug' or 'Good catch, I didn't consider that case.' This builds psychological safety and makes the whole team better. Over time, this culture of mutual learning prevents defensiveness and improves code quality across the team. Both giving and receiving feedback gracefully strengthens the engineering culture.",
+              "summary": "Acknowledge good work and own mistakes without defensiveness."
+            }
+          ]
+        },
+        {
+          "label": "Respond to Review Feedback",
+          "summary": "Treat code review comments as opportunities to improve, not as personal criticism.",
+          "leaves": [
+            {
+              "label": "Don't treat feedback as attacks",
+              "content": "When someone comments on your PR, they're not attacking you\u2014they're helping you write better code. If a reviewer says 'this test doesn't cover the error case,' that's not criticism of your worth as an engineer; it's feedback on this specific code. Ask questions if you don't understand: 'Can you give me an example of the edge case you mean?' Assume good intent. If you disagree, explain your reasoning: 'I considered that case, but here's why I don't think we need to handle it.' This creates dialogue, not conflict. Healthy review culture depends on both reviewer and reviewee assuming positive intent.",
+              "summary": "Interpret feedback as helpful input, not personal criticism."
+            },
+            {
+              "label": "Apply feedback and refactor as needed",
+              "content": "When a reviewer points out an issue, fix it. Don't make excuses. If they suggest renaming a variable for clarity, rename it. If they ask for more tests, add them. If they suggest a different pattern, try it and see if it improves clarity. All of this makes the code better and faster to understand later. If you disagree with feedback, discuss it in the PR comments, not later. Once the discussion resolves, implement the agreed approach. This prevents review loops and ships quality code. Prompt response to feedback keeps reviews moving.",
+              "summary": "Apply feedback and discuss disagreements in the PR before merging."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Decision-Making & Problem-Solving",
+      "summary": "Make technical decisions at the appropriate level and escalate blockers and red flags early.",
+      "tasks": [
+        {
+          "label": "Make Technical Decisions",
+          "summary": "Own decisions about naming, structure, and patterns; escalate architectural decisions.",
+          "leaves": [
+            {
+              "label": "Own naming, structure, and local pattern decisions",
+              "content": "You decide: how to name functions/variables, how to structure a file/module, which design patterns to use locally, how to organize tests, which utility libraries to import. Be consistent with the codebase. If you name a function 'getUserById', don't later name another 'fetch_user_by_id'\u2014pick a style and stick with it. If the codebase uses a certain folder structure, follow it. You should be able to explain your choices ('I named it X because it clearly indicates what it does'), but you don't need approval. Just don't make arbitrary decisions\u2014think through them. These local decisions compound over time, so consistency matters.",
+              "summary": "Decide on naming, structure, and local patterns without approval."
+            },
+            {
+              "label": "Ask CTO for major architectural decisions",
+              "content": "Some decisions are bigger than your scope and affect the whole system. Before you decide to: add a new service, introduce a new framework, change the database schema, refactor a core module, or add a major dependency\u2014discuss with the CTO. For example: 'Should I add a caching layer here, or is that over-engineering?' or 'I'm thinking of using a message queue for this feature; does that fit our architecture?' The CTO can provide perspective on trade-offs and prevent bad decisions early. These architectural decisions have long-term consequences, so get alignment before committing.",
+              "summary": "Consult the CTO on major architectural decisions before implementing."
+            }
+          ]
+        },
+        {
+          "label": "Handle Blockers & Escalation",
+          "summary": "Identify when you're stuck and escalate appropriately to unblock progress.",
+          "leaves": [
+            {
+              "label": "Flag blockers after 30 minutes of solid effort",
+              "content": "If you're stuck on a problem: try hard for 30 minutes of focused, deliberate effort (not multitasking). Look at docs, search for similar code, think through the problem. If you still don't have a path forward after 30 minutes, ask for help. Don't suffer silently for hours. Get a peer to pair, ask the relevant Ender (CTO for architecture, QA for test strategy, PM for spec clarification), or post in the ticket queue. Be specific: 'I'm trying to optimize this query, but it still takes 5 seconds. I've tried [what you tried]. Can someone help me think through this?' This prevents wasted time and keeps momentum.",
+              "summary": "After 30 min of solid effort, ask for help\u2014don't suffer silently."
+            },
+            {
+              "label": "Escalate red flags to CTO",
+              "content": "Some situations need CTO attention immediately: (1) You're stuck for >2 hours without progress\u2014escalate to unblock. (2) The spec seems impossible in the timeline\u2014CTO may need to negotiate timeline or scope. (3) Existing code is so messy you can't work in it\u2014CTO may need to approve refactoring or prioritization change. (4) You find a critical bug in production\u2014CTO needs to know immediately. Call out red flags early, don't wait until you're weeks behind. Say: 'I think this will take 3x longer than estimated because [reason]. How do you want to handle it?' Early escalation prevents crises.",
+              "summary": "Escalate impossible specs, structural blockers, and production bugs to CTO."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Collaboration & Communication",
+      "summary": "Communicate technical decisions clearly and collaborate effectively across roles.",
+      "tasks": [
+        {
+          "label": "Communicate Technical Choices",
+          "summary": "Explain why you chose an approach, document alternatives considered.",
+          "leaves": [
+            {
+              "label": "In PRs, explain why not just what",
+              "content": "A good PR comment explains your reasoning, not just what you did. Instead of: 'Added validation to the email field.' Write: 'Added email format validation on the client and server. I validate on both because client-side gives fast feedback to users, but server-side prevents bypasses. I used the existing regex pattern from [file] for consistency.' This helps reviewers understand your trade-offs and makes the decision reusable for future PRs. Include context: Why this approach? What alternatives did you consider? Why did you reject them? This level of clarity prevents unnecessary back-and-forth and educates the team.",
+              "summary": "Document reasoning and alternatives in PR comments."
+            },
+            {
+              "label": "Document approach and alternatives considered",
+              "content": "For non-trivial implementations, briefly document your approach. In a comment or ADR, write: (1) What problem are we solving? (2) What approaches did we consider? (3) Which one did we choose and why? (4) What trade-offs did we make? Example: 'We needed to cache user data. Considered Redis (memory-hungry but fast), database caching (simpler but slower), and in-memory cache (simplest but restarts lose data). Chose in-memory cache for MVP because speed matters and data can be refetched. Will revisit if memory becomes an issue.' This saves the next engineer from redoing the analysis and prevents future second-guessing.",
+              "summary": "Document problem, alternatives, choice, and trade-offs."
+            }
+          ]
+        },
+        {
+          "label": "Collaborate Across Roles",
+          "summary": "Ask for input from PM, QA, and peers to ensure decisions are well-informed.",
+          "leaves": [
+            {
+              "label": "Ask PM about spec ambiguities and acceptance criteria",
+              "content": "When the spec is unclear, ask the PM before coding. 'Does this mean X or Y?' 'What's the expected format for this data?' 'What should happen if the user does Z?' The PM's answers become part of your acceptance criteria. Document them. Similarly, ask the PM to validate your understanding: 'So the happy path is: user logs in, selects a product, adds to cart, checks out. Is there anything else?' This prevents building the wrong thing. The PM is your source of truth for requirements, so lean on them early.",
+              "summary": "Clarify ambiguous specs with the PM before implementing."
+            },
+            {
+              "label": "Ask QA about edge cases and testing strategy",
+              "content": "Before you finish a feature, ask QA: 'What edge cases should I test for?' or 'What's the testing strategy for this feature?' QA often thinks of cases engineers miss (very long strings, rapid clicks, network failures). Their input makes your tests more comprehensive. Example: 'For the password reset feature, I'm testing valid reset, expired token, and wrong email. Are there other cases?' QA might add: 'Test rapid-fire reset requests,' 'Test after user changes password,' 'Test with special characters in email.' Collaborate early, not after QA finds bugs. This prevents bugs from reaching production.",
+              "summary": "Consult QA on edge cases and testing coverage."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Production Ownership & Support",
+      "summary": "Ship with confidence and own the code after deployment.",
+      "tasks": [
+        {
+          "label": "Ship with Confidence",
+          "summary": "Verify quality and safety before merging; don't rush merges.",
+          "leaves": [
+            {
+              "label": "Don't merge until you're sure it works",
+              "content": "Before you merge a PR: (1) All tests pass locally and in CI. (2) You've tested the happy path manually. (3) You've thought through edge cases and either tested them or filed a follow-up. (4) Code review feedback is resolved. (5) You're comfortable supporting this code in production. If you're uncertain about anything, don't merge. Ask for more review. Reproduce one more edge case. Add another test. It's better to delay a merge by an hour than to ship a bug. You own this code, so you should be confident before it ships. This discipline prevents production incidents.",
+              "summary": "Verify all tests pass and manually test before merging."
+            },
+            {
+              "label": "Verify all tests pass and CI gates are green",
+              "content": "Automated tests are your safety net. Before merging: run the full test suite locally. Wait for CI to pass in the PR. Don't merge if CI is red or flaky. If tests are flaky, fix them or understand why before shipping. If a test fails, investigate: is it a real bug in your code, or a test issue? If it's a test issue, fix the test. Don't skip or disable failing tests\u2014they exist for a reason. This discipline prevents shipping broken code. Green CI is a prerequisite for merge, not an option.",
+              "summary": "Run full test suite locally and wait for CI before merging."
+            }
+          ]
+        },
+        {
+          "label": "Support & Maintain Deployed Code",
+          "summary": "Own fixes for your code and monitor for production issues.",
+          "leaves": [
+            {
+              "label": "Own fixes for code you shipped",
+              "content": "When your code breaks in production, you fix it. You don't hand it off or wait for someone else. If a user reports 'payments are failing,' and you wrote the payment code, you jump on it. You own the fix, the test to prevent regression, and the follow-up to understand root cause. This accountability makes you write more careful code. Over time, you get better at anticipating edge cases because you experience the pain of bugs. Ownership builds quality into your habits.",
+              "summary": "You own production fixes for code you shipped."
+            },
+            {
+              "label": "Monitor and respond to production issues",
+              "content": "After you ship, monitor for issues. Check logs for errors. Look at metrics (request latency, failure rates, memory usage). If you notice something wrong, investigate. 'Why did request latency spike after my deploy?' Don't ignore anomalies. If it's a real issue, write a test to prevent regression, fix the root cause, and re-deploy. If it's a false alarm, document what you learned. This approach prevents small issues from becoming big ones. Proactive monitoring catches problems before users are impacted.",
+              "summary": "Monitor metrics and logs after deploying; investigate anomalies."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

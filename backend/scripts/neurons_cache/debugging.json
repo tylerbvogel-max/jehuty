@@ -1,0 +1,245 @@
+{
+  "domain": "Debugging",
+  "skillsets": [
+    {
+      "label": "Error Detection & Analysis",
+      "summary": "Identifying and understanding the nature of errors before attempting fixes.",
+      "tasks": [
+        {
+          "label": "Stack Trace Analysis",
+          "summary": "Reading and interpreting stack traces to identify error location and type.",
+          "leaves": [
+            {
+              "label": "Python Traceback Reading",
+              "summary": "Extracting meaning from Python exception stack frames and pinpointing the error origin.",
+              "content": "When analyzing a Python traceback, read from the bottom up: the bottom-most frame is where the exception was raised, and each frame above shows the call chain. Focus on the exception type (e.g., ValueError, KeyError, AttributeError) and the message\u2014these indicate what went wrong. The line numbers and file paths show where to look. Trace backwards through the call stack to find where user code invoked library code that failed. Example: if you see 'ValueError: invalid literal for int()' at line 42 of app/routers/api.py in a function called parse_user_id, that indicates the input validation is broken, not the conversion logic itself. Use frame inspection to find which variable caused the type mismatch. Pay attention to 'During handling of the above exception, another exception occurred' messages\u2014these indicate exception chaining and often hide the root cause in the first exception."
+            },
+            {
+              "label": "JavaScript Error Stack Navigation",
+              "summary": "Following JavaScript stack traces including async call chains and source map resolution.",
+              "content": "JavaScript stacks list frames from the throw point upward. Source maps translate minified line/column numbers back to readable source code\u2014always ensure source maps are loaded in DevTools. For async code, look for 'async' in the stack frame labels; these show where promises were created, not where they were settled. The most important frame is usually where your synchronous code called into async code (e.g., fetch, setTimeout). Example: if a React component throws in useEffect, look at which props or state changed to trigger the effect, not just the error location itself. Event handler stacks show the handler function and the event it handled. Check the console tab for warnings that may precede the error\u2014they often indicate the real problem (e.g., missing dependency in useEffect before it crashes)."
+            },
+            {
+              "label": "Root Cause vs. Symptom Extraction",
+              "summary": "Distinguishing where an error manifests from why it actually occurred.",
+              "content": "The location in a stack trace where an exception is thrown is the symptom, not the cause. If an error occurs in database query code, the cause might be bad data passed from the API layer, not the database code itself. Trace backwards through the call chain asking 'what had to be wrong before this code executed?' Example: a 'TypeError: cannot read property X of undefined' at line 50 means something passed null/undefined at line 40 (or earlier). Find where that value originated. Use logging or assertions at each layer to confirm: did the API receive the right input? Did validation pass? Did the service layer have the right object? The first layer where the invariant breaks is where the cause lies. This typically requires adding strategic logging, then re-running with those logs enabled to pinpoint the exact entry point where bad data entered the system."
+            }
+          ]
+        },
+        {
+          "label": "Error Isolation & Reproduction",
+          "summary": "Making errors reproducible and understanding the exact conditions required.",
+          "leaves": [
+            {
+              "label": "Reliable Reproduction Steps",
+              "summary": "Triggering errors consistently by documenting necessary conditions and inputs.",
+              "content": "A reliably reproducible bug is half-solved. Document the exact sequence of actions or inputs needed to trigger the error. Start broad: 'sometimes the chat UI freezes' is not reproducible; 'the chat freezes when sending a message with more than 2000 characters after the Ender has been running for 5+ minutes' is. For Jehuty: does the error happen on fresh startup or only after multiple operations? Does it depend on database state, environment variables, or specific browser? Try to reproduce it 3 times in a row\u2014if you can, you have repeatable steps. If you can't, it's likely timing-dependent (race condition) or state-dependent. Document the environment: browser version, OS, Python version, which dependencies matter. Use git bisect to narrow down when the bug was introduced if it's recent. Example: 'WebSocket disconnects occur after exactly 30 seconds of inactivity'\u2014this suggests a timeout setting, not random instability."
+            },
+            {
+              "label": "Minimal Reproduction Case Creation",
+              "summary": "Reducing test scenarios to the smallest code path that produces the error.",
+              "content": "Once you can reproduce the bug, simplify the test case: remove unrelated operations, use dummy data instead of real data, isolate the single component exhibiting the problem. Example: if a chat message fails to send, can you reproduce it without spawning an actual Ender? Can you use a mock API? Can you test just the message validation without the WebSocket layer? The goal is to make the bug obvious in the smallest possible context. Create a script or test function that reproduces it in <10 lines of code if possible. This lets you rapidly test fixes without going through the UI each time. For async bugs, create a test that runs the same operation 100 times rapidly\u2014race conditions reveal themselves under load. Minimal repro also helps you reason about what could possibly be causing the issue; the smaller the scope, the fewer variables to consider."
+            },
+            {
+              "label": "Condition Mapping",
+              "summary": "Identifying which inputs, states, or timing conditions trigger the bug.",
+              "content": "Not all users hit a bug, and not all code paths trigger it. Map the conditions that cause it to appear. Use a structured approach: list all inputs (API parameters, user input, environment variables), all states (database values, in-memory state, cache state), and all timing factors (concurrent operations, delays, order of events). For each dimension, test the extremes: minimum/maximum, null/empty/valid, fast/slow. Example: does the bug occur only with specific role values, or any role? Only on the first spawn, or every spawn? Only if the Ender is still running, or after it exits? Create a matrix of conditions and test each combination. Often you'll discover the bug only happens when multiple factors align (e.g., timeout + high concurrency + specific error state). Document this in your test case or issue report; it guides the fix."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Diagnostic Instrumentation",
+      "summary": "Adding strategic visibility to code execution to reveal behavior and locate issues.",
+      "tasks": [
+        {
+          "label": "Logging Strategy",
+          "summary": "Implementing structured, contextual logging that provides actionable debugging information.",
+          "leaves": [
+            {
+              "label": "Structured Logging Implementation",
+              "summary": "Using extra fields and semantic data instead of string formatting for logs.",
+              "content": "Bad logging: logger.error('Failed to process: ' + str(data) + ' error: ' + str(e)). Good logging: logger.error('Failed to spawn agent', extra={'role_key': role_key, 'model_id': model_id, 'error': str(e), 'timestamp': time.time()}). Structured logging lets you search, filter, and aggregate logs programmatically. Use the extra dict to include all relevant context without cluttering the message. Never log raw objects\u2014convert them to simple types (strings, numbers, booleans). For Jehuty: always log the agent role and ID when logging agent operations, the message ID and direction when logging chat, the request ID for API calls. This makes it trivial to trace a single user's session or agent's lifecycle through logs. Avoid interpolating large objects into log messages; instead, log their key fields. Example: don't log full request body, log method, endpoint, and status code. Use consistent field names across the codebase (e.g., always 'agent_id', never 'aid' or 'agent_pk')."
+            },
+            {
+              "label": "Log Level Selection",
+              "summary": "Choosing appropriate severity levels to control visibility without noise.",
+              "content": "DEBUG: Detailed execution flow, variable values, every decision branch (verbose, only for focused investigation). INFO: Significant events like agent spawned, message received, operation completed (normal operation visibility). WARNING: Unusual conditions that don't break functionality\u2014e.g., agent took longer than expected, retrying after transient error. ERROR: Operation failed or produced wrong result\u2014e.g., agent spawn failed, message delivery failed, unexpected exception. CRITICAL: System is broken\u2014e.g., database unreachable, essential service crashed. For Jehuty, use INFO for agent lifecycle events (spawn, exit), DEBUG for chat message details, WARNING for WebSocket reconnection attempts, ERROR for any user-visible failure. Never use WARNING or ERROR in normal operation\u2014it trains developers to ignore warnings. If you're logging in a success path, it should be DEBUG or INFO. Example: connection timeout is common and expected, so INFO level with fast recovery. Unhandled exception is never expected, so ERROR. A third retry attempt is unusual, so WARNING."
+            },
+            {
+              "label": "Contextual Enrichment",
+              "summary": "Including request/agent context and state variables in logs for traceability.",
+              "content": "Every log should answer: who (which user/agent/request), what (what operation), when (timing), where (code location), why (context that explains the state). For async code, include a request/trace ID that persists across async boundaries; this lets you correlate logs from multiple threads or async tasks. Example: agent_id=cto-12345, request_id=req_abc123, operation=spawn_ender. In exception handlers, always log the exception and the state leading to it: not just 'error spawning agent', but 'error spawning agent with role=cto, model_id=claude-opus, after 3 prior spawn attempts'. For Jehuty, include: agent_id, conversation_id, message_id, user action (if applicable). Avoid logging sensitive data (passwords, API keys, full user inputs). If you think 'this might be useful for debugging later', log it at DEBUG level with that context. The cost is disk space; the benefit is debuggability when the system misbehaves in production or after restart."
+            }
+          ]
+        },
+        {
+          "label": "Interactive Debugging Tools",
+          "summary": "Using runtime debuggers and browser tools to inspect program state and execution.",
+          "leaves": [
+            {
+              "label": "Python Debugger (pdb) Usage",
+              "summary": "Setting breakpoints and stepping through Python code to inspect state.",
+              "content": "Insert 'import pdb; pdb.set_trace()' (or 'breakpoint()' in Python 3.7+) before the line you want to pause at. Run the code, and execution will stop there with an interactive prompt. Commands: n (next line), s (step into function), c (continue), l (list code), p variable_name (print), h (help). Set conditional breakpoints: if some_condition: breakpoint(). For Jehuty, use pdb to step through agent_service.py when an agent isn't spawning correctly, or chat_service.py when messages don't route properly. Example workflow: breakpoint() in the spawn function, run the code, use 'p role_key' to inspect the parameter, 'p self.agents' to see current agents, 'n' to step line by line until the failure. Use post-mortem debugging: if an exception occurs, enter pdb automatically with 'python -m pdb -c continue app/main.py' (though this doesn't work well with async). For async code, use 'await pdb' statements or py-spy for sampling-based profiling without breakpoints."
+            },
+            {
+              "label": "Browser DevTools Inspection",
+              "summary": "Using Chrome/Firefox DevTools console, network, and element panels for frontend debugging.",
+              "content": "Open DevTools with F12, then: Console tab for JavaScript errors and logging, Network tab to inspect HTTP/WebSocket requests and responses, Elements tab to inspect DOM structure and CSS. For Jehuty's frontend: use Console to log variables (console.log(agentList)), watch for unhandled promise rejections, check for CSP violations. In Network tab, verify API responses (should be 200, not 500), check WebSocket connection status (it should show 'connected'), inspect response payloads to confirm they contain expected data. In Elements tab, find where the UI fails to update (e.g., agent status not changing) and check if the DOM is updating correctly. Use 'Pause on Exception' (pause icon in console) to stop at JavaScript errors before they're caught. Use 'Conditional breakpoint' by right-clicking line numbers in Sources tab. For performance, use the Performance tab to record and see where the slow frame is. For React components, install React DevTools browser extension to inspect component props and state; this often reveals why a component isn't re-rendering."
+            },
+            {
+              "label": "Network & Performance Inspection",
+              "summary": "Analyzing request/response details and identifying latency or resource bottlenecks.",
+              "content": "In DevTools Network tab, examine each request: method (GET/POST), status (200/400/500), size, time. Click on a request to see headers, request body, response body. For API errors (status 4xx/5xx), the response body contains the error message. Check timing: is the backend slow (check response time) or is the network slow (check latency)? Use 'Throttle' in Network tab to simulate slow connections and see if the UI breaks or times out. For WebSocket debugging, find the WebSocket connection in Network tab, click it, and switch to 'Messages' tab to see all sent/received frames. For performance, use the Performance tab to record a profile: click Record, perform the action (e.g., spawn an agent), click Stop, then analyze the flame chart to find where time is spent. Look for long tasks (frames) that block the UI. For memory leaks, use Memory tab to take heap snapshots and compare before/after an operation; growing memory indicates a leak. Example: if chat is slow, check Network for slow API calls, check Performance for JavaScript parsing, check Memory for growing object counts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Root Cause Investigation",
+      "summary": "Systematically narrowing down possibilities to identify the actual problem source.",
+      "tasks": [
+        {
+          "label": "Hypothesis Formation & Testing",
+          "summary": "Creating testable theories about causes and validating them systematically.",
+          "leaves": [
+            {
+              "label": "Theory Development",
+              "summary": "Listing plausible explanations based on error context and code review.",
+              "content": "When facing an error, don't immediately guess\u2014systematically list 2-3 plausible explanations. Example: agent won't spawn. Theory 1: model_id is wrong or missing. Theory 2: process.spawn() is failing (maybe no python executable). Theory 3: database isn't storing the agent after creation. For each theory, ask: 'what evidence would prove this true, and what would falsify it?' Write down the test. Theory 1 evidence: check if config.MODELS contains the model_id, or add logging before spawn() to print the model_id. Theory 2 evidence: capture process.spawn() exit code and stderr. Theory 3 evidence: query database after spawn and check if agent record exists. Prioritize by likelihood (what usually breaks here?) and ease of testing (which is fastest to check?). For Jehuty, common issues: missing environment variables, database not migrated, incorrect permissions on /tmp, Python version mismatch, stale frontend build. List these as your initial hypotheses when something fails broadly."
+            },
+            {
+              "label": "Assertion-Based Testing",
+              "summary": "Using assertions and temporary logging to confirm or eliminate hypotheses.",
+              "content": "Don't just read code and guess\u2014add assertions to verify your assumptions. Example: if you suspect the API isn't returning the right data, add 'assert result[\"status\"] == \"running\", f\"Expected running, got {result}\"' right after the call. If it fails, your theory is confirmed; if it passes, you move on. Add logging right before and after the suspicious line: 'logger.debug(\"About to spawn, model_id=%s\", model_id)' then 'logger.debug(\"Spawned, agent_id=%s\", agent.id)'. This narrows down which code path is executing. For Jehuty, add assertions in agent_service.py: 'assert agent is not None', 'assert process is not None', etc. Use try/except to confirm error types: if you think it's a database error, wrap the operation in try/except SQLAlchemyError. Don't leave assertions in; remove them once you've confirmed or falsified the theory. They're for debugging, not long-term code."
+            },
+            {
+              "label": "Binary Search Debugging",
+              "summary": "Iteratively halving the problem space to isolate the failure point.",
+              "content": "For bugs in a long sequence of operations, use binary search: test the midpoint. If spawn, register, start, dispatch, chat, archive is failing, test the start point (spawn) and endpoint (chat) separately. If both work alone, test the middle steps (dispatch). Narrow down iteratively. Example: message appears in chat but not in database. Split the chain: API receives message (test with console.log), backend stores to database (test with DB query), frontend fetches and displays (test with Network tab). One of these is broken. Check the middle: does the API POST return success? If yes, the problem is storage or fetch, not API. Then check storage: does the database record exist? If no, the problem is storage logic. If yes, problem is fetch. Each binary search halves the possibilities. For Jehuty's WebSocket issues: is the connection established (check Network \u2192 WebSocket status)? Is the server sending events (check logs or add logging)? Is the client receiving them (check browser console for onmessage)? One of these is failing. Test each to narrow down."
+            }
+          ]
+        },
+        {
+          "label": "Common Bug Pattern Recognition",
+          "summary": "Identifying familiar classes of bugs that match the observed error signature.",
+          "leaves": [
+            {
+              "label": "Concurrency Pattern Issues",
+              "summary": "Recognizing race conditions, deadlocks, and async ordering problems.",
+              "content": "Race conditions manifest as intermittent errors that are hard to reproduce\u2014sometimes the test passes, sometimes it fails. They occur when two async operations access the same resource without synchronization. Example: two Ender spawns for the same role happen simultaneously, both try to create the agent, database constraint violation occurs. Fix: acquire a lock or use a database unique constraint. Deadlocks occur when two operations wait for each other\u2014rare in Python due to the GIL, but possible in async code. Async ordering issues: operation B expects operation A to complete first, but A hasn't finished yet. Example: frontend emits two WebSocket messages rapidly; server processes B before A; state becomes inconsistent. For Jehuty, check if two concurrent operations (two simultaneous spawns, spawning while one is shutting down) are protected. Use asyncio.Lock for critical sections. Common in Jehuty: spawning an agent while another is being archived, or receiving a message while the Ender is shutting down. Add logging with timestamps to see operation ordering, then use locks to serialize access if needed."
+            },
+            {
+              "label": "Reference & State Issues",
+              "summary": "Identifying null dereferences, stale state, mutations, and scope leaks.",
+              "content": "TypeError: cannot read property X of null/undefined means a reference is missing. Trace where that reference should have been assigned. Example: agent.context is None when it shouldn't be, because agent was fetched before context was populated. Stale state: you're reading an old cached value instead of the current value. Example: frontend caches agent status, but status changes on the server; UI shows wrong status until refresh. Fix: invalidate cache or use websockets for updates. Mutation issues: you modify an object and it unexpectedly affects other code. Example: modifying a message dict then passing it to two different functions; both see the modification. Fix: use immutability or explicit copying. Scope leaks: variables from an outer scope are captured in a closure and remain in memory. Example: create an event listener in a React component without cleaning it up; listener holds a reference to the component's props, preventing garbage collection. For Jehuty: check if agents dict is being mutated (add() doesn't re-assign, so list is mutable). Check if message queries return fresh objects or cached ones. Check if WebSocket message handlers capture agent context and cause leaks. Use Python's 'weakref' if needed to avoid reference cycles."
+            },
+            {
+              "label": "Off-by-One & Boundary Errors",
+              "summary": "Spotting array indexing, loop termination, and edge case handling issues.",
+              "content": "Off-by-one errors are classic: 'list has 10 items, but accessing index 10 gives IndexError' (should be 9). Range errors: loop from 0 to 10 exclusive (0-9), but code assumes 10 is included. Boundary errors: array[0] works, array[1] fails (first element special-cased?). Edge cases: empty list, single item, null, empty string. For Jehuty: if archiving messages, check if the date comparison is inclusive or exclusive (messages from 10 days ago\u2014is it > 10 or >= 10?). Check list slicing in API responses: if returning 'recent messages', is the newest message included? If paginating, is the last item of page 1 also the first item of page 2 (duplicated) or correctly exclusive? Use tests: test with 0 items, 1 item, 2 items, and N items. The first and last always behave differently from the middle. Example test: archive_messages() with messages exactly 10 days old (should be archived), 9.9 days old (shouldn't be), 10.1 days old (should be). Verify the boundary."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Resolution & Prevention",
+      "summary": "Applying targeted fixes and ensuring they don't regress.",
+      "tasks": [
+        {
+          "label": "Minimal Fix Implementation",
+          "summary": "Applying the smallest change that resolves the root cause.",
+          "leaves": [
+            {
+              "label": "Fix Scope Limitation",
+              "summary": "Changing only what's necessary and avoiding scope creep.",
+              "content": "Once you've identified the root cause, make the smallest possible fix. If the bug is a typo in a config key, fix that one typo\u2014don't refactor the entire config system. If the bug is a race condition in spawn(), add a lock to spawn()\u2014don't redesign the entire agent lifecycle. Large fixes introduce new bugs and are hard to review. Document the reasoning: 'Why this fix and not a broader refactor?' Example: agent status stuck as 'running' because cleanup() isn't called on process exit. Minimal fix: call cleanup() in the process exit handler. Broader fix would be: redesign the entire agent lifecycle state machine (may introduce new bugs). Stick with minimal. For Jehuty: if a message doesn't arrive, the fix might be 'add logging to see where it's lost', not 'rewrite the entire message routing system'. If WebSocket disconnects, the fix might be 'add reconnection logic', not 'replace WebSocket with Server-Sent Events'. Code review tip: if a fix touches 5+ files or changes 100+ lines, ask yourself if there's a smaller fix."
+            },
+            {
+              "label": "Verification Protocol",
+              "summary": "Testing the fix with the original reproduction case and checking related code.",
+              "content": "After applying the fix, immediately re-run your minimal reproduction case. It should now pass. Then test related functionality: if you fixed agent spawn, test agent shutdown, message dispatch, and archival (all use agents). For Jehuty: fix affects agent spawning? Test: 1) Spawn from UI, 2) Multiple concurrent spawns, 3) Spawn after agent crash, 4) Spawn with invalid role (should fail gracefully). Run the full test suite if available. Manually test the happy path and error cases. Example: fixed a database query\u2014test with valid input (returns data), invalid input (returns empty), null input (doesn't crash). Use a second browser/incognito window to test frontend fixes (clear cache). Restart the server if you changed backend code to ensure the fix persists. Document what you tested: 'Verified: spawn works, concurrent spawns work, messages persist, archive job runs.' This becomes your test strategy for regression testing."
+            },
+            {
+              "label": "Regression Risk Assessment",
+              "summary": "Identifying side effects and checking similar code patterns.",
+              "content": "Before committing, ask: 'Could this fix break anything else?' Trace through the code. Example: fixed a null check in message validation\u2014does any other code depend on that validation being absent? Does anything rely on the old (buggy) behavior? Unlikely but check. Search for similar code patterns: if you fixed a bug in chat_service.py, are there similar patterns in agent_service.py? If you added a lock in one place, do other places need it too? For Jehuty: if you fixed a timing issue in spawn(), check archive() and shutdown()\u2014do they have the same issue? If you changed how agents dict is accessed, check all places that access it. Use grep/search to find similar patterns. Better: write a test that would have caught the original bug, then check if other code would fail that test. Example: if the bug is 'agent status not updated on crash', write a test 'spawn agent, kill process, verify status is updated'\u2014then check shutdown, archive, and error cases against this test."
+            }
+          ]
+        },
+        {
+          "label": "Regression Prevention & Testing",
+          "summary": "Writing tests and safeguards to ensure bugs don't reoccur.",
+          "leaves": [
+            {
+              "label": "Test Case Design",
+              "summary": "Writing tests that reproduce the original error and cover edge cases.",
+              "content": "The best regression test reproduces the original bug: if the bug resurfaces, the test fails. Start with the minimal reproduction: 'spawn agent, verify status is running'\u2014if you fixed status not updating, this simple test would have caught it. Then add variations: spawn two agents concurrently, spawn and immediately kill process, spawn with invalid role, spawn after a failed spawn. For Jehuty, write unit tests for core functions (agent_service.spawn(), chat_service.route_message()), and integration tests for workflows (spawn + send message + verify in database). Use pytest with fixtures for common setup (e.g., test database, mock process). Example: test_spawn_agent_creates_record(), test_concurrent_spawn_fails_gracefully(), test_spawn_invalid_role_returns_error(). Each test is focused and has clear assertions. Use parametrized tests to cover multiple inputs: @pytest.mark.parametrize('role', ['ceo', 'cto', 'engineer']) test_spawn_role(role). This catches bugs that only appear with specific inputs."
+            },
+            {
+              "label": "Integration Testing",
+              "summary": "Ensuring the fix works in broader context and doesn't break dependent code.",
+              "content": "Unit tests verify a function works; integration tests verify it works with other code. After fixing spawn(), verify the whole workflow: spawn \u2192 send message \u2192 archive \u2192 retrieve still works. For Jehuty, integration test: spawn Ender, send message, verify message arrives in UI and database, shutdown Ender, verify status updates, archive conversation after 10 days, verify archive retrieval. These tests touch multiple layers (API, database, WebSocket) and catch issues that unit tests miss. Use a test database to avoid corrupting the real one. Use fixtures to set up test data. Example: @fixture def agent_for_testing(): create and yield an agent; test can then send messages to it. After running integration tests, manually spot-check a few workflows in the live UI to catch issues that tests miss (timing, UX, browser compatibility)."
+            },
+            {
+              "label": "Documentation & Monitoring",
+              "summary": "Noting the fix and adding alerts to catch recurrence.",
+              "content": "Document the fix in code comments and commit messages. Example: 'Spawn cleanup not called on exit, causing status to remain \"running\". Added cleanup() call in signal handler.' This helps future developers understand why the code is there. For critical fixes, add logging or monitoring: if the bug was 'agent status out of sync', add a health check that monitors for stale status. Example: periodically query running agents and verify their process status matches database status; alert if mismatch. For Jehuty, add observability: log agent spawn duration, message delivery latency, archive job success/failure. These metrics reveal if the bug is back (spike in latency, failed archives). Add comments to code that's fragile or error-prone: '# TODO: This assumes spawn() is called with a lock; see bug #123.' Set up monitoring: check process exit codes for unexpected values, monitor WebSocket disconnect patterns, alert on empty catch blocks. This transforms a one-time fix into a sustained safeguard."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Jehuty-Specific Debugging",
+      "summary": "Applying domain-specific knowledge about common Jehuty failure patterns and solutions.",
+      "tasks": [
+        {
+          "label": "Backend Service Issues",
+          "summary": "Diagnosing problems with Ender spawning, process management, and WebSocket communication.",
+          "leaves": [
+            {
+              "label": "Process Management Debugging",
+              "summary": "Interpreting exit codes, checking process status, and resolving spawn failures.",
+              "content": "Jehuty spawns Python processes to run Claude Code Enders. Exit codes reveal what went wrong: exit 0 = success, exit 1 = generic error, exit 2 = misuse of command, exit 143 = terminated by SIGTERM (normal shutdown), exit 144 = killed by sibling process (usually from pkill). Exit 144 is a common Jehuty bug: 'pkill -f ender' kills the spawning process itself because the parent's command line also matches the pattern. Fix: separate kill and start commands, or use process groups. Check process status: 'ps aux | grep ender' shows running processes; verify the process exists and is consuming CPU (if it's sleeping, it's stuck). If an agent status is 'running' but the process exited, the cleanup code didn't run (exception in signal handler?). Add logging to agent_service.py's process monitoring to see when processes exit and what exit codes they return. Check /tmp/jehuty_response_times.log for timeout patterns. If an Ender spawns but doesn't respond to messages, check if it's blocked on input (waiting for stdin?). Run the spawn command manually from the terminal to see if it produces error output."
+            },
+            {
+              "label": "WebSocket Communication Issues",
+              "summary": "Diagnosing connection problems, message routing, and real-time update failures.",
+              "content": "WebSocket is Jehuty's real-time update mechanism. Connection failures manifest as: agent status doesn't update without refresh, chat messages appear but don't trigger UI update, or frontend shows 'connecting' indefinitely. First, check if the connection is established: open browser DevTools \u2192 Network tab \u2192 find the WebSocket connection (look for status 101 'Switching Protocols'). If missing, the connection failed: check backend logs for errors, verify CORS allows WebSocket, verify the WebSocket URL is correct (should be ws://localhost:8000, not http). If connection is established but messages don't arrive, check the 'Messages' tab in DevTools to see what's being sent and received. If the backend isn't sending events, add logging to agent_service.py's event broadcast code. Check /tmp/jehuty_response_times.log for WebSocket message timing\u2014if messages take >5 seconds, there's a backend bottleneck. Check browser console for JavaScript errors (might be silently failing to process messages). Use 'navigator.onLine' in the console to verify browser thinks it's online. If WebSocket keeps disconnecting (connection drops every 30 seconds), that's likely a timeout\u2014check if there's an idle timeout or a proxy stripping connections."
+            },
+            {
+              "label": "Agent State Inconsistency Resolution",
+              "summary": "Fixing agents stuck in running state despite process exit.",
+              "content": "The agent status is stored in the database, but the actual process may have exited. If an agent shows 'running' in the UI but doesn't respond, the cleanup() function didn't update the database. This happens when: 1) process exits but signal handler doesn't run (exception in handler), 2) process is killed abruptly before signal handler fires, 3) server restarts without updating stale agent records. Fix: 1) check agent_service.py's signal handler for exceptions and add try/except logging, 2) add a background health check that queries the database for 'running' agents and verifies the process still exists (if not, update status to 'exited'), 3) on server startup, scan the database for 'running' agents and verify they're still alive; mark dead ones as exited. Add logging every time an agent status changes so you can see what happened. Example: 'Agent cto-12345 marked as exited, previously running for 45 minutes.' If an agent is stuck, you can manually fix it by updating the database: 'UPDATE agents SET status='exited' WHERE id='cto-12345''. But find out why the cleanup didn't happen so it doesn't recur."
+            }
+          ]
+        },
+        {
+          "label": "Frontend & Integration Issues",
+          "summary": "Debugging frontend build issues, state synchronization, and component interaction problems.",
+          "leaves": [
+            {
+              "label": "Stale Build Resolution",
+              "summary": "Recognizing and fixing when JS build doesn't reflect source code changes.",
+              "content": "You edit frontend code but the UI doesn't change. This is almost always a build/cache issue, not a code issue. First, check if you're running 'npm start' (development mode with hot reload) or if the build is stale. If using 'npm start' and changes don't appear, it might not have detected the file change: try saving the file again, or use Ctrl+Shift+R (hard refresh) in the browser to clear the cache. If running a built version of the frontend from FastAPI (e.g., serving from /static/), rebuild with 'npm run build'. The built files go to a directory that FastAPI serves. Check if FastAPI is configured to serve stale files: look for caching headers. If the browser cached an old version, add a cache-buster: include a git commit hash or timestamp in the index.html so the browser knows to refetch. For Jehuty: if frontend was built once, then you made changes and restarted the server without rebuilding, the UI will be stale. Solution: always run 'npm run build' before restarting the server. For development, use 'npm start' which watches for changes and rebuilds automatically. If in doubt, clear browser cache (Ctrl+Shift+Delete, clear site data) and hard-refresh."
+            },
+            {
+              "label": "Silent Failure Investigation",
+              "summary": "Identifying empty catch blocks and missing error logging.",
+              "content": "Catch blocks that don't log errors hide failures: try { /* code */ } catch (e) {} silently swallows errors and makes debugging nightmarish. You'll see a symptom (UI doesn't update) but no error message. Fix: never have empty catch blocks. Always log: try { /* code */ } catch (e) { console.error('Failed to fetch agents:', e); }. Search the codebase for empty catch blocks and add logging. For Jehuty frontend, add error logging in React component error boundaries, in fetch/API calls, and in WebSocket message handlers. Example: fetch('/api/agents').then(...).catch(e => { console.error('Failed to fetch agents list:', e); throw e; }). Use a global error handler: window.addEventListener('error', (event) => { console.error('Global error:', event.error); }). Check the browser console (F12 \u2192 Console tab) for any errors (red text); if you see errors, that's your culprit. If the console is clean but the UI is broken, add strategic console.log statements to trace execution: log when components mount, when state changes, when API calls complete. This often reveals the flow and where it breaks."
+            },
+            {
+              "label": "State Synchronization Debugging",
+              "summary": "Tracking message persistence and ensuring backend-frontend agreement.",
+              "content": "The frontend shows different data than the backend, or data disappears after refresh. This is a synchronization issue. Example: send a message in chat, it appears in the UI, but refresh the page and it's gone (not in database). Or agent list shows an agent as 'running', but backend API returns 'exited'. Debugging: 1) open DevTools Network tab, refresh the page, check what API response is returned. 2) open the database directly (sqlite3 backend/db.sqlite) and query the data (SELECT * FROM conversations WHERE id = 'xyz'). 3) compare: if frontend shows data but database doesn't, it's only in memory (lost on refresh). If database has data but frontend doesn't fetch it, it's an API issue (endpoint not returning it, or frontend not calling endpoint). For Jehuty: after sending a message, check 'POST /conversations/{id}/messages' response\u2014does it return the new message? If yes, is the frontend adding it to state? If the response is success but frontend doesn't update, it's a frontend state issue. Check React component: did the message handler update state? Did it trigger a re-render? Use React DevTools to inspect component state before and after sending a message. If state isn't updating, the handler isn't running or isn't updating the right state variable."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

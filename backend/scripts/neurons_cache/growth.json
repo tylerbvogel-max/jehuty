@@ -1,0 +1,233 @@
+{
+  "domain": "Growth Marketing",
+  "skillsets": [
+    {
+      "label": "Growth Funnel Analysis & Optimization",
+      "summary": "Map user journeys and identify optimization opportunities at each funnel stage.",
+      "tasks": [
+        {
+          "label": "Funnel Mapping & Definition",
+          "summary": "Define the user journey from awareness through referral and establish baseline metrics.",
+          "leaves": [
+            {
+              "label": "Establish Funnel Stages",
+              "content": "Map the complete user journey into discrete stages: Awareness (discovery), Sign-up (conversion), First use (activation), Retention (daily/weekly return), Referral (viral loop). For each stage, define: (1) the user action that marks entry, (2) success metric as a percentage, (3) current baseline measurement. Example: Awareness stage = user lands on homepage; success metric = % who create account; baseline = 15%. This creates the skeleton for all future optimization work. Without clear stages and baselines, you cannot diagnose where drop-off occurs or measure improvement. Document these in a spreadsheet tracking weekly: Stage name, definition, current conversion %, target %, gap analysis. This becomes your primary dashboard\u2014update weekly.",
+              "summary": "Define discrete funnel stages with entry criteria, success metrics, and baselines for each stage."
+            },
+            {
+              "label": "Identify & Prioritize Drop-off Points",
+              "content": "For each funnel stage, calculate the percentage of users who advance to the next stage. The stage with the largest drop-off is your highest-impact optimization target. Example: If Sign-up \u2192 First use is 50% (50% of signups never return), this is the critical leak. Diagnose why: Is onboarding confusing? Is the product not working as expected? Is timing wrong\u2014too complex too early? Use session replays, support tickets, and user interviews to understand abandonment patterns. Prioritize fixing the biggest absolute drop-off (most users lost), not the lowest-traffic stage. Rule: Fix the stage losing 100 users before fixing the stage losing 10 users. Create a priority list: Stage, current conversion %, target %, estimated impact if fixed (users gained).",
+              "summary": "Calculate stage-to-stage conversion rates and prioritize fixing the largest absolute drop-offs."
+            }
+          ]
+        },
+        {
+          "label": "Conversion Optimization & Engagement",
+          "summary": "Measure and improve engagement depth at each funnel stage.",
+          "leaves": [
+            {
+              "label": "Track Engagement Depth Signals",
+              "content": "Beyond conversion, track how deeply users engage: pages visited, features used, time spent, actions completed. Define engagement tiers: passive (viewed only), active (used 1-3 features), power user (used 5+ features or used daily). Track these cohorts separately in your retention analysis. Example metric: % of Day 7 returners who are 'power users' = 30%. This reveals users who sign up but never actually use the product\u2014a retention time bomb. Monitor this alongside conversion rate; high conversion + low engagement is worse than lower conversion + high engagement. Set targets: 60% of Day 7 returners should be in active tier. If only 30% reach active, your onboarding or value proposition is failing.",
+              "summary": "Define engagement tiers beyond sign-up and track the percentage of users reaching each tier."
+            },
+            {
+              "label": "Optimize First-Use Experience",
+              "content": "The First Use stage is critical\u2014if users don't see value immediately, they vanish. Optimize three areas: (1) Onboarding clarity\u2014is the first task obvious without explanation? (2) Time-to-value\u2014how long until users see a tangible win? Target: 15 minutes maximum. (3) Friction removal\u2014are there confusing steps, permission requests, or setup requirements that derail new users? Run 1-2 week experiments: simplify onboarding flow, add interactive tutorial, highlight the core feature first. Measure: % of first-time users who complete the core action within 15 minutes. Track this metric weekly. Target: 60%+. This stage is your leverage point\u2014small improvements here cascade to retention. A 20% improvement here moves your entire retention curve up.",
+              "summary": "Reduce time-to-first-value and optimize onboarding clarity to improve activation rate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Experimentation & Rapid Testing",
+      "summary": "Design and execute controlled experiments to validate growth hypotheses with minimal cost and rapid feedback.",
+      "tasks": [
+        {
+          "label": "Hypothesis Formation & Experiment Scoping",
+          "summary": "Frame testable hypotheses and scope experiments to 1% of users for fast, safe learning.",
+          "leaves": [
+            {
+              "label": "Form Data-Driven Hypotheses",
+              "content": "Start with a clear hypothesis: 'If [change], then [metric will improve by X%].' Example: 'If we simplify the sign-up form from 7 fields to 3, then sign-up rate will increase by 20%.' Base hypotheses on: (1) User interviews (what's annoying?), (2) Drop-off analysis (where do users leave?), (3) Competitor observation (what works for others?), (4) Previous experiment results (what almost worked?). Avoid vague hypotheses like 'make the UI better.' Each hypothesis must have a measurable outcome and a clear causal mechanism. Document: Hypothesis statement, expected impact (%), why you believe this will work, success threshold, and duration. This discipline prevents wasted experiments and keeps focus on high-impact changes.",
+              "summary": "State hypotheses in 'If [change], then [metric impact]' form with clear causal logic and expected magnitude."
+            },
+            {
+              "label": "Scope Experiments to 1% of Users",
+              "content": "Always start with 1% of traffic or a small cohort. This minimizes risk and speeds learning. Example: 1% of 1,000 signups = 10 users in variant. Run for 1-2 weeks. Check: (1) Did the variant break functionality? (2) Is the directional trend positive or negative? (3) Are there edge cases or bugs? If trend is positive and no issues, expand to 10%, then 50%, then 100%. If trend is neutral or negative, kill it immediately and document the learning. This approach lets you fail fast and cheap\u2014one bad change reaches only 1% of users instead of 100%. Never launch a change directly to 100% of traffic without test-driving with a small cohort first.",
+              "summary": "Test changes with 1% of users first, then scale successful experiments incrementally."
+            }
+          ]
+        },
+        {
+          "label": "Success Metrics & Rapid Iteration",
+          "summary": "Define clear success criteria and establish weekly learning loops to maximize iteration velocity.",
+          "leaves": [
+            {
+              "label": "Pre-Define Success Metrics Before Launching",
+              "content": "For each experiment, define success metrics before launching\u2014do not move goalposts after results. Examples: (1) Sign-up form test\u2014primary metric is 'conversion rate,' success threshold is '+15%.' (2) Onboarding tutorial\u2014primary metric is 'Day 7 retention,' success threshold is '+10%.' (3) Email campaign\u2014primary metric is 'click-through rate,' success threshold is '+5%.' Include both primary metric (what you're optimizing) and guardrail metrics (things you don't want to break, like support tickets or bounce rate). Document baseline before launch\u2014you need a comparison point. Format: Experiment name, hypothesis, primary metric, success threshold, guardrail metrics, launch date, expected duration.",
+              "summary": "Pre-define primary metric, success threshold, and guardrail metrics for each experiment before launching."
+            },
+            {
+              "label": "Establish Weekly Review & Iteration Cadence",
+              "content": "Review experiments every week. Do not wait for perfect statistical significance\u2014growth runs on momentum and speed. If an experiment is trending positive (even if not statistically significant at p<0.05), expand it. If trending negative, kill it. If flat, tweak and re-run. Aim to run 8-12 experiments per month; 6-8 fail, 2-4 succeed. Accept failure as part of the process. Document all learnings: 'Email subject line X outperformed Y by 30% because it included urgency language.' Build a playbook of what works. Over time, your win rate improves because you're learning what moves the needle in your specific audience.",
+              "summary": "Review experiments weekly, expand winners quickly, and kill losers to maximize iteration velocity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Unit Economics & Growth Profitability",
+      "summary": "Measure and optimize the financial viability of user acquisition strategies.",
+      "tasks": [
+        {
+          "label": "CAC & LTV Analysis",
+          "summary": "Calculate customer acquisition cost and lifetime value to validate that growth is profitable.",
+          "leaves": [
+            {
+              "label": "Calculate Customer Acquisition Cost (CAC)",
+              "content": "CAC = Total Marketing Spend / Users Acquired in Period. Example: Spent $10,000 on ads + content in a month, acquired 500 users = CAC of $20/user. Break this down by channel: organic search CAC, paid ads CAC, referral CAC, content CAC, etc. Organic is often cheaper but slower; paid is faster but expensive. Track CAC trends weekly: Is it rising (channels saturating)? Is it stable (efficient)? Is it falling (scaling)? Rising CAC is a red flag\u2014it means you've already picked the low-hanging fruit and are now paying more for each incremental user. When CAC rises 30%+ month-over-month, escalate to CEO\u2014growth strategy needs to shift. Create a dashboard: Channel, users acquired, spend, CAC, trend (up/flat/down).",
+              "summary": "Calculate total marketing spend divided by acquired users to measure acquisition efficiency per channel."
+            },
+            {
+              "label": "Project Lifetime Value (LTV) & CAC:LTV Ratio",
+              "content": "LTV = (Average Revenue Per User) \u00d7 (Average Customer Lifespan in Months). Example: User pays $50/month, average retention is 12 months = $600 LTV. Now compare: CAC of $20 vs. LTV of $600 = 30:1 ratio. Healthy SaaS targets 3:1 minimum (3x more LTV than CAC). Your ratio determines profitability: 30:1 = very profitable, grow aggressively. 5:1 = profitable but cap growth spend. 2:1 = barely profitable, focus on retention first. If CAC > LTV (inverted ratio), you're acquiring users at a loss\u2014escalate to CEO immediately. This is unsustainable. To improve LTV: increase retention (users stay longer), increase price (more revenue), increase add-on adoption (feature upsells). Update this monthly and track trend.",
+              "summary": "Project revenue \u00d7 customer lifespan, then compare to CAC to ensure profitable growth; escalate if CAC >= LTV."
+            }
+          ]
+        },
+        {
+          "label": "Budget Allocation & Channel Strategy",
+          "summary": "Allocate growth spend across channels to maximize ROI and identify saturation signals.",
+          "leaves": [
+            {
+              "label": "Rank Channels by ROI & Cost Efficiency",
+              "content": "For each growth channel (organic search, paid ads, partnerships, content, referral), calculate: (1) Users acquired, (2) Cost per user (CAC), (3) Day 7 retention % (quality), (4) ROI (LTV / CAC). Example: Organic search = 100 users/month, $2 CAC, 60% Day 7 retention, 100:1 ROI. Paid ads = 500 users/month, $25 CAC, 30% Day 7 retention, 4:1 ROI. Organic search wins on efficiency and quality; paid ads wins on scale. Allocate budget to highest-ROI channels first. However, do not ignore lower-ROI channels entirely\u2014they may have growth potential if optimized. Test one lever per channel per month: organic (improve article depth), paid (test new creative), partnerships (approach 3 new partners). Create a quarterly channel report ranking by ROI.",
+              "summary": "Rank channels by user acquisition cost and quality; allocate budget to highest-ROI channels first."
+            },
+            {
+              "label": "Detect Saturation & Diversify Channels",
+              "content": "As you scale a channel, CAC rises and returns diminish. This is saturation. Example: Month 1 of paid ads = $5 CAC. Month 4 = $15 CAC. This is a 200% increase and a red flag. When any channel's CAC rises 30%+, begin testing alternative channels. Do not put all growth eggs in one basket. If organic search saturates, test content partnerships or PR outreach. If paid ads saturate, test influencer collaborations or product-led growth. If referral slows, test viral loops or free tier expansion. Healthy growth mixes 3-4 channels with no single channel accounting for >50% of users. This gives resilience\u2014if one channel falters, others pick up the slack. Track saturation signals monthly and plan channel diversification 2-3 months ahead.",
+              "summary": "Monitor CAC trends per channel and diversify channels when saturation signals appear (CAC rising 30%+ monthly)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Content Strategy & Messaging Optimization",
+      "summary": "Create leverage through high-quality content and continuously refine messaging to attract and convert users.",
+      "tasks": [
+        {
+          "label": "Content Strategy & Audience Targeting",
+          "summary": "Develop content as a high-leverage growth mechanism aligned with audience intent.",
+          "leaves": [
+            {
+              "label": "Use Content as Leverage Over Paid Advertising",
+              "content": "One great article beats 100 ads. Why? An article lives forever, ranks in search, builds authority, and costs $500 to create once vs. $500 spent on ads that disappears immediately. Content strategy: (1) Identify high-intent keywords your target audience searches ('how to optimize user retention'). (2) Write authoritative articles answering those questions better than competitors. (3) Embed product as the solution within the article. (4) Wait 3-6 months for SEO to kick in; track organic search traffic and conversions. Example impact: One article on 'user retention best practices' could drive 1,000 organic visits/month at zero additional cost. Compare to paid ads: 1,000 visits would cost $1,500-3,000/month. Content is leverage\u2014it compounds. Allocate 40-50% of growth budget to content creation; it pays dividends for 12+ months.",
+              "summary": "Create long-lived, SEO-optimized content that drives organic traffic at lower cost than paid ads."
+            },
+            {
+              "label": "Target Content to Audience Intent & Buyer Journey",
+              "content": "Map content to funnel stages. Awareness stage (cold audience): 'How to [solve problem]' content (educational). Sign-up stage (considering): 'Why [solution] is better' plus competitor comparisons (persuasive). Activation stage (new user): '[Feature] tutorial' plus quick-start guides (instructional). Retention stage (power users): 'Advanced [feature] techniques' plus case studies (expert-level). Match content depth and tone to audience intent. Awareness needs entertaining, educational content (not salesy). Sign-up needs direct comparisons and social proof. Retention needs expert-level tactics. Example: Awareness = blog 'Growth hacks for SaaS,' Sign-up = whitepaper 'CAC vs. LTV calculator,' Retention = private Slack group with advanced playbooks. Track traffic, conversion rate, and retention impact per content piece. Kill content that doesn't drive conversions or retention\u2014not all content creates growth.",
+              "summary": "Align content depth, tone, and messaging to each funnel stage and audience intent."
+            }
+          ]
+        },
+        {
+          "label": "Messaging & A/B Testing Iterations",
+          "summary": "Systematically test and refine subject lines, headlines, and calls-to-action to improve conversion.",
+          "leaves": [
+            {
+              "label": "A/B Test Headlines & Subject Lines Weekly",
+              "content": "Small messaging changes drive big conversion improvements. Run A/B tests on: email subject lines, landing page headlines, CTA button text, and ad headlines. Example: Subject line A = 'New feature launched' (8% open rate), Subject line B = 'You're losing 20% of users\u2014here's why' (15% open rate). B wins by driving curiosity and urgency. Mechanism: A/B tests reveal what resonates with your specific audience. Run one test per week; allocate 10% of traffic to the variant, 90% to control. After 1-2 weeks, declare winner and graduate to 100%. Take learnings to next week's test. After 10-20 tests, patterns emerge: questions outperform statements, specificity outperforms vagueness, numbers outperform adjectives. Document these patterns in your playbook. Over 3 months of testing, your conversion rates improve 15-30% from messaging alone.",
+              "summary": "Test subject lines, headlines, and CTAs weekly using 90-10 split to identify high-converting messages."
+            },
+            {
+              "label": "Iterate Messaging Based on User Language",
+              "content": "Do not guess what messaging works\u2014ask users. Conduct monthly user interviews (10-15 users) focused on: (1) What initially attracted you to us? (2) What almost stopped you from signing up? (3) What would make you tell a friend about us? Record exact language users use. Their words become your new messaging. Example: Users say 'I was overwhelmed at onboarding' \u2192 your new headline becomes 'Get started in 5 minutes, not 5 hours.' Messaging that comes from user language outperforms marketing-speak by 20-40%. Repeat quarterly. Track messaging changes in a decision log and link to conversion impact. Over time, build a library of messaging that resonates\u2014this becomes your competitive advantage and growth playbook.",
+              "summary": "Gather user language from interviews and incorporate exact terminology into subject lines and headlines."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Retention & Engagement Optimization",
+      "summary": "Monitor and improve user retention metrics to maximize lifetime value.",
+      "tasks": [
+        {
+          "label": "Retention Cohort Analysis & Diagnosis",
+          "summary": "Track Day 1, Day 7, and Day 30 retention by cohort to identify when and why users drop off.",
+          "leaves": [
+            {
+              "label": "Define & Track Retention Cohorts by Period",
+              "content": "Cohort analysis groups users by sign-up period (week or month) and tracks how many return. Example: Week of Jan 1 cohort = 100 users signed up. Day 1 retention (% who returned after 1 day) = 80%. Day 7 retention (% who returned 7 days later) = 40%. Day 30 retention = 25%. Plot this for each cohort weekly. Patterns reveal product health: (1) Do early cohorts have higher retention than recent ones? If yes, product has regressed or targeting has worsened. (2) Is Day 7 retention flat at 30%? This is bad\u2014onboarding or core product isn't clicking. Healthy targets: Day 1 \u2265 70%, Day 7 \u2265 40%, Day 30 \u2265 20%. If your cohort is below these, retention is a blocker. Collaborate with Product immediately\u2014something is broken. Create a dashboard: Cohort (week), Day 1 %, Day 7 %, Day 30 %, trend (up/flat/down).",
+              "summary": "Track cohort-level retention at Day 1, 7, and 30 to diagnose retention trends over time."
+            },
+            {
+              "label": "Identify Retention Drop-off Inflection Points",
+              "content": "Users drop off at specific moments: Day 0-1 (onboarding failure), Day 3-7 (initial value proposition not clear), Day 14-30 (habit not formed). Diagnose each: For Day 0-1 drop: Do users fail to complete onboarding? Are they confused by the interface? Too many setup steps? For Day 3-7 drop: Do they see core value? Is the product confusing? Are you not reaching them with follow-up emails or notifications? For Day 14-30 drop: Is the use case too niche? Do they need a trigger or habit-stacking cue to return? Identify which inflection point is your biggest leak. Example: If Day 1 retention is 60% (40% drop-off), focus on onboarding. If Day 1 is 80% but Day 7 is 40%, focus on demonstrating core value. Attack the biggest leak first. Use session replays, support tickets, and exit surveys to diagnose root cause.",
+              "summary": "Identify which retention window (Day 0-1, 3-7, 14-30) has the largest drop-off and diagnose root cause."
+            }
+          ]
+        },
+        {
+          "label": "Engagement Signals & Churn Prevention",
+          "summary": "Monitor engagement behaviors and implement reactivation campaigns for at-risk users.",
+          "leaves": [
+            {
+              "label": "Define Engagement Signals & Early Warning Indicators",
+              "content": "Not all retention is equal. Track: active users (completed an action in last 7 days), frequency (how often they return weekly), and depth (which features they used). Define early warning signals: (1) User hasn't logged in for 5 days (unusual for daily app). (2) User logged in but used zero features (exploration without adoption). (3) User used only 1 feature (shallow engagement, not core feature). These signals identify at-risk users 2-4 weeks before churn. Build an alert system: 'If user matches 2+ signals, flag for re-engagement.' Example: User signed up, logged in once, then radio silence for 7 days = high churn risk. Reach out with: 'We noticed you haven't used feature X yet\u2014here's a 2-minute video guide.' This is cheaper than acquiring a new user. Track re-engagement email: open rates, click-through rates, and return rate. Iterate messaging and timing.",
+              "summary": "Define behavioral signals of at-risk users and trigger re-engagement campaigns 2-4 weeks before churn."
+            },
+            {
+              "label": "Implement Reactivation Campaigns for Churned Users",
+              "content": "Users who churn are not gone\u2014many are sleeping. A well-timed re-engagement campaign can win them back at zero acquisition cost. For churned users (inactive for 30+ days): (1) Send a 'we miss you' email with a discount or free trial extension. (2) Highlight new features added since they left. (3) Invite them to a live demo or office hours. Track: open rate, click-through rate, reactivation rate (% who return). Benchmark: If 10% of churned users reactivate, it's profitable (reactivation is cheaper than new acquisition). Example: 1,000 churned users, 100 reactivate, each brings back $100 LTV = $10,000 revenue at near-zero cost. Run reactivation campaigns quarterly. Over a year, this can recover 20-30% of churn, directly improving your Day 30 retention metric and LTV.",
+              "summary": "Create reactivation campaigns targeting churned users with new features and limited-time incentives."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Data-Driven Communication & Escalation",
+      "summary": "Communicate growth findings transparently and escalate critical business risks to leadership.",
+      "tasks": [
+        {
+          "label": "Data-First Reporting & Transparency",
+          "summary": "Share data-backed insights instead of opinions; report both wins and failures transparently.",
+          "leaves": [
+            {
+              "label": "Structure Reports Around Metrics, Not Narratives",
+              "content": "Do not say 'Content is performing well.' Say: 'August content generated 5,000 organic sessions (+40% vs. July), with a 12% conversion rate to sign-up (above 8% target). Three articles contributed 60% of traffic: [titles]. ROI: $2,000 spend \u2192 $50,000 LTV value (25:1 return).' Lead with data, follow with interpretation, then action. Structure: (1) Metric status (achieved/missed target). (2) Context (vs. previous period, vs. target, vs. comparable channels). (3) Root cause (why did it happen?). (4) Action (what's next?). This forces clarity and prevents spin. Example bad report: 'Ads performed okay this month.' Example good report: 'Paid ads acquired 200 users (missed 250 target by 20%), CAC rose to $30 from $20, Day 7 retention fell to 35% from 40%. Root cause: audience targeting widened too much. Action: reverting to previous targeting and A/B testing new creative this week.'",
+              "summary": "Lead with metric, target, actual; then context and root cause; conclude with next action."
+            },
+            {
+              "label": "Report Losses & Failures with Learnings",
+              "content": "Failed experiments are victories\u2014they teach you what doesn't work. Report them transparently: 'Simplified sign-up form test acquired 15% fewer users than baseline. Why: Form simplicity may have reduced trust signals (removed company name, phone field). Learnings: Our audience trusts longer forms, or this segment values extra context. Next test: Keep form long but improve clarity of each field.' Do not hide failures. Hiding failures repeats them. Document every loss: experiment name, outcome, root cause, learning. Build a 'Failures & Learnings' document updated monthly. When a new idea emerges, check first\u2014maybe it was already tested and failed for a reason. Over time, this playbook becomes more valuable than any single win.",
+              "summary": "Document failed experiments with root cause and learning; build a running failure playbook."
+            }
+          ]
+        },
+        {
+          "label": "Cross-Functional Collaboration & Risk Escalation",
+          "summary": "Work with product and sales teams; escalate critical business risks to CEO immediately.",
+          "leaves": [
+            {
+              "label": "Collaborate with Product When Retention Drops",
+              "content": "Retention dropping is a product signal, not a growth signal. If Day 7 retention falls 10%+ from baseline, escalate immediately to Product Lead: 'Day 7 retention dropped from 45% to 38% in the past month. This impacts LTV by $150/user and CAC:LTV ratio from 5:1 to 4:1. Something in the product has regressed or user expectations have shifted. Can we schedule 30 minutes to diagnose?' Work together: Use analytics to isolate which cohorts dropped (new onboarding flow? new feature? pricing change?), which features are used less, which user segment churns most. Growth can improve messaging and targeting, but if the product itself isn't sticky, you're applying a band-aid. Collaborate, don't blame. Similarly, work with Sales when CAC is rising\u2014they may see customer objections or pricing resistance that explain the shift.",
+              "summary": "Alert Product Lead immediately if Day 7 retention drops 10%+ month-over-month and collaborate on diagnosis."
+            },
+            {
+              "label": "Escalate CAC > LTV & Channel Saturation to CEO",
+              "content": "These are kill-signals for a growth business. Escalate immediately. Signal 1: CAC (customer acquisition cost) exceeds or equals LTV (lifetime value). Example: CAC = $50, LTV = $40. You lose $10 per user acquired. Unsustainable. Escalate to CEO: 'CAC is now 125% of LTV. We are not profitable. We must either (a) reduce CAC (optimize channels), (b) increase LTV (improve retention, increase price), or (c) pause growth spend.' Signal 2: All growth channels are saturating simultaneously (CAC rising on ALL channels, no new channels available). This signals your TAM may be shrinking. Escalate: 'We've saturated all known channels. Growth strategy needs to shift\u2014geographic expansion, product-led growth, or new audience segment.' Do not hide these signals\u2014early escalation buys time to pivot strategy before cash runs out.",
+              "summary": "Alert CEO immediately if CAC >= LTV or if all growth channels saturate simultaneously."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
