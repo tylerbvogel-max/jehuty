@@ -914,7 +914,7 @@ export default function Dashboard() {
       >
         {/* Buttons overlay — top right */}
         <div style={{ position: 'absolute', top: 0, right: 0, zIndex: 20, display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end', padding: 4 }}>
-          <a href="https://github.com/tylerbvogel-max/jehuty" target="_blank" rel="noopener noreferrer" style={{ ...btnSecondary, textDecoration: 'none', display: 'inline-block', animation: 'subtleFloat 6s ease-in-out infinite', animationDelay: '0s' }}>GitHub</a>
+          <a href="https://github.com/your-username/jehuty" target="_blank" rel="noopener noreferrer" style={{ ...btnSecondary, textDecoration: 'none', display: 'inline-block', animation: 'subtleFloat 6s ease-in-out infinite', animationDelay: '0s' }}>GitHub</a>
           <button onClick={() => navigate('/tasks')} style={{ ...btnSecondary, animation: 'subtleFloat 6s ease-in-out infinite', animationDelay: '0.4s' }}>Tasks</button>
           <button onClick={() => navigate('/tickets')} style={{ ...btnSecondary, animation: 'subtleFloat 6s ease-in-out infinite', animationDelay: '0.6s' }}>Tickets</button>
           <button onClick={() => navigate('/analytics')} style={{ ...btnSecondary, animation: 'subtleFloat 6s ease-in-out infinite', animationDelay: '1.0s' }}>Analytics</button>
